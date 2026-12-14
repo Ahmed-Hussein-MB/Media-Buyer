@@ -1,0 +1,4147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مقترح مشروع إنشاء وإدارة براند ملابس شبابي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       01. BEBLARK VISUAL TOKENS & EDITORIAL DASHBOARD SYSTEM
+       ========================================================================== */
+    :root {
+      --primary: #1E3A6D;
+      --secondary: #0F2342;
+      --bg-main: #F8F7F2;
+      --surface: #FFFFFF;
+      --text-primary: #1F2633;
+      --text-secondary: #586274;
+      --text-muted: #6C7585;
+      --border: #E2E6EE;
+      --accent: #1E3A6D;
+      --accent-soft: #E8EEF7;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #b91c1c;
+      --shadow: 0 4px 20px -2px rgba(15, 35, 66, 0.06);
+      --shadow-hover: 0 10px 25px -5px rgba(15, 35, 66, 0.12);
+
+      --font-sans: "Cairo", "Inter", "IBM Plex Sans Arabic", "Alexandria", "Tajawal", Tahoma, Arial, "Segoe UI", sans-serif;
+      --font-num: "Inter", "Cairo", sans-serif;
+
+      --fs-hero: clamp(30px, 4vw, 52px);
+      --fs-section: clamp(22px, 2.3vw, 30px);
+      --fs-sub: clamp(18px, 1.65vw, 21px);
+      --fs-body: 16px;
+      --fs-num: clamp(24px, 2.6vw, 38px);
+      --fs-note: 13.5px;
+
+      --lh-body: 1.78;
+      --header-h: 64px;
+      --sidebar-w: 292px;
+      --content-max: 900px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      font-size: var(--fs-body);
+      line-height: var(--lh-body);
+      color: var(--text-primary);
+      background-color: var(--bg-main);
+      overflow-x: clip;
+    }
+
+    bdi {
+      unicode-bidi: isolate;
+    }
+
+    .num, .tabular {
+      font-family: var(--font-num);
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    h1, h2, h3, h4, p, ul, ol, figure, blockquote {
+      margin-top: 0;
+    }
+
+    h1, h2, h3, h4 {
+      line-height: 1.38;
+      color: var(--secondary);
+      font-weight: 700;
+    }
+
+    p {
+      margin-bottom: 1rem;
+    }
+
+    ul, ol {
+      padding-right: 1.35rem;
+      margin-bottom: 1.1rem;
+    }
+
+    li {
+      margin-bottom: 0.45rem;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover, a:focus-visible {
+      text-decoration: underline;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    /* ==========================================================================
+       02. STICKY HEADER & READING PROGRESS
+       ========================================================================== */
+    .site-header {
+      position: fixed;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: var(--header-h);
+      background-color: rgba(248, 247, 242, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.25rem;
+      gap: 0.75rem;
+    }
+
+    .reading-progress-wrap {
+      position: fixed;
+      top: var(--header-h);
+      right: 0;
+      left: 0;
+      height: 3px;
+      background-color: var(--border);
+      z-index: 901;
+    }
+
+    .reading-progress-bar {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      transition: width 0.1s linear;
+    }
+
+    .header-brand {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .header-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .header-progress-text {
+      font-size: 0.8rem;
+      color: var(--primary);
+      font-weight: 700;
+      padding: 0.25rem 0.6rem;
+      background-color: var(--accent-soft);
+      border: 1px solid rgba(30, 58, 109, 0.16);
+      border-radius: 20px;
+      min-width: 3.4rem;
+      text-align: center;
+    }
+
+    .text-btn {
+      background-color: var(--surface);
+      color: var(--secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.42rem 0.85rem;
+      min-height: 38px;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      transition: all 0.2s ease;
+    }
+
+    .text-btn:hover {
+      background-color: var(--accent-soft);
+      border-color: var(--primary);
+    }
+
+    .text-btn.active, .text-btn[aria-pressed="true"] {
+      background-color: var(--secondary);
+      color: var(--surface);
+      border-color: var(--secondary);
+    }
+
+    /* ==========================================================================
+       03. SEARCH DRAWER / BAR
+       ========================================================================== */
+    .search-panel {
+      display: none;
+      position: fixed;
+      top: calc(var(--header-h) + 3px);
+      right: 0;
+      left: 0;
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 0.85rem 1.25rem;
+      z-index: 895;
+    }
+
+    .search-panel.open {
+      display: block;
+    }
+
+    .search-inner {
+      max-width: var(--content-max);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .search-input {
+      flex: 1 1 220px;
+      min-height: 40px;
+      padding: 0.45rem 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      background-color: var(--bg-main);
+    }
+
+    .search-status {
+      width: 100%;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-top: 0.25rem;
+    }
+
+    mark.search-hit {
+      background-color: var(--accent-soft);
+      color: var(--secondary);
+      border-bottom: 2px solid var(--primary);
+      border-radius: 2px;
+      padding: 0 2px;
+    }
+
+    /* ==========================================================================
+       04. NAVIGATION INDEX (NAVY SIDEBAR ON DESKTOP, DRAWER ON MOBILE)
+       ========================================================================== */
+    .index-drawer {
+      display: none;
+      position: fixed;
+      top: calc(var(--header-h) + 3px);
+      right: 0;
+      bottom: 0;
+      width: min(340px, 92vw);
+      background-color: var(--secondary);
+      color: #ffffff;
+      border-left: 1px solid rgba(255, 255, 255, 0.12);
+      z-index: 950;
+      overflow-y: auto;
+      padding: 1.25rem;
+      box-shadow: -4px 0 20px rgba(15, 35, 66, 0.2);
+    }
+
+    .index-drawer.open {
+      display: block;
+    }
+
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: calc(var(--header-h) + 3px) 0 0 0;
+      background-color: rgba(15, 35, 66, 0.35);
+      z-index: 940;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    .index-heading {
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding-bottom: 0.65rem;
+      margin-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .index-drawer .text-btn {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .toc-item {
+      margin-bottom: 0.18rem;
+    }
+
+    .toc-link {
+      display: flex;
+      align-items: baseline;
+      gap: 0.55rem;
+      padding: 0.5rem 0.65rem;
+      border-radius: 8px;
+      font-size: 0.87rem;
+      color: rgba(255, 255, 255, 0.78);
+      border-right: 3px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .toc-link:hover {
+      background-color: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .toc-link.active {
+      background-color: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-weight: 700;
+      border-right-color: #6B94D6;
+    }
+
+    .toc-num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #B6C7E3;
+      min-width: 1.8rem;
+    }
+
+    .toc-link.active .toc-num {
+      color: #ffffff;
+    }
+
+    .desktop-sidebar {
+      display: none;
+    }
+
+    /* ==========================================================================
+       05. PAGE LAYOUT & BEBLARK CARD / TYPOGRAPHY SYSTEM
+       ========================================================================== */
+    .page-shell {
+      padding-top: calc(var(--header-h) + 28px);
+      padding-bottom: 4rem;
+    }
+
+    .main-column {
+      padding-left: 1.15rem;
+      padding-right: 1.15rem;
+    }
+
+    .content-container {
+      max-width: var(--content-max);
+      margin: 0 auto;
+    }
+
+    /* Hero Card */
+    .hero-block {
+      background: linear-gradient(135deg, #0A1830 0%, #0F2342 55%, #1E3A6D 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 2.25rem 1.75rem;
+      margin-bottom: 2.5rem;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-block::after {
+      content: '';
+      position: absolute;
+      top: -40%;
+      left: -15%;
+      width: 520px;
+      height: 520px;
+      background: radial-gradient(circle, rgba(107, 148, 214, 0.22) 0%, rgba(0, 0, 0, 0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-block > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-kicker {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #B6C7E3;
+      text-transform: uppercase;
+      margin-bottom: 0.65rem;
+    }
+
+    .hero-title {
+      font-size: var(--fs-hero);
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 0.55rem;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-en-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #D2E0F5;
+      margin-bottom: 1.15rem;
+    }
+
+    .hero-recipient {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ffffff;
+      padding: 0.7rem 1rem;
+      background-color: rgba(255, 255, 255, 0.1);
+      border-right: 4px solid #6B94D6;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-desc {
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 70ch;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .action-btn {
+      min-height: 44px;
+      padding: 0.65rem 1.35rem;
+      border-radius: 8px;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      transition: all 0.2s ease;
+    }
+
+    .action-btn-primary {
+      background-color: #ffffff;
+      color: var(--secondary);
+      border-color: #ffffff;
+    }
+
+    .action-btn-primary:hover {
+      background-color: var(--accent-soft);
+      border-color: var(--accent-soft);
+      text-decoration: none;
+    }
+
+    .action-btn-outline {
+      background-color: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+    }
+
+    .action-btn-outline:hover {
+      background-color: rgba(255, 255, 255, 0.18);
+      text-decoration: none;
+    }
+
+    /* Sections & Cards */
+    .report-section {
+      padding-top: 1.25rem;
+      margin-top: 2.25rem;
+    }
+
+    .section-code {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .section-heading {
+      font-size: var(--fs-section);
+      font-weight: 800;
+      color: var(--secondary);
+      margin-bottom: 1.15rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-body-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem 1.35rem;
+      box-shadow: var(--shadow);
+      transition: box-shadow 0.25s ease;
+    }
+
+    .section-body-card:hover {
+      box-shadow: var(--shadow-hover);
+    }
+
+    .sub-heading {
+      font-size: var(--fs-sub);
+      margin-top: 1.5rem;
+      margin-bottom: 0.7rem;
+      color: var(--secondary);
+    }
+
+    .minor-heading {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-top: 1.1rem;
+      margin-bottom: 0.45rem;
+      color: var(--primary);
+    }
+
+    .note-text {
+      font-size: var(--fs-note);
+      color: var(--text-muted);
+    }
+
+    .callout-note {
+      background-color: var(--bg-main);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--primary);
+      border-radius: 10px 0 0 10px;
+      padding: 0.95rem 1.15rem;
+      margin: 1.15rem 0;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+
+    .callout-note.warning-note {
+      border-right-color: var(--warning);
+      background-color: #FCFBF8;
+    }
+
+    .callout-note.highlight-accent {
+      background-color: var(--accent-soft);
+      color: var(--text-primary);
+    }
+
+    /* Executive Overview Typographic Strip */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background-color: var(--surface);
+      box-shadow: var(--shadow);
+      margin: 1rem 0 1.25rem;
+    }
+
+    .overview-item {
+      padding: 0.95rem 1.15rem;
+      border-bottom: 1px solid var(--border);
+      border-top: 3px solid transparent;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .overview-item:last-child {
+      border-bottom: none;
+    }
+
+    .overview-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .overview-val {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--secondary);
+    }
+
+    .overview-item.featured-capital {
+      background-color: var(--accent-soft);
+      border-top-color: var(--primary);
+    }
+
+    .overview-item.featured-capital .overview-val {
+      font-size: 1.45rem;
+      color: var(--primary);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 1.15rem 0 1.4rem;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 420px;
+    }
+
+    th, td {
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--secondary);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background-color: #f3f6fb;
+    }
+
+    tr.total-row td {
+      font-weight: 700;
+      background-color: var(--accent-soft);
+      color: var(--secondary);
+      border-top: 2px solid var(--primary);
+    }
+
+    /* Vertical Timeline for Section 14 */
+    .v-timeline {
+      position: relative;
+      padding-right: 1.5rem;
+      border-right: 3px solid var(--primary);
+      margin: 1.25rem 0;
+    }
+
+    .v-step {
+      position: relative;
+      padding-bottom: 1.5rem;
+    }
+
+    .v-step:last-child {
+      padding-bottom: 0.25rem;
+    }
+
+    .v-step-marker {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #ffffff;
+      background-color: var(--primary);
+      padding: 0.2rem 0.65rem;
+      border-radius: 20px;
+      margin-bottom: 0.4rem;
+    }
+
+    .v-step-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: 0.45rem;
+    }
+
+    /* Checklist (Section 16) */
+    .checklist-toolbar {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      padding: 1rem 1.2rem;
+      margin: 1.1rem 0 1rem;
+    }
+
+    .checklist-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .checklist-stats span b {
+      color: var(--primary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background-color: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      margin-bottom: 0.75rem;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      border-radius: 20px;
+      transition: width 0.2s ease;
+    }
+
+    .checklist-items {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .checklist-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.85rem 1.05rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .checklist-row:last-child {
+      border-bottom: none;
+    }
+
+    .checklist-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      margin-top: 0.2rem;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .checklist-row label {
+      cursor: pointer;
+      flex: 1;
+      font-size: 0.96rem;
+    }
+
+    .checklist-row.is-done label {
+      color: var(--text-secondary);
+    }
+
+    /* Financial Calculator */
+    .calc-panel {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--secondary);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      padding: 1.5rem 1.35rem;
+      margin: 1.25rem 0 1.75rem;
+    }
+
+    .calc-group-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--secondary);
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--border);
+      margin: 1.25rem 0 0.85rem;
+    }
+
+    .calc-group-title:first-child {
+      margin-top: 0;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+    }
+
+    .field-box {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .field-box label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .field-box .field-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .field-box input, .field-box select {
+      min-height: 42px;
+      padding: 0.45rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      background-color: var(--bg-main);
+    }
+
+    .field-box input:focus, .field-box select:focus {
+      background-color: var(--surface);
+      border-color: var(--primary);
+    }
+
+    .field-error {
+      font-size: 0.8rem;
+      color: var(--error);
+      font-weight: 600;
+      min-height: 1.1em;
+    }
+
+    .calc-alert {
+      padding: 0.85rem 1.05rem;
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--warning);
+      border-radius: 8px;
+      background-color: #FCFBF8;
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      margin: 0.85rem 0;
+      display: none;
+    }
+
+    .calc-alert.visible {
+      display: block;
+    }
+
+    .calc-alert.error-alert {
+      border-right-color: var(--error);
+      background-color: #FDF7F7;
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background-color: var(--bg-main);
+      margin-top: 1rem;
+    }
+
+    .result-cell {
+      padding: 0.8rem 0.95rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .result-cell:last-child {
+      border-bottom: none;
+    }
+
+    .result-cell-label {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .result-cell-val {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    .result-cell.accent-cell {
+      background-color: var(--accent-soft);
+    }
+
+    .result-cell.accent-cell .result-cell-val {
+      font-size: 1.35rem;
+      color: var(--primary);
+    }
+
+    .val-positive { color: var(--success) !important; }
+    .val-negative { color: var(--error) !important; }
+    .val-pending { color: var(--warning) !important; }
+
+    /* Scenarios */
+    .scenario-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+
+    .scenario-assumptions {
+      background-color: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Charts */
+    .chart-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      padding: 1.25rem;
+      margin: 1.25rem 0;
+    }
+
+    .chart-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: 0.25rem;
+    }
+
+    .chart-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 0.85rem;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      font-family: var(--font-sans);
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 3rem;
+      padding: 1.65rem 1.25rem;
+      border-top: 3px solid var(--secondary);
+      background-color: var(--surface);
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       06. RESPONSIVE BREAKPOINTS (MOBILE FIRST)
+       ========================================================================== */
+    @media (min-width: 768px) {
+      .main-column {
+        padding-left: 2rem;
+        padding-right: 2rem;
+      }
+
+      .hero-block {
+        padding: 2.75rem 2.5rem;
+      }
+
+      .section-body-card, .calc-panel {
+        padding: 1.85rem 2rem;
+      }
+
+      .overview-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .overview-item {
+        border-left: 1px solid var(--border);
+      }
+
+      .overview-item:nth-child(even) {
+        border-left: none;
+      }
+
+      .calc-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .results-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .result-cell {
+        border-left: 1px solid var(--border);
+      }
+
+      .result-cell:nth-child(even) {
+        border-left: none;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .mobile-index-btn {
+        display: none;
+      }
+
+      .index-drawer, .drawer-backdrop {
+        display: none !important;
+      }
+
+      .desktop-sidebar {
+        display: block;
+        position: fixed;
+        top: calc(var(--header-h) + 3px);
+        right: 0;
+        bottom: 0;
+        width: var(--sidebar-w);
+        background-color: var(--secondary);
+        color: #ffffff;
+        border-left: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: -4px 0 20px rgba(15, 35, 66, 0.15);
+        overflow-y: auto;
+        padding: 1.25rem 0.9rem;
+        z-index: 800;
+      }
+
+      .page-shell {
+        display: flex;
+      }
+
+      .main-column {
+        margin-right: var(--sidebar-w);
+        flex: 1;
+        min-width: 0;
+        padding-left: 2.5rem;
+        padding-right: 2.5rem;
+      }
+
+      .overview-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .overview-item {
+        border-left: 1px solid var(--border);
+      }
+
+      .overview-item:nth-child(3n) {
+        border-left: none;
+      }
+
+      .results-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .result-cell {
+        border-left: 1px solid var(--border);
+      }
+
+      .result-cell:nth-child(3n) {
+        border-left: none;
+      }
+    }
+
+    @media (min-width: 1440px) {
+      .main-column {
+        padding-left: 3.5rem;
+        padding-right: 3.5rem;
+      }
+    }
+
+    /* مبالغ مختلطة (رقم + كلمة عربية) تُقرأ من اليمين */
+    .result-cell-val.num, td.num { direction: rtl; text-align: right; }
+
+    .chart-svg { direction: ltr; }
+    .chart-svg text { unicode-bidi: plaintext; }
+    .chart-box { overflow-x: auto; }
+
+    .calc-grid, .field-box, .result-cell, .scenario-assumptions { min-width: 0; }
+    .field-box input, .field-box select { width: 100%; min-width: 0; }
+
+    @media (max-width: 767px) {
+      .calc-grid, .results-grid { grid-template-columns: minmax(0, 1fr); }
+      .chart-svg { min-width: 600px; }
+      .scenario-switcher .text-btn { flex: 1 1 100%; }
+    }
+
+    @media (max-width: 480px) {
+      .site-header { padding: 0 0.6rem; gap: 0.4rem; }
+      .header-sub, .header-progress-text { display: none; }
+      .header-title { font-size: 0.72rem; white-space: normal; line-height: 1.3; }
+      .header-controls { gap: 0.3rem; }
+      .header-controls .text-btn { padding: 0.35rem 0.55rem; font-size: 0.78rem; }
+    }
+
+    /* ==========================================================================
+       07. PRINT STYLESHEET
+       ========================================================================== */
+    @media print {
+      .site-header,
+      .reading-progress-wrap,
+      .search-panel,
+      .index-drawer,
+      .drawer-backdrop,
+      .desktop-sidebar,
+      .hero-actions,
+      .scenario-switcher,
+      #resetChecklistBtn,
+      #resetCalcBtn {
+        display: none !important;
+      }
+
+      body {
+        background-color: #FFFFFF;
+        color: #171717;
+        font-size: 12pt;
+        line-height: 1.55;
+      }
+
+      .page-shell {
+        padding-top: 0;
+        padding-bottom: 0;
+      }
+
+      .main-column {
+        margin-right: 0;
+        padding: 0;
+        max-width: 100%;
+      }
+
+      .content-container {
+        max-width: 100%;
+      }
+
+      * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .section-body-card, .table-wrap, .calc-panel, .chart-box, .overview-grid {
+        box-shadow: none;
+      }
+
+      .hero-block, .chart-box, .callout-note, .checklist-row, .result-cell, .field-box {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      h2, h3 {
+        break-after: avoid;
+      }
+
+      .chart-svg {
+        min-width: 0;
+      }
+
+      tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .table-wrap {
+        overflow: visible;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Fixed Header -->
+  <header class="site-header" role="banner">
+    <div class="header-brand">
+      <div class="header-title"><bdi lang="en">Hoodies Brand Proposal</bdi></div>
+      <div class="header-sub">مقترح إنشاء وإدارة علامة تجارية</div>
+    </div>
+
+    <div class="header-controls">
+      <span class="header-progress-text num" id="headerProgressText" aria-label="نسبة التقدم في القراءة">0%</span>
+      <button type="button" class="text-btn mobile-index-btn" id="openDrawerBtn" aria-expanded="false" aria-controls="indexDrawer">
+        الفهرس
+      </button>
+      <button type="button" class="text-btn" id="toggleSearchBtn" aria-expanded="false" aria-controls="searchPanel">
+        بحث
+      </button>
+      <button type="button" class="text-btn" id="printReportBtn">
+        طباعة التقرير
+      </button>
+    </div>
+  </header>
+
+  <div class="reading-progress-wrap" aria-hidden="true">
+    <div class="reading-progress-bar" id="readingProgressBar"></div>
+  </div>
+
+  <!-- Search Bar -->
+  <div class="search-panel" id="searchPanel" role="region" aria-label="البحث داخل التقرير">
+    <div class="search-inner">
+      <input type="search" id="searchInput" class="search-input" placeholder="ابحث في بنود التقرير والأرقام والمصطلحات..." aria-label="كلمة البحث">
+      <button type="button" class="text-btn" id="prevHitBtn">السابق</button>
+      <button type="button" class="text-btn" id="nextHitBtn">التالي</button>
+      <button type="button" class="text-btn" id="clearSearchBtn">مسح</button>
+      <div class="search-status" id="searchStatus">أدخل كلمة للبحث داخل محتوى التقرير.</div>
+    </div>
+  </div>
+
+  <!-- Mobile Index Drawer & Backdrop -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <nav class="index-drawer" id="indexDrawer" aria-label="فهرس التقرير">
+    <div class="index-heading">
+      <span>فهرس التقرير</span>
+      <button type="button" class="text-btn" id="closeDrawerBtn">إغلاق</button>
+    </div>
+    <ul class="toc-list" id="mobileTocList"></ul>
+  </nav>
+
+  <!-- Page Shell -->
+  <div class="page-shell">
+    <!-- Desktop Sidebar Index -->
+    <aside class="desktop-sidebar" aria-label="فهرس الأقسام">
+      <div class="index-heading">
+        <span>فهرس الأقسام (17)</span>
+      </div>
+      <ul class="toc-list" id="desktopTocList"></ul>
+    </aside>
+
+    <!-- Main Content Column -->
+    <main class="main-column" id="mainContent" tabindex="-1">
+      <div class="content-container">
+
+        <!-- Hero Section -->
+        <section id="hero" class="hero-block" aria-labelledby="heroHeading">
+          <div class="hero-kicker"><bdi lang="en">BUSINESS PROPOSAL</bdi></div>
+          <h1 class="hero-title" id="heroHeading">مقترح مشروع إنشاء وإدارة براند ملابس شبابي</h1>
+          <div class="hero-en-title"><bdi lang="en">Hoodies Brand — Business &amp; Marketing Proposal</bdi></div>
+          <div class="hero-recipient">مقدم إلى: المهندس محمود الخطيب</div>
+          <p class="hero-desc">
+            مقترح متكامل لإنشاء وإدارة براند ملابس شبابي متخصص في الهوديز، يتناول فكرة المشروع، ونظام توفير المنتجات والمخزون، واستراتيجية المنتجات والتسعير، ودراسة السوق والمنافسين، والهوية التجارية، وإدارة المنصات والمحتوى والإعلانات الممولة، وقنوات البيع والشحن، ودراسة الجدوى المبدئية ونطاق الخدمات والأتعاب وخطة الإطلاق ومؤشرات الأداء ومتطلبات البدء والتوصية النهائية، مرفقًا بأدوات تفاعلية للدراسة المالية والسيناريوهات.
+          </p>
+          <div class="hero-actions">
+            <a href="#sec-01" class="action-btn action-btn-primary">استعراض التقرير</a>
+            <a href="#financial-study-tools" class="action-btn action-btn-outline">الدراسة المالية</a>
+          </div>
+        </section>
+
+        <!-- Executive Overview -->
+        <section id="executive-overview" class="report-section" aria-labelledby="execOverviewHeading">
+          <span class="section-code">EXECUTIVE OVERVIEW</span>
+          <h2 class="section-heading" id="execOverviewHeading">نظرة عامة تنفيذية على الأرقام التخطيطية</h2>
+          <p>
+            يعرض هذا الملخص التمهيدي أبرز الأرقام والمؤشرات التخطيطية الواردة في التقرير لتسهيل القراءة السريعة، ولا يُعد بديلًا عن أي جزء أو تفصيل ورد في الأقسام السبعة عشر للمقترح الأصلي.
+          </p>
+
+          <div class="overview-grid" role="list">
+            <div class="overview-item" role="listitem">
+              <span class="overview-label">المخزون المبدئي المقترح</span>
+              <span class="overview-val"><span class="num">300</span> قطعة على الأقل</span>
+            </div>
+            <div class="overview-item" role="listitem">
+              <span class="overview-label">المجموعة الأساسية</span>
+              <span class="overview-val"><span class="num">8</span> ألوان</span>
+            </div>
+            <div class="overview-item" role="listitem">
+              <span class="overview-label">تكلفة القطعة</span>
+              <span class="overview-val"><span class="num">300 – 400</span> جنيه</span>
+            </div>
+            <div class="overview-item" role="listitem">
+              <span class="overview-label">سعر البيع المستهدف</span>
+              <span class="overview-val"><span class="num">600 – 800</span> جنيه</span>
+            </div>
+            <div class="overview-item" role="listitem">
+              <span class="overview-label">نسبة الزيادة على التكلفة</span>
+              <span class="overview-val"><span class="num">100%</span></span>
+            </div>
+            <div class="overview-item" role="listitem">
+              <span class="overview-label">تكلفة الحصول على الأوردر</span>
+              <span class="overview-val"><span class="num">60 – 80</span> جنيه</span>
+            </div>
+            <div class="overview-item" role="listitem">
+              <span class="overview-label">الميزانية الإعلانية اليومية</span>
+              <span class="overview-val"><span class="num">750 – 1,250</span> جنيه</span>
+            </div>
+            <div class="overview-item" role="listitem">
+              <span class="overview-label">الميزانية الإعلانية الشهرية</span>
+              <span class="overview-val"><span class="num">22,500 – 37,500</span> جنيه</span>
+            </div>
+            <div class="overview-item" role="listitem">
+              <span class="overview-label">تكلفة إنشاء المتجر</span>
+              <span class="overview-val"><span class="num">4,000</span> جنيه</span>
+            </div>
+            <div class="overview-item" role="listitem">
+              <span class="overview-label">أتعاب الإدارة الشهرية</span>
+              <span class="overview-val"><span class="num">6,000</span> جنيه</span>
+            </div>
+            <div class="overview-item featured-capital" role="listitem">
+              <span class="overview-label">الاحتياج المالي المبدئي</span>
+              <span class="overview-val"><span class="num">122,500 – 167,500</span> جنيه</span>
+            </div>
+          </div>
+
+          <p class="note-text">
+            تنويه: جميع الأرقام أعلاه تقديرية وتخطيطية، ولا تشمل جميع المصروفات غير المحددة أو المصروفات التشغيلية الإضافية التي لم يتم تحديدها في الدراسة المبدئية.
+          </p>
+        </section>
+
+        <!-- ======================================================================
+             SECTION 01 — فكرة المشروع
+             ====================================================================== -->
+        <section id="sec-01" class="report-section" aria-labelledby="s01Heading">
+          <span class="section-code">SECTION 01</span>
+          <h2 class="section-heading" id="s01Heading">فكرة المشروع</h2>
+
+          <div class="section-body-card">
+            <p>
+              يتمثل المشروع في إنشاء وإدارة براند ملابس شبابي متخصص في الهوديز (<bdi lang="en">Hoodies Brand</bdi>)، مع التركيز على تقديم منتجات شتوية شبابية تناسب ذوق الفئة المستهدفة وتلبي احتياجاتها اليومية من حيث الشكل والراحة والعملية.
+            </p>
+            <p>
+              يعتمد المشروع على البيع أونلاين من خلال منصات التواصل الاجتماعي والمتجر الإلكتروني، مدعومًا بالتسويق الرقمي والإعلانات الممولة (<bdi lang="en">Paid Ads</bdi>)، وبناء علامة تجارية لها هوية واضحة ومميزة في السوق.
+            </p>
+            <p>
+              تقوم فكرة المشروع على الجمع بين جودة المنتجات، والتسعير المناسب، والمحتوى التسويقي الجذاب، وتجربة الشراء السهلة، بهدف بناء قاعدة عملاء وخلق فرص توسع مستقبلية داخل سوق الملابس الشبابية.
+            </p>
+            <p style="margin-bottom: 0;">
+              تُعد منصات <bdi lang="en">Facebook</bdi> و<bdi lang="en">Instagram</bdi> و<bdi lang="en">TikTok</bdi> من المنصات الأساسية المتوقع الاعتماد عليها في الوصول إلى الجمهور المستهدف، والتفاعل معه، وتحقيق المبيعات، إلى جانب المتجر الإلكتروني كقناة بيع منظمة.
+            </p>
+          </div>
+        </section>
+
+        <!-- ======================================================================
+             SECTION 02 — نظام توفير المنتجات والمخزون
+             ====================================================================== -->
+        <section id="sec-02" class="report-section" aria-labelledby="s02Heading">
+          <span class="section-code">SECTION 02</span>
+          <h2 class="section-heading" id="s02Heading">نظام توفير المنتجات والمخزون</h2>
+
+          <div class="section-body-card">
+            <p>
+              تُعد إدارة المخزون وتوفير المنتجات من أهم القرارات التشغيلية في المشروع؛ لأنها تؤثر بشكل مباشر على سرعة التنفيذ، وتوافر المقاسات والألوان، وتكلفة الشراء، ونسب إلغاء الطلبات أو تأخرها، وتجربة العميل النهائي.
+            </p>
+            <p>
+              يمكن إدارة توفير المنتجات في المشروع من خلال نظامين رئيسيين:
+            </p>
+
+            <h3 class="sub-heading">النظام الأول: العمل بدون مخزون (<bdi lang="en">Stockless Model</bdi>)</h3>
+            <p>
+              في هذا النظام، لا يتم شراء كميات وتخزينها مسبقًا قبل البيع، وإنما يتم توفير المنتج أو تجهيزه بعد ورود الطلب من العميل أو بالتنسيق المباشر مع المصانع والموردين حسب الطلب.
+            </p>
+            <p>
+              تبدأ دورة تنفيذ الطلب في هذا النظام من استلام بيانات الأوردر، ثم التواصل مع المصنع أو المورد لتأكيد توفر القطعة المطلوبة بالمقاس واللون المناسب، ثم استلامها أو تجهيزها، وإذا كان الهودي سادة يتم إرساله للطباعة أو التجهيز، ثم تغليفه وتسليمه لشركة الشحن، ومتابعته حتى وصوله للعميل وتحصيل قيمته.
+            </p>
+            <p>
+              الميزة الأساسية لهذا النظام هي تقليل تجميد رأس المال في بداية المشروع وعدم تحمّل تكلفة شراء مخزون كامل قبل اختبار السوق والطلب الفعلي.
+            </p>
+            <p>
+              ولكن في المقابل، يرتبط العمل بدون مخزون بعدة مخاطر وسلبيات تشغيلية، من أبرزها:
+            </p>
+            <ul>
+              <li>عدم استقرار المصانع أو تأخرها في التسليم.</li>
+              <li>عدم ضمان توافر المنتجات في الوقت المطلوب.</li>
+              <li>عدم ضمان توافر جميع المقاسات والألوان باستمرار.</li>
+              <li>احتمالية تغيير الأسعار أو فرض حد أدنى للكميات (<bdi lang="en">MOQ</bdi>) من بعض المصانع أو الموردين.</li>
+              <li>احتمالية حدوث مشكلات أو تأخيرات في الطباعة أو التجهيز في حال وجود منتجات مطبوعة.</li>
+              <li>صعوبة الالتزام بمواعيد شحن وتسليم ثابتة للعملاء.</li>
+              <li>التأثير المحتمل على تجربة العميل وسمعة البراند في حال تأخر الطلبات أو إلغائها بسبب عدم التوفر.</li>
+            </ul>
+
+            <h3 class="sub-heading">النظام الثاني: العمل بنظام المخزون (<bdi lang="en">Stock Model</bdi>)</h3>
+            <p>
+              في هذا النظام، يتم توفير مخزون مبدئي من المنتجات قبل أو مع بدء التشغيل الفعلي والحملات الإعلانية، بحيث تكون المنتجات جاهزة للتجهيز والشحن فور تأكيد الطلبات.
+            </p>
+            <p>
+              نوصي في هذا النظام بتوفير مخزون مبدئي لا يقل عن <strong class="num">300</strong> قطعة، وذلك لعدة أسباب عملية:
+            </p>
+            <ul>
+              <li>ضمان توافر المنتجات الجاهزة للبيع.</li>
+              <li>القدرة على التحكم بشكل أفضل في الألوان والمقاسات المطلوبة.</li>
+              <li>تقليل احتمالية إلغاء الطلبات بسبب نفاد المقاس أو اللون بعد طلب العميل.</li>
+              <li>سرعة تجهيز الطلبات وتسليمها لشركات الشحن.</li>
+              <li>ثبات تكلفة شراء المخزون المبدئي مقارنة بالشراء المتقطع.</li>
+              <li>سهولة التخطيط للحملات الإعلانية وزيادة الإنفاق عند وجود طلب جيد دون القلق من نفاد الكمية سريعًا.</li>
+              <li>تحسين تجربة العميل ورفع فرص تكرار الشراء.</li>
+            </ul>
+
+            <h3 class="sub-heading">مقارنة بين النظامين</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>وجه المقارنة</th>
+                    <th>العمل بدون مخزون (<bdi lang="en">Stockless Model</bdi>)</th>
+                    <th>العمل بنظام المخزون (<bdi lang="en">Stock Model</bdi> — <span class="num">300</span> قطعة فأكثر)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>رأس المال</td>
+                    <td>لا يتطلب تجميد رأس مال في مخزون مبدئي، لكنه يحتاج إلى سيولة تشغيلية لشراء المنتجات عند ورود الطلبات، بالإضافة إلى تكلفة موظف تنفيذ الطلبات (<span class="num">4,000</span> جنيه شهريًا).</td>
+                    <td>يتطلب رأس مال مبدئي لتوفير المخزون (مثال التقرير: <span class="num">300</span> قطعة بتكلفة <span class="num">300 – 400</span> جنيه للقطعة = <span class="num">90,000 – 120,000</span> جنيه).</td>
+                  </tr>
+                  <tr>
+                    <td>المخاطرة المالية</td>
+                    <td>مخاطرة أقل من حيث تكدس المخزون أو عدم بيع كميات مشتراة مسبقًا، مع وجود مخاطر تشغيلية وتغيّر أسعار أو شروط الموردين.</td>
+                    <td>مخاطرة أعلى من حيث تجميد السيولة في المخزون أو بطء تصريف بعض المقاسات أو الألوان إذا لم يتم اختيارها بدقة.</td>
+                  </tr>
+                  <tr>
+                    <td>المخاطرة التشغيلية</td>
+                    <td>مرتفعة نسبيًا بسبب الاعتماد على توفر الخامات/المنتجات لدى المصانع وقت الطلب، واحتمالية التأخير أو عدم الالتزام بالمواعيد أو مشكلات الطباعة والتجهيز.</td>
+                    <td>أقل فيما يتعلق بتوفر القطعة وقت الطلب، مع الحاجة إلى إدارة جيدة للمخزون ومتابعة حركة البيع وتفادي نفاد الكميات الأكثر طلبًا.</td>
+                  </tr>
+                  <tr>
+                    <td>توافر المنتجات</td>
+                    <td>غير مضمون بالكامل؛ يعتمد على جاهزية المصانع والموردين وقت ورود الأوردر.</td>
+                    <td>متوفر ضمن الكمية المخزنة (الحد الأدنى المقترح <span class="num">300</span> قطعة) حتى يتم استهلاكها أو نفاد أجزاء منها.</td>
+                  </tr>
+                  <tr>
+                    <td>سرعة التنفيذ</td>
+                    <td>أبطأ في كثير من الحالات؛ لوجود خطوات توفير/شراء/طباعة أو تجهيز بعد استلام الطلب.</td>
+                    <td>أسرع في التجهيز والتسليم لشركة الشحن لوجود المنتج جاهزًا.</td>
+                  </tr>
+                  <tr>
+                    <td>ثبات الأسعار</td>
+                    <td>عرضة لاحتمالية تغيير الأسعار أو فرض حد أدنى للكميات من المصانع أو الموردين.</td>
+                    <td>التكلفة ثابتة للكمية التي تم شراؤها وتخزينها بالفعل، مع إمكانية تغيّر تكلفة إعادة الشراء مستقبلًا.</td>
+                  </tr>
+                  <tr>
+                    <td>إدارة المقاسات والألوان</td>
+                    <td>أصعب من حيث ضمان توفر كل مقاس ولون في اللحظة المطلوبة دون تأخير أو إلغاء.</td>
+                    <td>أكثر انضباطًا ضمن المخزون المتاح، مع ضرورة متابعة مبيعات كل موديل ومقاس ولون لتفادي العجز.</td>
+                  </tr>
+                  <tr>
+                    <td>تجربة العميل</td>
+                    <td>قد تتأثر سلبًا إذا حدث تأخير في التجهيز أو الشحن أو نقص في المقاسات والألوان بعد الطلب.</td>
+                    <td>أفضل من حيث سرعة الشحن والالتزام بالمواعيد وتقليل الإلغاء، بشرط جودة المنتج وخدمة العملاء والشحن.</td>
+                  </tr>
+                  <tr>
+                    <td>قابلية التوسع</td>
+                    <td>محدودة أو أكثر صعوبة عند زيادة حجم الطلبات بسبب ضغوط التوريد والتنفيذ والالتزام بالمواعيد.</td>
+                    <td>أكثر جاهزية للتوسع والـ <bdi lang="en">Scaling</bdi> عند ثبات الطلب، بشرط توفر مخزون كافٍ وإعادة تعويضه في الوقت المناسب.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 class="sub-heading">شروط العمل بدون مخزون (في حال اختياره)</h3>
+            <p>
+              إذا تم اختيار العمل بدون مخزون، فيجب الالتزام بعدة شروط أساسية لضمان تقليل المشكلات التشغيلية قدر الإمكان:
+            </p>
+            <ul>
+              <li>التعامل مع أكثر من مصنع أو مورد وعدم الاعتماد على مصدر واحد فقط.</li>
+              <li>توفير مصانع بديلة جاهزة للتدخل في حال تأخر المصنع الأساسي أو عدم توفر الخامات أو الموديلات لديه.</li>
+              <li>الاتفاق الواضح مسبقًا على ثبات مواصفات الخامات والموديلات، وتوافر المقاسات والألوان، والأسعار، وسرعة تنفيذ الطلبات، وتوفير بدائل فورية عند الحاجة.</li>
+            </ul>
+
+            <h3 class="sub-heading">موظف تنفيذ الطلبات (في نظام عدم وجود مخزون)</h3>
+            <p>
+              في حال الاعتماد على نظام العمل بدون مخزون، يبرز احتياج إلى شخص يتولى متابعة وتنفيذ الأوردرات بالكامل، وتكون مسؤولياته كالتالي:
+            </p>
+            <ol>
+              <li>استلام بيانات الأوردر.</li>
+              <li>التواصل مع المصنع أو المورد لتوفير القطعة المطلوبة.</li>
+              <li>متابعة تجهيز المنتج أو طباعته في حال وجود طباعة.</li>
+              <li>استلام المنتج والتأكد من سلامته ومطابقته للمواصفات والمقاس واللون المطلوب.</li>
+              <li>تغليف الأوردر وتجهيزه للشحن.</li>
+              <li>تسليم الشحنة إلى شركة الشحن.</li>
+              <li>متابعة حالة الشحنة مع شركة الشحن ومع العميل حتى الاستلام الفعلي.</li>
+              <li>متابعة تحصيل قيمة الأوردر من شركة الشحن وتسجيل حالته المالية.</li>
+              <li>التعامل مع أي مشكلة أو تأخير أو رفض استلام أو مرتجع يحدث أثناء التنفيذ أو الشحن.</li>
+            </ol>
+
+            <div class="callout-note highlight-accent" style="margin-bottom: 0;">
+              <p style="margin-bottom: 0.4rem;">
+                <strong>التكلفة الشهرية لموظف تنفيذ الطلبات:</strong> <span class="num">4,000</span> جنيه شهريًا، وهي تكلفة منفصلة تمامًا عن أتعاب الإدارة والتسويق.
+              </p>
+              <p style="margin-bottom: 0;">
+                <strong>آلية العمل:</strong> لا يوجد له شيفت عمل ثابت، وإنما يعمل وفقًا للأوردرات الواردة، ويتم تحديد <bdi lang="en">Deadline</bdi> واضح لتنفيذ وتسليم كل أوردر، وتنتهي مهمته الميدانية عند تسليم الشحنة، مع استمرار المتابعة حتى وصول الطلب للعميل وتحصيل قيمته.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================================================================
+             SECTION 03 — استراتيجية المنتجات والكوليكشن
+             ====================================================================== -->
+        <section id="sec-03" class="report-section" aria-labelledby="s03Heading">
+          <span class="section-code">SECTION 03</span>
+          <h2 class="section-heading" id="s03Heading">استراتيجية المنتجات والكوليكشن</h2>
+
+          <div class="section-body-card">
+            <p>
+              تعتمد استراتيجية المنتجات على البدء بشكل مدروس ومنظم، وتقسيم طرح المنتجات إلى مرحلتين أساسيتين:
+            </p>
+
+            <div class="v-timeline">
+              <div class="v-step">
+                <span class="v-step-marker">المرحلة الأولى</span>
+                <h3 class="v-step-title"><bdi lang="en">Basic Hoodies</bdi> (الهوديز السادة)</h3>
+                <p>
+                  نبدأ بالهوديز السادة كخطوة أولى عملية وواضحة؛ لأن الهودي السادة يمثل الطلب الأساسي والأكثر انتشارًا في السوق الشبابي، ويسهل اختبار جودته ومقاساته وألوانه وتسعيره وحملاته الإعلانية.
+                </p>
+                <p>
+                  يتم توفير مجموعة أساسية من <strong class="num">8</strong> ألوان، مع التركيز على جودة الخامات وجودة التشطيب (<bdi lang="en">Finishing</bdi>) وتوفير المقاسات المناسبة، واختيار الألوان الأكثر طلبًا في السوق، وتقديم مستوى جودة فوق المتوسطة مع الحفاظ على ثبات هذه الجودة.
+                </p>
+              </div>
+
+              <div class="v-step">
+                <span class="v-step-marker">المرحلة الثانية</span>
+                <h3 class="v-step-title"><bdi lang="en">Printed Hoodies</bdi> (الهوديز المطبوعة)</h3>
+                <p>
+                  يتم إدخال المنتجات المطبوعة تدريجيًا بعد الانطلاق والبدء في جمع البيانات الفعلية من السوق، وذلك بالاعتماد على:
+                </p>
+                <ul>
+                  <li>بيانات المبيعات الفعلية.</li>
+                  <li>اهتمامات الجمهور المستهدف.</li>
+                  <li>التصميمات الأكثر جذبًا للجمهور.</li>
+                  <li>نتائج الحملات الإعلانية.</li>
+                  <li>طلبات واستفسارات العملاء.</li>
+                  <li>المنتجات أو الألوان الأكثر مبيعًا.</li>
+                </ul>
+              </div>
+            </div>
+
+            <p class="note-text" style="margin-bottom: 0;">
+              ملاحظة: لم يحدد التقرير أسماء الألوان الثمانية بصورة نهائية معتمدة، ويتم اعتمادها وتحديدها خلال خطوات بدء المشروع بناءً على دراسة السوق وتوفر الخامات والطلب المتوقع.
+            </p>
+          </div>
+        </section>
+
+        <!-- ======================================================================
+             SECTION 04 — استراتيجية التسعير وتكلفة المنتجات
+             ====================================================================== -->
+        <section id="sec-04" class="report-section" aria-labelledby="s04Heading">
+          <span class="section-code">SECTION 04</span>
+          <h2 class="section-heading" id="s04Heading">استراتيجية التسعير وتكلفة المنتجات</h2>
+
+          <div class="section-body-card">
+            <p>
+              تُعد استراتيجية التسعير عنصرًا حاسمًا في نجاح المشروع واستمراريته؛ لأنها تحدد قدرة البراند على المنافسة، وتغطية التكاليف، وتحقيق هامش ربح مناسب يسمح بالتوسع الإعلاني والتشغيلي.
+            </p>
+            <p>
+              وفقًا للمعطيات المبدئية للمشروع:
+            </p>
+            <ul>
+              <li>تكلفة القطعة تتراوح بين <strong class="num">300</strong> و<strong class="num">400</strong> جنيه.</li>
+              <li>سعر البيع المستهدف يتراوح بين <strong class="num">600</strong> و<strong class="num">800</strong> جنيه.</li>
+              <li>نسبة الزيادة على التكلفة (<bdi lang="en">Markup</bdi>) تبلغ <strong class="num">100%</strong>.</li>
+            </ul>
+            <p>
+              يتناسب هذا النطاق السعري مع الجودة المستهدفة، ويوفر مرونة في التسعير، ويمنح المشروع القدرة على تقديم العروض والخصومات المدروسة دون الإضرار بهوية البراند أو ربحيته.
+            </p>
+
+            <h3 class="sub-heading">العروض والخصومات المقترحة</h3>
+            <ul>
+              <li>خصومات مواسم <bdi lang="en">Sales</bdi> في أوقات محددة ومدروسة.</li>
+              <li>عروض شراء قطعتين أو أكثر.</li>
+              <li>عروض لفترات محدودة لتحفيز سرعة اتخاذ قرار الشراء.</li>
+              <li>عروض تهدف إلى زيادة متوسط قيمة الأوردر (<bdi lang="en">Average Order Value</bdi>) وتشجيع العميل على إضافة قطع إضافية في الطلب الواحد.</li>
+            </ul>
+
+            <h3 class="sub-heading">الفرق بين المفاهيم المالية للتسعير والربحية</h3>
+            <p>
+              من المهم التفريق بدقة بين المصطلحات التالية عند قراءة التسعير والنتائج المالية:
+            </p>
+            <ul>
+              <li><strong><bdi lang="en">Markup</bdi> (نسبة الزيادة على التكلفة):</strong> نسبة الزيادة المضافة فوق تكلفة المنتج للوصول إلى سعر البيع.</li>
+              <li><strong><bdi lang="en">Gross Profit</bdi> (الربح الإجمالي):</strong> الفرق بين إجمالي الإيرادات وتكلفة البضاعة المباعة (<bdi lang="en">COGS</bdi>) قبل خصم بقية المصروفات التسويقية والتشغيلية والإدارية وغيرها.</li>
+              <li><strong><bdi lang="en">Gross Margin</bdi> (هامش الربح الإجمالي):</strong> نسبة الربح الإجمالي إلى الإيرادات (<span class="num">Gross Profit ÷ Revenue × 100</span>).</li>
+              <li><strong><bdi lang="en">Net Profit</bdi> (صافي الربح):</strong> ما يتبقى من الإيرادات بعد خصم تكلفة البضاعة المباعة وجميع المصروفات والتكاليف ذات الصلة بالنشاط.</li>
+            </ul>
+
+            <div class="callout-note highlight-accent" style="margin-bottom: 0;">
+              <p style="margin-bottom: 0.4rem;">
+                <strong>توضيح حسابي:</strong> زيادة السعر بنسبة <span class="num">100%</span> على تكلفة المنتج (مثلاً شراء القطعة بـ <span class="num">350</span> جنيه وبيعها بـ <span class="num">700</span> جنيه، أو <span class="num">300</span> جنيه وبيعها بـ <span class="num">600</span> جنيه، أو <span class="num">400</span> جنيه وبيعها بـ <span class="num">800</span> جنيه) تعادل هامش ربح إجمالي (<bdi lang="en">Gross Margin</bdi>) بنسبة <span class="num">50%</span> من سعر البيع، وذلك قبل خصم أي مصروفات أخرى، عند بيع المنتج بضعف تكلفته.
+              </p>
+              <p style="margin-bottom: 0;">
+                <strong>تنبيه مهم:</strong> نسبة الزيادة <span class="num">100%</span> على التكلفة لا تعني بأي حال من الأحوال صافي ربح بنسبة <span class="num">100%</span>.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================================================================
+             SECTION 05 — دراسة السوق والمنافسين
+             ====================================================================== -->
+        <section id="sec-05" class="report-section" aria-labelledby="s05Heading">
+          <span class="section-code">SECTION 05</span>
+          <h2 class="section-heading" id="s05Heading">دراسة السوق والمنافسين</h2>
+
+          <div class="section-body-card">
+            <p>
+              تُعد دراسة السوق والمنافسين خطوة أساسية لفهم واقع سوق الهوديز والملابس الشبابية، وتحديد موقع البراند بوضوح، وتجنب العشوائية في اختيار المنتجات أو التسعير أو الرسائل التسويقية.
+            </p>
+            <p>
+              تشمل دراسة السوق والمنافسين العناصر التالية:
+            </p>
+            <ul>
+              <li>تحليل سوق الهوديز والملابس الشبابية وفهم طبيعة الطلب وحركة السوق.</li>
+              <li>دراسة المنافسين المباشرين (البراندات والمتاجر التي تقدم هوديز وملابس شبابية مشابهة) والمنافسين غير المباشرين (البدائل الأخرى التي يتجه إليها الجمهور المستهدف في الملابس الشتوية أو الشراء أونلاين).</li>
+              <li>مراجعة أسعار المنافسين ومستويات الأسعار السائدة في السوق.</li>
+              <li>مقارنة الخامات والجودة ومستوى التشطيب لدى المنافسين.</li>
+              <li>تحديد الفئة العمرية والجمهور المستهدف بدقة.</li>
+              <li>دراسة احتياجات الجمهور والسلوك الشرائي للعملاء وعوامل اتخاذ قرار الشراء.</li>
+              <li>تحليل نقاط القوة ونقاط الضعف لدى المنافسين، وتحديد المميزات التنافسية التي يمكن أن يرتكز عليها البراند.</li>
+            </ul>
+
+            <p class="note-text" style="margin-bottom: 0;">
+              ملاحظة: هذه العناصر تمثل نطاق الدراسة التي يتم إجراؤها وتقييمها، ولا تتضمن نتائج دراسة لم يتم تنفيذها بعد أو أسماء منافسين أو أرقام سوقية غير واردة في التقرير.
+            </p>
+          </div>
+        </section>
+
+        <!-- ======================================================================
+             SECTION 06 — الهوية التجارية والبراند
+             ====================================================================== -->
+        <section id="sec-06" class="report-section" aria-labelledby="s06Heading">
+          <span class="section-code">SECTION 06</span>
+          <h2 class="section-heading" id="s06Heading">الهوية التجارية والبراند</h2>
+
+          <div class="section-body-card">
+            <p>
+              بناء هوية تجارية قوية ومتماسكة هو الأساس الذي يحوّل المنتجات من مجرد قطع ملابس إلى براند له شخصية واضحة وقيمة في ذهن العميل.
+            </p>
+
+            <h3 class="sub-heading">المسارات المقترحة للبراند</h3>
+            <p>
+              يُطرح أمام المهندس محمود الخطيب مساران فيما يتعلق باسم البراند وبدايته:
+            </p>
+            <ul>
+              <li><strong>المسار الأول:</strong> إنشاء براند جديد من البداية باسم وهوية يتم اختيارهما وتأسيسهما للمشروع.</li>
+              <li><strong>المسار الثاني:</strong> تطوير صفحة <bdi lang="en">ROVEN</bdi> التي تم إنشاؤها وعرضها بالفعل على المهندس محمود، والبناء عليها وتطوير هويتها وحضورها.</li>
+            </ul>
+            <p class="note-text">
+              تنويه: يُطرح اسم <bdi lang="en">ROVEN</bdi> كأحد الخيارات المطروحة المرتبطة بالصفحة التي تم إنشاؤها وعرضها مسبقًا، وليس باعتباره الاسم النهائي المعتمد دون قرار.
+            </p>
+
+            <h3 class="sub-heading">تفاصيل خطة الهوية التجارية</h3>
+            <p>
+              تشمل خطة الهوية التجارية الجوانب التالية:
+            </p>
+            <ul style="margin-bottom: 0;">
+              <li>تحديد شخصية البراند (<bdi lang="en">Brand Persona</bdi>) وروحه الشبابية.</li>
+              <li>اختيار الاسم التجاري المناسب.</li>
+              <li>تصميم أو تطوير اللوجو (<bdi lang="en">Logo</bdi>).</li>
+              <li>اختيار الألوان والخطوط والهوية البصرية (<bdi lang="en">Visual Identity</bdi>) المتكاملة.</li>
+              <li>تحديد أسلوب عرض المنتجات وأسلوب التواصل (<bdi lang="en">Tone of Voice</bdi>) مع الجمهور.</li>
+              <li>تصميم التغليف (<bdi lang="en">Packaging</bdi>) بما يعكس هوية البراند ويحافظ على المنتج ويحسن تجربة فتح الطلب (<bdi lang="en">Unboxing</bdi>).</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ======================================================================
+             SECTION 07 — استراتيجية المنصات الرقمية وإدارة المحتوى
+             ====================================================================== -->
+        <section id="sec-07" class="report-section" aria-labelledby="s07Heading">
+          <span class="section-code">SECTION 07</span>
+          <h2 class="section-heading" id="s07Heading">استراتيجية المنصات الرقمية وإدارة المحتوى</h2>
+
+          <div class="section-body-card">
+            <p>
+              يعتمد التواجد الرقمي للمشروع على ثلاث منصات رئيسية هي: <bdi lang="en">Facebook</bdi> و<bdi lang="en">Instagram</bdi> و<bdi lang="en">TikTok</bdi>، لما لها من انتشار واسع وتأثير مباشر في الوصول إلى الجمهور الشبابي وبناء الثقة وتحفيز المبيعات.
+            </p>
+
+            <h3 class="sub-heading">إنشاء الصفحات وتجهيزها وإدارتها</h3>
+            <p>
+              يشمل العمل على المنصات إنشاء الصفحات وتجهيزها وربطها وضبط إعداداتها بشكل احترافي، ثم إدارتها ومتابعة نشر المحتوى والتفاعل عليها بشكل منتظم، بما يضمن ظهور البراند بصورة متناسقة تعبر عن هويته.
+            </p>
+
+            <h3 class="sub-heading">حجم خطة المحتوى الشهري</h3>
+            <p>
+              يبلغ الحد الأدنى لخطة المحتوى <strong class="num">30</strong> محتوى شهريًا لكل منصة من المنصات الثلاث (<bdi lang="en">Facebook</bdi>، <bdi lang="en">Instagram</bdi>، <bdi lang="en">TikTok</bdi>).
+            </p>
+            <p>
+              وبحساب ثلاث منصات بحد أدنى <span class="num">30</span> محتوى لكل منصة شهريًا، يصل إجمالي عمليات النشر شهريًا إلى <strong class="num">90</strong> عملية نشر شهريًا كرقم مشتق من خطة النشر عبر المنصات الثلاث، ولا يعني ذلك بالضرورة إنتاج <span class="num">90</span> محتوى مختلفًا بالكامل من الصفر، إذ يمكن تكييف وتوزيع المحتوى بما يلائم طبيعة كل منصة.
+            </p>
+
+            <h3 class="sub-heading">أنواع المحتوى</h3>
+            <ul>
+              <li>تصوير المنتجات وعرض المنتجات بشكل واضح وجذاب.</li>
+              <li>إبراز جودة الخامات وإبراز التفاصيل الدقيقة للهوديز.</li>
+              <li>عرض الألوان والمقاسات المتاحة وتوضيح شكلها على اللبس.</li>
+              <li>إنتاج <bdi lang="en">Reels</bdi> ومقاطع فيديو قصيرة تناسب طبيعة المنصات الحالية.</li>
+              <li>المحتوى التسويقي الذي يبرز مزايا المنتج ويشجع على الشراء.</li>
+              <li>المحتوى التفاعلي لزيادة مشاركة الجمهور والتعليقات والآراء.</li>
+              <li>محتوى العروض والخصومات في أوقات الحملات أو المواسم.</li>
+              <li>المحتوى المعزز لهوية البراند وقيمته وشخصيته.</li>
+            </ul>
+
+            <h3 class="sub-heading">أهداف خطة المحتوى</h3>
+            <ul style="margin-bottom: 0;">
+              <li>بناء حضور رقمي قوي ومستمر للبراند.</li>
+              <li>زيادة الوعي بالبراند ومنتجاته لدى الجمهور المستهدف.</li>
+              <li>تعزيز الثقة والمصداقية أمام العملاء المحتملين.</li>
+              <li>زيادة التفاعل والوصول (<bdi lang="en">Reach</bdi>) على المنصات.</li>
+              <li>دعم الحملات الإعلانية وتحسين استجابة الجمهور للإعلانات.</li>
+              <li>مساعدة العملاء على اتخاذ قرار الشراء وتقليل التردد أو الاستفسارات العشوائية.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ======================================================================
+             SECTION 08 — استراتيجية الإعلانات الممولة
+             ====================================================================== -->
+        <section id="sec-08" class="report-section" aria-labelledby="s08Heading">
+          <span class="section-code">SECTION 08</span>
+          <h2 class="section-heading" id="s08Heading">استراتيجية الإعلانات الممولة</h2>
+
+          <div class="section-body-card">
+            <p>
+              تُعد الإعلانات الممولة المحرك الرئيسي لجذب الزيارات والعملاء المهتمين وتحقيق الأوردرات بوتيرة قابلة للقياس والتحسين المستمر.
+            </p>
+
+            <h3 class="sub-heading">الميزانية الإعلانية ومستهدف تكلفة الأوردر</h3>
+            <ul>
+              <li><strong>الميزانية الإعلانية اليومية:</strong> تتراوح بين حد أدنى <strong class="num">750</strong> جنيه وحد أقصى <strong class="num">1,250</strong> جنيه يوميًا.</li>
+              <li><strong>الميزانية الإعلانية الشهرية (على أساس <span class="num">30</span> يومًا):</strong> تتراوح بين حد أدنى <strong class="num">22,500</strong> جنيه وحد أقصى <strong class="num">37,500</strong> جنيه شهريًا.</li>
+              <li><strong>ملاحظة الضرائب:</strong> الميزانية الإعلانية المذكورة غير شاملة الضرائب.</li>
+              <li><strong>تكلفة الحصول على الأوردر المستهدفة (<bdi lang="en">Cost Per Order</bdi>):</strong> تتراوح بين <strong class="num">60</strong> و<strong class="num">80</strong> جنيه للأوردر الواحد.</li>
+            </ul>
+
+            <div class="callout-note warning-note">
+              <strong>تنويه تخطيطي:</strong> تكلفة الحصول على الأوردر المستهدفة (<span class="num">60 – 80</span> جنيه) تمثل هدفًا تخطيطيًا استرشاديًا وليست نتيجة مضمونة، حيث تتأثر بعوامل متعددة مثل جودة المنتج والسعر، وكفاءة الكريتيفز والاستهداف، والمنافسة، ومعدل التحويل، والظروف التشغيلية والسوقية.
+            </div>
+
+            <h3 class="sub-heading">الفرق بين تكلفة الحصول على الأوردر وتكلفة الإعلان لكل قطعة</h3>
+            <p>
+              من الضروري التفرقة بين هذين المؤشرين أثناء المتابعة المالية:
+            </p>
+            <ul>
+              <li><strong>تكلفة الحصول على الأوردر (<bdi lang="en">Cost Per Order</bdi>):</strong> متوسط الإنفاق الإعلاني اللازم للحصول على أوردر واحد بغض النظر عن عدد القطع داخل هذا الأوردر.</li>
+              <li><strong>تكلفة الإعلان لكل قطعة (<bdi lang="en">Ad Spend Per Item</bdi>):</strong> نصيب القطعة الواحدة المباعة من الإنفاق الإعلاني، ويُحسب بقسمة الإنفاق الإعلاني على عدد القطع المباعة.</li>
+            </ul>
+            <p>
+              وعندما يرتفع متوسط عدد القطع داخل الأوردر الواحد (<bdi lang="en">Items Per Order</bdi>)، يتوزع الإنفاق الإعلاني للأوردر على عدد أكبر من القطع، مما يقلل من تكلفة الإعلان لكل قطعة ويدعم ربحية المشروع وزيادة قيمة السلة الشرائية.
+            </p>
+
+            <h3 class="sub-heading">مسؤوليات إدارة الحملات الإعلانية</h3>
+            <ul style="margin-bottom: 0;">
+              <li>إعداد الاستراتيجيات الإعلانية المناسبة لأهداف المشروع ومراحله.</li>
+              <li>إعداد الخطط وتوزيع الميزانيات والحملات.</li>
+              <li>اختبار المنتجات لتحديد الأكثر استجابة وطلبًا.</li>
+              <li>اختبار الجمهور (<bdi lang="en">Audiences</bdi>) والشرائح والاهتمامات.</li>
+              <li>اختبار الكريتيفز (<bdi lang="en">Creatives</bdi>) من صور وفيديوهات ونصوص وزوايا تسويقية.</li>
+              <li>متابعة تكلفة الأوردر ومؤشرات الأداء بشكل مستمر.</li>
+              <li>تحسين الأداء (<bdi lang="en">Optimization</bdi>) وإيقاف العناصر الضعيفة ودعم العناصر الأفضل.</li>
+              <li>إعادة توزيع الميزانيات بناءً على النتائج الفعلية.</li>
+              <li>إعداد التقارير الشهرية وتقديم التوصيات التحسينية.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ======================================================================
+             SECTION 09 — قنوات البيع والمتجر الإلكتروني
+             ====================================================================== -->
+        <section id="sec-09" class="report-section" aria-labelledby="s09Heading">
+          <span class="section-code">SECTION 09</span>
+          <h2 class="section-heading" id="s09Heading">قنوات البيع والمتجر الإلكتروني</h2>
+
+          <div class="section-body-card">
+            <h3 class="sub-heading" style="margin-top: 0;">خيارات المتجر الإلكتروني (<bdi lang="en">E-commerce Store</bdi>)</h3>
+            <p>
+              تم طرح خيارين رئيسيين لإنشاء المتجر الإلكتروني:
+            </p>
+            <ul>
+              <li><strong><bdi lang="en">EasyOrder</bdi>:</strong> منصة مناسبة للتشغيل السريع والعملي وإدارة الطلبات.</li>
+              <li><strong><bdi lang="en">Shopify</bdi>:</strong> منصة تجارة إلكترونية معروفة بإمكاناتها وتوسعها.</li>
+            </ul>
+
+            <div class="callout-note highlight-accent">
+              <p style="margin-bottom: 0.4rem;">
+                <strong>التوصية:</strong> نوصي بالبدء باستخدام <bdi lang="en">EasyOrder</bdi> كخيار عملي ومناسب لمرحلة الانطلاق.
+              </p>
+              <p style="margin-bottom: 0.4rem;">
+                <strong>تكلفة الإنشاء:</strong> <span class="num">4,000</span> جنيه تُدفع مرة واحدة لإنشاء المتجر.
+              </p>
+              <p style="margin-bottom: 0;">
+                <strong>ملاحظات وشروط الإنشاء:</strong> تكلفة الإنشاء (<span class="num">4,000</span> جنيه) لا تشمل تكلفة الدومين (<bdi lang="en">Domain</bdi>)، ولا تشمل إضافة لغة ثانية.
+              </p>
+            </div>
+
+            <h3 class="sub-heading">مميزات المتجر الإلكتروني</h3>
+            <ul>
+              <li>تنظيم عرض المنتجات والألوان والمقاسات والأسعار وتفاصيل كل منتج في مكان واحد.</li>
+              <li>تمكين العميل من إتمام الطلب بنفسه في أي وقت دون انتظار رد فوري.</li>
+              <li>تقليل الضغط التشغيلي الناتج عن إدخال بيانات كل طلب يدويًا عبر الرسائل.</li>
+              <li>تنظيم بيانات العملاء والطلبات وسهولة متابعتها ومراجعتها.</li>
+              <li>دعم حملات الإعلانات الموجهة للمتجر وقياس التحويلات (<bdi lang="en">Conversions</bdi>) بشكل أوضح.</li>
+            </ul>
+
+            <h3 class="sub-heading">البيع عبر رسائل الصفحة (<bdi lang="en">Page Messages</bdi>) وعيوب الاعتماد عليها</h3>
+            <p>
+              يمكن استقبال الاستفسارات والطلبات عبر رسائل الصفحات، ولكن الاعتماد الأساسي أو الكلي على الرسائل يواجه عدة عيوب:
+            </p>
+            <ul>
+              <li>استهلاك كبير للوقت والمجهود في الرد المتكرر والاستفسارات المتشابهة.</li>
+              <li>الحاجة إلى متابعة مستمرة على مدار اليوم.</li>
+              <li>احتمالية تأخر الردود في أوقات الذروة أو الانشغال.</li>
+              <li>احتمالية فقدان فرص البيع إذا شعر العميل ببطء الاستجابة أو صعوبة إتمام الطلب.</li>
+            </ul>
+
+            <h3 class="sub-heading">تكاليف المودريشن (<bdi lang="en">Moderation</bdi>)</h3>
+            <p>
+              في حال الرغبة في توفير خدمة مودريشن للرد على الرسائل والتعليقات ومتابعة العملاء، تكون التكاليف الشهرية كالتالي:
+            </p>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>النظام</th>
+                    <th>عدد ساعات العمل</th>
+                    <th>التكلفة الشهرية</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>شيفت واحد</td>
+                    <td><span class="num">12</span> ساعة</td>
+                    <td><span class="num">2,500</span> جنيه</td>
+                  </tr>
+                  <tr>
+                    <td>شيفتان</td>
+                    <td><span class="num">24</span> ساعة إجمالًا</td>
+                    <td><span class="num">5,000</span> جنيه</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="note-text">
+              تنويه: تكلفة المودريشن منفصلة تمامًا عن أتعاب الإدارة والتسويق.
+            </p>
+
+            <div class="callout-note" style="margin-bottom: 0;">
+              <strong>التوصية النهائية لقنوات البيع:</strong> الاعتماد على المتجر الإلكتروني باعتباره قناة البيع الأساسية، واستخدام الرسائل كقناة مساعدة للرد على الاستفسارات ومساعدة العملاء الذين يفضلون التواصل المباشر أو يحتاجون إلى توضيح قبل الشراء.
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================================================================
+             SECTION 10 — اختيار شركة الشحن
+             ====================================================================== -->
+        <section id="sec-10" class="report-section" aria-labelledby="s10Heading">
+          <span class="section-code">SECTION 10</span>
+          <h2 class="section-heading" id="s10Heading">اختيار شركة الشحن</h2>
+
+          <div class="section-body-card">
+            <p>
+              تمثل شركة الشحن حلقة الوصل النهائية بين البراند والعميل، ولذلك فإن اختيارها بدقة يمثل أحد العوامل الحاسمة في نجاح المشروع وليس مجرد تفصيل لوجستي ثانوي.
+            </p>
+            <p>
+              يؤثر أداء شركة الشحن بشكل مباشر على نجاح عملية البيع، وتجربة العميل، والأرباح، وسمعة البراند، وكذلك على نسب رفض الشحنات ومواعيد التسليم؛ فالتأخير أو سوء معاملة المندوب أو عدم التنظيم قد يؤدي إلى رفض العميل للاستلام أو إرجاع الطلب، مما يحمّل المشروع تكاليف إضافية ويقلل من كفاءة التشغيل.
+            </p>
+
+            <h3 class="sub-heading">معايير تقييم واختيار شركات الشحن</h3>
+            <ul>
+              <li>سرعة استلام الشحنات (<bdi lang="en">Pickup</bdi>) من موقع التنفيذ أو المخزن.</li>
+              <li>سرعة التسليم للعملاء في مختلف المناطق.</li>
+              <li>التغطية الجغرافية للمحافظات والمناطق المستهدفة.</li>
+              <li>أسعار الشحن وتكلفة المرتجعات أو الشحنات غير المستلمة.</li>
+              <li>جودة خدمة العملاء وسهولة التواصل وحل المشكلات.</li>
+              <li>دقة ووضوح متابعة الشحنات وتحديث حالاتها.</li>
+              <li>سرعة التحصيل وسرعة تحويل الأموال (<bdi lang="en">Cash Settlement</bdi>) للبراند.</li>
+              <li>معدلات المرتجعات والشحنات المرفوضة.</li>
+              <li>الالتزام بالمواعيد المتفق عليها.</li>
+              <li>أسلوب تعامل المناديب مع العميل النهائي وتمثيلهم للبراند أمامه.</li>
+            </ul>
+
+            <p class="note-text" style="margin-bottom: 0;">
+              ملاحظة: لم يتم اختيار شركة شحن محددة نهائيًا في هذا المقترح لعدم وجود معلومات مؤكدة معتمدة بعد، ويتم المفاضلة والاختيار بناءً على المعايير أعلاه والعروض والشروط الفعلية وقت التنفيذ.
+            </p>
+          </div>
+        </section>
+
+        <!-- ======================================================================
+             SECTION 11 — توزيع المخزون وإدارة المنتجات
+             ====================================================================== -->
+        <section id="sec-11" class="report-section" aria-labelledby="s11Heading">
+          <span class="section-code">SECTION 11</span>
+          <h2 class="section-heading" id="s11Heading">توزيع المخزون وإدارة المنتجات</h2>
+
+          <div class="section-body-card">
+            <p>
+              عند اعتماد نظام المخزون وتوفير مخزون مبدئي يبلغ <strong class="num">300</strong> قطعة على الأقل، يجب إدارة توزيع هذه الكمية ومتابعتها بوعي لضمان تحقيق أفضل استفادة وتقليل احتمالات نفاد الأصناف المطلوبة أو بقاء أصناف أخرى دون حركة.
+            </p>
+            <p>
+              تشمل خطة توزيع المخزون وإدارة المنتجات الجوانب التالية:
+            </p>
+            <ul>
+              <li>توزيع الكمية عبر الألوان الثمانية الأساسية والمقاسات المختلفة مع مراعاة اختلاف الطلب المتوقع بين لون وآخر وبين مقاس وآخر.</li>
+              <li>متابعة المبيعات لكل موديل ولكل مقاس ولكل لون بشكل دوري ومنتظم.</li>
+              <li>تحديد المنتجات والألوان والمقاسات الأسرع في البيع والأعلى طلبًا.</li>
+              <li>إعادة شراء المنتجات الأكثر طلبًا في الوقت المناسب للحفاظ على استمرارية البيع.</li>
+              <li>تجنب تكدس المخزون أو الإفراط في شراء كميات غير مدروسة.</li>
+              <li>اتخاذ قرارات التوريد وإعادة الشراء بناءً على البيانات الفعلية للمبيعات والطلب وليس على التخمين.</li>
+            </ul>
+
+            <p class="note-text" style="margin-bottom: 0;">
+              ملاحظة: لا يوجد توزيع نهائي معتمد للكميات أو المقاسات أو الألوان داخل التقرير، ويتم وضعه وتعديله وفقًا للبيانات الفعلية وحجم التوريد المتاح.
+            </p>
+          </div>
+        </section>
+
+        <!-- ======================================================================
+             SECTION 12 — دراسة الجدوى المبدئية والتكاليف المتوقعة
+             ====================================================================== -->
+        <section id="sec-12" class="report-section" aria-labelledby="s12Heading">
+          <span class="section-code">SECTION 12</span>
+          <h2 class="section-heading" id="s12Heading">دراسة الجدوى المبدئية والتكاليف المتوقعة</h2>
+
+          <div class="section-body-card">
+            <p>
+              تُعد هذه الدراسة تقديرًا مبدئيًا وتخطيطيًا لتكاليف ومصروفات بدء وتشغيل المشروع، وتهدف إلى إعطاء صورة واضحة عن الاحتياجات المالية المبدئية وهيكل التكاليف والربحية قبل اتخاذ القرار النهائي.
+            </p>
+
+            <!-- أولًا -->
+            <h3 class="sub-heading">أولًا: رأس المال المخصص للمخزون</h3>
+            <p>
+              بناءً على التوصية بتوفير مخزون مبدئي لا يقل عن <span class="num">300</span> قطعة، وبتكلفة شراء للقطعة تتراوح بين <span class="num">300</span> و<span class="num">400</span> جنيه:
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>البند</th>
+                    <th>التكلفة</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="num">300</span> قطعة × <span class="num">300</span> جنيه</td>
+                    <td><span class="num">90,000</span> جنيه</td>
+                  </tr>
+                  <tr>
+                    <td><span class="num">300</span> قطعة × <span class="num">400</span> جنيه</td>
+                    <td><span class="num">120,000</span> جنيه</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- ثانيًا -->
+            <h3 class="sub-heading">ثانيًا: تكاليف التأسيس</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>البند</th>
+                    <th>التكلفة</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>إنشاء متجر <bdi lang="en">EasyOrder</bdi></td>
+                    <td><span class="num">4,000</span> جنيه</td>
+                  </tr>
+                  <tr>
+                    <td>إنشاء وتجهيز صفحات السوشيال ميديا</td>
+                    <td>ضمن خدمات الإدارة</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note-text">
+              استثناءات وملاحظات: تكلفة إنشاء المتجر (<span class="num">4,000</span> جنيه) تُدفع مرة واحدة، ولا تشمل تكلفة الدومين ولا إضافة لغة ثانية. كما لا تشمل تكاليف التأسيس أي مصروفات إضافية غير مذكورة مثل تصميم أو طباعة تغليف خاص أو تصوير أو مصروفات قانونية أو إدارية أخرى إن وُجدت.
+            </p>
+
+            <!-- ثالثًا -->
+            <h3 class="sub-heading">ثالثًا: المصروفات الشهرية</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>البند</th>
+                    <th>الحد الأدنى</th>
+                    <th>الحد الأقصى</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>الإعلانات الممولة</td>
+                    <td><span class="num">22,500</span></td>
+                    <td><span class="num">37,500</span></td>
+                  </tr>
+                  <tr>
+                    <td>أتعاب الإدارة والتسويق</td>
+                    <td><span class="num">6,000</span></td>
+                    <td><span class="num">6,000</span></td>
+                  </tr>
+                  <tr class="total-row">
+                    <td>الإجمالي</td>
+                    <td><span class="num">28,500</span></td>
+                    <td><span class="num">43,500</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note-text">
+              ملاحظة: الأرقام بالعملة المصرية (جنيه)، والميزانية الإعلانية غير شاملة الضرائب.
+            </p>
+
+            <!-- رابعًا -->
+            <h3 class="sub-heading">رابعًا: المصروفات الإضافية</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>البند</th>
+                    <th>التكلفة الشهرية</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><bdi lang="en">Moderation</bdi> بنظام شيفت واحد (<span class="num">12</span> ساعة)</td>
+                    <td><span class="num">2,500</span> جنيه</td>
+                  </tr>
+                  <tr>
+                    <td><bdi lang="en">Moderation</bdi> بنظام شيفتين (<span class="num">24</span> ساعة إجمالًا)</td>
+                    <td><span class="num">5,000</span> جنيه</td>
+                  </tr>
+                  <tr>
+                    <td>موظف تنفيذ الطلبات في نظام عدم وجود مخزون</td>
+                    <td><span class="num">4,000</span> جنيه</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note-text">
+              توضيح مهم: هذه المصروفات الإضافية لا تُضاف تلقائيًا إلى جميع السيناريوهات؛ فالمودريشن يُضاف فقط عند اختياره، وموظف تنفيذ الطلبات يخص نظام العمل بدون مخزون ولا يُضاف تلقائيًا في نظام المخزون.
+            </p>
+
+            <!-- خامسًا -->
+            <h3 class="sub-heading">خامسًا: إجمالي رأس المال المبدئي</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>البند</th>
+                    <th>الحد الأدنى</th>
+                    <th>الحد الأقصى</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>المخزون المبدئي</td>
+                    <td><span class="num">90,000</span></td>
+                    <td><span class="num">120,000</span></td>
+                  </tr>
+                  <tr>
+                    <td>إنشاء المتجر</td>
+                    <td><span class="num">4,000</span></td>
+                    <td><span class="num">4,000</span></td>
+                  </tr>
+                  <tr>
+                    <td>إعلانات الشهر الأول</td>
+                    <td><span class="num">22,500</span></td>
+                    <td><span class="num">37,500</span></td>
+                  </tr>
+                  <tr>
+                    <td>أتعاب الإدارة</td>
+                    <td><span class="num">6,000</span></td>
+                    <td><span class="num">6,000</span></td>
+                  </tr>
+                  <tr class="total-row">
+                    <td>الإجمالي</td>
+                    <td><span class="num">122,500</span></td>
+                    <td><span class="num">167,500</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout-note highlight-accent">
+              <strong>إجمالي الاحتياج المالي المبدئي:</strong> يتراوح بين <strong class="num">122,500</strong> و<strong class="num">167,500</strong> جنيه (بالجنيه المصري).
+            </div>
+
+            <p class="note-text">
+              مصروفات غير مشمولة في هذا الرقم: لا يشمل إجمالي رأس المال المبدئي (<span class="num">122,500 – 167,500</span> جنيه) تكلفة الضرائب الإعلانية، ولا تكلفة المودريشن (<span class="num">2,500</span> أو <span class="num">5,000</span> جنيه شهريًا)، ولا تكلفة الدومين أو اللغة الثانية للمتجر، ولا تكاليف الشحن والتغليف والمرتجعات والشحنات المرفوضة، ولا أي مصروفات تشغيلية أو إدارية أو إنتاجية أو تسويقية أخرى غير محددة.
+            </p>
+
+            <!-- سادسًا -->
+            <h3 class="sub-heading">سادسًا: تحليل الربحية</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>البند</th>
+                    <th>الحد الأدنى</th>
+                    <th>الحد الأقصى</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>تكلفة القطعة</td>
+                    <td><span class="num">300</span> جنيه</td>
+                    <td><span class="num">400</span> جنيه</td>
+                  </tr>
+                  <tr>
+                    <td>سعر البيع</td>
+                    <td><span class="num">600</span> جنيه</td>
+                    <td><span class="num">800</span> جنيه</td>
+                  </tr>
+                  <tr class="total-row">
+                    <td>الفرق قبل المصروفات</td>
+                    <td><span class="num">300</span> جنيه</td>
+                    <td><span class="num">400</span> جنيه</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>
+              ملاحظات حول الربح الإجمالي وصافي الربح ونقطة التعادل والمصروفات الأخرى:
+            </p>
+            <ul style="margin-bottom: 0;">
+              <li>الفرق بين سعر البيع وتكلفة القطعة (<span class="num">300</span> جنيه في الحد الأدنى و<span class="num">400</span> جنيه في الحد الأقصى) يمثل هامشًا أوليًا للقطعة قبل خصم المصروفات الأخرى، ولا يمثل صافي الربح النهائي للمشروع.</li>
+              <li>الوصول إلى صافي الربح (<bdi lang="en">Net Profit</bdi>) يتطلب خصم تكلفة البضاعة المباعة وجميع المصروفات الأخرى مثل الإعلانات الممولة وضرائبها، وأتعاب الإدارة، والشحن والتغليف، والمرتجعات أو الشحنات المرفوضة إن وُجدت، والمودريشن أو التنفيذ إن وُجدا، وأي مصروفات أخرى.</li>
+              <li>تعتمد نقطة التعادل (<bdi lang="en">Break-Even Point</bdi>) على العلاقة بين المصروفات الثابتة وهامش المساهمة لكل قطعة بعد التكاليف المتغيرة، وتختلف باختلاف حجم المبيعات والأسعار والتكاليف الفعلية.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ======================================================================
+             SECTION 13 — نطاق خدمات الإدارة والتسويق والأتعاب
+             ====================================================================== -->
+        <section id="sec-13" class="report-section" aria-labelledby="s13Heading">
+          <span class="section-code">SECTION 13</span>
+          <h2 class="section-heading" id="s13Heading">نطاق خدمات الإدارة والتسويق والأتعاب</h2>
+
+          <div class="section-body-card">
+            <div class="callout-note highlight-accent">
+              <p style="margin-bottom: 0.4rem;">
+                <strong>أتعاب الإدارة والتسويق الشهرية:</strong> <strong class="num">6,000</strong> جنيه شهريًا.
+              </p>
+              <p style="margin-bottom: 0;">
+                <strong>تأكيد خاص:</strong> هذا السعر (<span class="num">6,000</span> جنيه شهريًا) هو سعر خاص واستثنائي مقدم للمهندس محمود الخطيب، وليس السعر الرسمي المعتمد لباقي العملاء.
+              </p>
+            </div>
+
+            <h3 class="sub-heading">خدمات التأسيس (تُنفذ مرة واحدة)</h3>
+            <p>
+              تشمل الأعمال التي يتم تنفيذها في بداية التعاقد لتجهيز البيئة الرقمية للبراند، ومنها:
+            </p>
+            <ul>
+              <li>إنشاء صفحات السوشيال ميديا وتنسيقها وربطها وضبط الإعدادات الأساسية اللازمة للعمل والربط الإعلاني.</li>
+              <li>تجهيز البنية التسويقية المبدئية المطلوبة لانطلاق العمل.</li>
+            </ul>
+
+            <h3 class="sub-heading">الخدمات الشهرية المستمرة</h3>
+            <p>
+              تشمل المتابعة والتنفيذ المستمر خلال الشهر عبر المحاور التالية:
+            </p>
+            <ol>
+              <li>
+                <strong>إدارة الإعلانات الممولة:</strong> إعداد الاستراتيجيات والخطط الإعلانية، واختبار المنتجات والجمهور والكريتيفز، ومتابعة تكلفة الأوردر، وتحسين الأداء، وإعادة توزيع الميزانيات، وإعداد التقارير الشهرية.
+              </li>
+              <li>
+                <strong>إدارة المحتوى بالكامل:</strong> التخطيط للمحتوى وفق الحد الأدنى (<span class="num">30</span> محتوى شهريًا لكل منصة من المنصات الثلاث: <bdi lang="en">Facebook</bdi>، <bdi lang="en">Instagram</bdi>، <bdi lang="en">TikTok</bdi>)، وتنسيق ونشر الصور والفيديوهات والـ <bdi lang="en">Reels</bdi> والمحتوى التسويقي والتفاعلي والعروض والهوية، ومتابعة أداء المحتوى.
+              </li>
+              <li>
+                <strong>متابعة الأوردرات والمبيعات:</strong> متابعة حركة الطلبات والمبيعات ومؤشرات الأداء والربط مع خطط التسويق والتشغيل.
+              </li>
+              <li>
+                <strong>إدارة المتجر الإلكتروني:</strong> متابعة المتجر الإلكتروني وتنظيم المنتجات والبيانات وتحديثها وضمان جاهزيته لاستقبال الطلبات.
+              </li>
+            </ol>
+
+            <h3 class="sub-heading">الخدمات غير المشمولة (الاستثناءات)</h3>
+            <p>
+              لا تشمل أتعاب الإدارة والتسويق (<span class="num">6,000</span> جنيه شهريًا) البنود التالية:
+            </p>
+            <ul style="margin-bottom: 0;">
+              <li><bdi lang="en">Moderation</bdi> (إدارة الرسائل والتعليقات ومتابعة العملاء).</li>
+              <li>إنشاء المتجر الإلكتروني (تكلفته <span class="num">4,000</span> جنيه لمرة واحدة على <bdi lang="en">EasyOrder</bdi>، ولا تشمل الدومين أو اللغة الثانية).</li>
+              <li>الميزانية الإعلانية وضرائب الإعلانات.</li>
+              <li>الشحن والتغليف والمرتجعات والشحنات المرفوضة وتكلفة المنتجات والمخزون.</li>
+              <li>موظف تنفيذ الطلبات في نظام عدم وجود مخزون (<span class="num">4,000</span> جنيه شهريًا).</li>
+              <li>أي مصروفات أخرى غير مشمولة صراحةً ضمن نطاق خدمات الإدارة والتسويق.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ======================================================================
+             SECTION 14 — خطة إطلاق المشروع
+             ====================================================================== -->
+        <section id="sec-14" class="report-section" aria-labelledby="s14Heading">
+          <span class="section-code">SECTION 14</span>
+          <h2 class="section-heading" id="s14Heading">خطة إطلاق المشروع</h2>
+
+          <div class="section-body-card">
+            <p>
+              يتم تنفيذ المشروع وفق خطة مرحلية منظمة تهدف إلى بناء أساس سليم ثم الانطلاق والتحسين والتوسع، وذلك عبر أربع مراحل رئيسية:
+            </p>
+
+            <div class="v-timeline">
+              <div class="v-step">
+                <span class="v-step-marker">المرحلة 01</span>
+                <h3 class="v-step-title">التأسيس والتخطيط</h3>
+                <ul>
+                  <li>اعتماد فكرة المشروع والبراند والاسم التجاري ونظام العمل (<bdi lang="en">Stock Model</bdi> أو <bdi lang="en">Stockless Model</bdi>).</li>
+                  <li>إجراء دراسة السوق والمنافسين وتحديد الفئة المستهدفة والأسعار والعروض.</li>
+                  <li>وضع خطة الهوية التجارية والمنتجات والألوان الثمانية والمقاسات.</li>
+                  <li>تحديد الميزانية الإعلانية ورأس المال المبدئي واختيار شركة الشحن وآلية الرسائل والتنفيذ.</li>
+                </ul>
+              </div>
+
+              <div class="v-step">
+                <span class="v-step-marker">المرحلة 02</span>
+                <h3 class="v-step-title">التجهيز</h3>
+                <ul>
+                  <li>توفير المخزون المبدئي (الحد الأدنى المقترح <span class="num">300</span> قطعة عند اختيار نظام المخزون) أو تجهيز بدائل ومصانع التوريد والتنفيذ في نظام عدم وجود مخزون.</li>
+                  <li>إنشاء متجر <bdi lang="en">EasyOrder</bdi> وتجهيز المنتجات والبيانات عليه.</li>
+                  <li>إنشاء صفحات <bdi lang="en">Facebook</bdi> و<bdi lang="en">Instagram</bdi> و<bdi lang="en">TikTok</bdi> وتنسيقها وربطها وضبط إعداداتها.</li>
+                  <li>تجهيز المحتوى الأولي والكريتيفز الإعلانية وتنظيم آلية العمل والتشغيل.</li>
+                </ul>
+              </div>
+
+              <div class="v-step">
+                <span class="v-step-marker">المرحلة 03</span>
+                <h3 class="v-step-title">الإطلاق</h3>
+                <ul>
+                  <li>بدء النشر المنتظم للمحتوى عبر المنصات الثلاث.</li>
+                  <li>تشغيل الحملات الإعلانية الممولة وفق الميزانية المعتمدة.</li>
+                  <li>استقبال الطلبات عبر المتجر الإلكتروني والرسائل وتنفيذها وشحنها ومتابعتها حتى التسليم والتحصيل.</li>
+                </ul>
+              </div>
+
+              <div class="v-step">
+                <span class="v-step-marker">المرحلة 04</span>
+                <h3 class="v-step-title">التحسين والتوسع</h3>
+                <ul>
+                  <li>تحليل البيانات الفعلية للأداء والمبيعات وتكلفة الأوردر ومعدلات التأكيد والتسليم والمرتجعات.</li>
+                  <li>تحسين الحملات الإعلانية والكريتيفز والجمهور وإعادة توزيع الميزانيات.</li>
+                  <li>إدارة المخزون وإعادة شراء الأصناف الأكثر طلبًا، وإدخال الهوديز المطبوعة (<bdi lang="en">Printed Hoodies</bdi>) تدريجيًا بناءً على النتائج والطلب.</li>
+                  <li>توسيع نطاق العمل والـ <bdi lang="en">Scaling</bdi> وفق جاهزية المخزون والربحية.</li>
+                </ul>
+              </div>
+            </div>
+
+            <p class="note-text" style="margin-bottom: 0;">
+              ملاحظة: لم يحدد التقرير مددًا زمنية ثابتة لكل مرحلة باعتبارها مواعيد معتمدة، ويعتمد انتقال كل مرحلة على اكتمال متطلباتها وجاهزيتها الفعلية.
+            </p>
+          </div>
+        </section>
+
+        <!-- ======================================================================
+             SECTION 15 — مؤشرات قياس الأداء (KPIs)
+             ====================================================================== -->
+        <section id="sec-15" class="report-section" aria-labelledby="s15Heading">
+          <span class="section-code">SECTION 15</span>
+          <h2 class="section-heading" id="s15Heading">مؤشرات قياس الأداء (<bdi lang="en">KPIs</bdi>)</h2>
+
+          <div class="section-body-card">
+            <p>
+              لضمان تقييم أداء المشروع بموضوعية ووضوح، يتم الاعتماد على مجموعة من مؤشرات قياس الأداء (<bdi lang="en">Key Performance Indicators</bdi>) ومتابعتها دوريًا، وتُعرض في التقرير الشهري مع التحليلات والتوصيات اللازمة لتحسين الأداء.
+            </p>
+
+            <h3 class="sub-heading">مؤشرات الأداء التسعة المعتمدة للمتابعة</h3>
+            <ol>
+              <li>
+                <strong>تكلفة الحصول على الأوردر (<bdi lang="en">Cost Per Order</bdi>):</strong> متوسط الإنفاق الإعلاني مقابل كل أوردر مسجل (<span class="num">Ad Spend ÷ Recorded Orders</span>).
+              </li>
+              <li>
+                <strong>العائد على الإنفاق الإعلاني (<bdi lang="en">ROAS — Return on Ad Spend</bdi>):</strong> نسبة الإيرادات أو المبيعات المحققة مقارنة بالإنفاق الإعلاني (<span class="num">Revenue ÷ Ad Spend</span>).
+              </li>
+              <li>
+                <strong>معدل التحويل (<bdi lang="en">Conversion Rate</bdi>):</strong> نسبة الطلبات أو التحويلات مقارنة بإجمالي الزيارات أو التفاعلات المستهدفة.
+              </li>
+              <li>
+                <strong>متوسط قيمة الأوردر (<bdi lang="en">Average Order Value — AOV</bdi>):</strong> متوسط قيمة الطلب الواحد (<span class="num">Total Sales / Revenue ÷ Orders</span>).
+              </li>
+              <li>
+                <strong>تكلفة اكتساب العميل (<bdi lang="en">Customer Acquisition Cost — CAC</bdi>):</strong> التكلفة التسويقية المرتبطة باكتساب عميل.
+              </li>
+              <li>
+                <strong>نسبة تأكيد الطلبات (<bdi lang="en">Order Confirmation Rate</bdi>):</strong> نسبة الطلبات التي تم تأكيدها بنجاح من إجمالي الطلبات المسجلة (<span class="num">Confirmed Orders ÷ Recorded Orders × 100</span>).
+              </li>
+              <li>
+                <strong>نسبة التسليم (<bdi lang="en">Delivery Rate</bdi>):</strong> نسبة الطلبات التي تم تسليمها فعليًا للعملاء مقارنة بالطلبات المؤكدة (أو المسجلة، مع توضيح الأساس المحسوب عليه في كل تقرير).
+              </li>
+              <li>
+                <strong>نسبة المرتجعات (<bdi lang="en">Return Rate</bdi>):</strong> نسبة الطلبات أو القطع المرتجعة بعد التسليم مقارنة بالطلبات أو القطع المسلمة (<span class="num">Returned ÷ Delivered × 100</span>).
+              </li>
+              <li>
+                <strong>صافي الربح (<bdi lang="en">Net Profit</bdi>):</strong> صافي العائد المتبقي بعد خصم تكلفة البضاعة المباعة وجميع المصروفات ذات الصلة.
+              </li>
+            </ol>
+
+            <div class="callout-note" style="margin-bottom: 0;">
+              <p style="margin-bottom: 0.4rem;">
+                <strong>أساس الحساب والتمييز بين مراحل الطلب:</strong> يجب دائمًا التفرقة بين <strong>الطلبات المسجلة</strong> (التي وردت من المتجر أو الرسائل)، و<strong>الطلبات المؤكدة</strong> (التي تم تأكيدها مع العميل قبل الشحن)، و<strong>الطلبات المسلمة فعليًا</strong> (التي استلمها العميل ولم تُرتجع)، لأن الاعتماد على الطلبات المسجلة وحدها دون النظر للتأكيد والتسليم والمرتجعات يعطي صورة غير مكتملة عن الأداء الفعلي والربحية.
+              </p>
+              <p style="margin-bottom: 0;">
+                <strong>توضيح:</strong> لا تعرض هذه المؤشرات نتائج فعلية أو نسب أداء لمشروع لم يتم إطلاقه بعد، وإنما تمثل إطار القياس الذي يُطبق ويُعرض في التقارير الشهرية بعد بدء التشغيل الفعلي.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================================================================
+             SECTION 16 — متطلبات بدء المشروع (INTERACTIVE CHECKLIST)
+             ====================================================================== -->
+        <section id="sec-16" class="report-section" aria-labelledby="s16Heading">
+          <span class="section-code">SECTION 16</span>
+          <h2 class="section-heading" id="s16Heading">متطلبات بدء المشروع</h2>
+
+          <p>
+            قبل الانطلاق الفعلي وتنفيذ مراحل المشروع، هناك مجموعة من القرارات والترتيبات والبنود التي يتطلب حسمها والاتفاق عليها، ويمكن استخدام القائمة التفاعلية التالية لمتابعة جاهزية البنود الاثني عشر:
+          </p>
+
+          <div class="checklist-toolbar">
+            <div class="checklist-stats">
+              <span>البنود المكتملة: <b id="doneCount" class="num">0</b></span>
+              <span>البنود المتبقية: <b id="remCount" class="num">12</b></span>
+              <span>إجمالي البنود: <b id="totCount" class="num">12</b></span>
+              <span>نسبة الجاهزية: <b id="readyPct" class="num">0%</b></span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="checklistProgressBar">
+              <div class="progress-fill" id="checklistProgressFill"></div>
+            </div>
+            <button type="button" class="text-btn" id="resetChecklistBtn">إعادة ضبط القائمة</button>
+          </div>
+
+          <ul class="checklist-items" id="checklistContainer">
+            <li class="checklist-row">
+              <input type="checkbox" id="chk-01" data-chk-index="0">
+              <label for="chk-01">1. اعتماد فكرة البراند والاسم التجاري.</label>
+            </li>
+            <li class="checklist-row">
+              <input type="checkbox" id="chk-02" data-chk-index="1">
+              <label for="chk-02">2. اعتماد نظام العمل (<bdi lang="en">Stock Model</bdi> أو <bdi lang="en">Stockless Model</bdi>).</label>
+            </li>
+            <li class="checklist-row">
+              <input type="checkbox" id="chk-03" data-chk-index="2">
+              <label for="chk-03">3. توفير رأس المال اللازم للمخزون عند اختيار هذا النظام.</label>
+            </li>
+            <li class="checklist-row">
+              <input type="checkbox" id="chk-04" data-chk-index="3">
+              <label for="chk-04">4. اختيار المصانع والموديلات والخامات.</label>
+            </li>
+            <li class="checklist-row">
+              <input type="checkbox" id="chk-05" data-chk-index="4">
+              <label for="chk-05">5. اعتماد الألوان الثمانية.</label>
+            </li>
+            <li class="checklist-row">
+              <input type="checkbox" id="chk-06" data-chk-index="5">
+              <label for="chk-06">6. تحديد المقاسات والكميات.</label>
+            </li>
+            <li class="checklist-row">
+              <input type="checkbox" id="chk-07" data-chk-index="6">
+              <label for="chk-07">7. اعتماد الميزانية الإعلانية.</label>
+            </li>
+            <li class="checklist-row">
+              <input type="checkbox" id="chk-08" data-chk-index="7">
+              <label for="chk-08">8. الاتفاق على إنشاء المتجر الإلكتروني.</label>
+            </li>
+            <li class="checklist-row">
+              <input type="checkbox" id="chk-09" data-chk-index="8">
+              <label for="chk-09">9. اختيار شركة الشحن.</label>
+            </li>
+            <li class="checklist-row">
+              <input type="checkbox" id="chk-10" data-chk-index="9">
+              <label for="chk-10">10. تحديد آلية الرسائل وخدمة العملاء.</label>
+            </li>
+            <li class="checklist-row">
+              <input type="checkbox" id="chk-11" data-chk-index="10">
+              <label for="chk-11">11. تحديد المسؤوليات التشغيلية.</label>
+            </li>
+            <li class="checklist-row">
+              <input type="checkbox" id="chk-12" data-chk-index="11">
+              <label for="chk-12">12. الاتفاق على الأتعاب وطريقة السداد وموعد بدء العمل.</label>
+            </li>
+          </ul>
+        </section>
+
+        <!-- ======================================================================
+             SECTION 17 — التوصية النهائية
+             ====================================================================== -->
+        <section id="sec-17" class="report-section" aria-labelledby="s17Heading">
+          <span class="section-code">SECTION 17</span>
+          <h2 class="section-heading" id="s17Heading">التوصية النهائية</h2>
+
+          <div class="section-body-card">
+            <p>
+              الهدف النهائي للمشروع ليس مجرد بيع عدد محدود من الهوديز بشكل مؤقت، بل بناء براند ملابس شبابي حقيقي ومستدام له هوية واضحة، وجودة يمكن الاعتماد عليها، وحضور مستمر في السوق، وقدرة على النمو والتوسع خطوة بخطوة.
+            </p>
+            <p>
+              ويأتي التأسيس الصحيح والمدروس في البداية ليجنب المشروع الكثير من العثرات التشغيلية والمالية، بينما يمثل الاستمرار والتوسع المنضبط القائم على البيانات والنتائج الفعلية الطريق الحقيقي لتعظيم القيمة والربحية على المدى الطويل.
+            </p>
+
+            <h3 class="sub-heading">التوصيات الثماني الختامية</h3>
+            <ol>
+              <li>البدء بتأسيس منظم ومدروس يراعي الجوانب التشغيلية والمالية والتسويقية معًا قبل التوسع الكبير.</li>
+              <li>الاعتماد على نظام المخزون (بحد أدنى <span class="num">300</span> قطعة مقترحة) متى أمكن ذلك لتعزيز جاهزية التنفيذ وتقليل مخاطر التوريد وتأخر أو إلغاء الطلبات، أو الالتزام بشروط صارمة ومصانع بديلة واضحة في حال اختيار العمل بدون مخزون.</li>
+              <li>البدء بالهوديز السادة (<bdi lang="en">Basic Hoodies</bdi>) في <span class="num">8</span> ألوان مختارة بعناية وبجودة مستقرة، ثم إدخال الهوديز المطبوعة (<bdi lang="en">Printed Hoodies</bdi>) تدريجيًا بناءً على البيانات الفعلية للمبيعات والطلب.</li>
+              <li>الالتزام بتسعير متوازن (<span class="num">600 – 800</span> جنيه مقابل تكلفة <span class="num">300 – 400</span> جنيه بزيادة <span class="num">100%</span> على التكلفة) واستخدام العروض والخصومات بذكاء يحفظ هامش الربح ويعزز متوسط قيمة الأوردر.</li>
+              <li>جعل المتجر الإلكتروني (<bdi lang="en">EasyOrder</bdi> بتكلفة إنشاء <span class="num">4,000</span> جنيه لمرة واحدة) قناة البيع الأساسية، مع دعمه بالرسائل والمتابعة الجيدة للعملاء.</li>
+              <li>اختيار شركة شحن موثوقة وفق معايير واضحة تضمن سرعة التوصيل والتحصيل وتقليل المرتجعات والشحنات المرفوضة.</li>
+              <li>الاستمرار في بناء الهوية التجارية والمحتوى المنتظم عبر <bdi lang="en">Facebook</bdi> و<bdi lang="en">Instagram</bdi> و<bdi lang="en">TikTok</bdi> مع إدارة إعلانات ممولة مبنية على الاختبار والتحسين المستمر ومتابعة مؤشرات الأداء (<bdi lang="en">KPIs</bdi>).</li>
+              <li>تخصيص رأس المال والميزانيات بواقعية مع مراعاة جميع التكاليف والمصروفات المرتبطة بالتشغيل والربحية وعدم الخلط بين الربح الإجمالي وصافي الربح.</li>
+            </ol>
+
+            <div class="callout-note highlight-accent" style="margin-bottom: 0;">
+              ختامًا، يضع هذا المقترح إطار عمل واضحًا ومتكاملًا بين يدَي المهندس محمود الخطيب لمناقشة التفاصيل واعتماد القرارات المناسبة للانطلاق وبناء براند هوديز ناجح ومستدام.
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================================================================
+             INTERACTIVE FINANCIAL CALCULATOR & SCENARIOS & CHARTS
+             ====================================================================== -->
+        <section id="financial-study-tools" class="report-section" aria-labelledby="toolsHeading">
+          <span class="section-code">INTERACTIVE FINANCIAL TOOLS</span>
+          <h2 class="section-heading" id="toolsHeading">الحاسبة المالية التفاعلية والسيناريوهات والرسوم البيانية</h2>
+          <p>
+            تُعد هذه الأدوات إضافة تفاعلية مساعدة لفهم أثر تغيّر الافتراضات المالية والتشغيلية على التكاليف والمخزون والربحية ونقطة التعادل، ولا تحل محل الجداول والملاحظات الواردة في دراسة الجدوى المبدئية الأصلية.
+          </p>
+          <p class="note-text">
+            تنويه حول القيم الابتدائية: القيم الافتراضية للمدخلات المحددة في التقرير (مثل تكلفة القطعة <span class="num">350</span> جنيه، وسعر البيع <span class="num">700</span> جنيه، والميزانية اليومية <span class="num">1,000</span> جنيه، وتكلفة الأوردر <span class="num">70</span> جنيه) تمثل متوسطات النطاقات الواردة في التقرير، وليست أسعارًا أو نتائج معتمدة. أما المصروفات والنسب غير المحددة في التقرير فهي مفتوحة للإدخال ولا تُفترض كقيمة صفر تلقائيًا عند حساب صافي الربح النهائي ما لم يتم إدخالها أو اعتمادها.
+          </p>
+
+          <!-- Interactive Financial Calculator -->
+          <div class="calc-panel" id="calculatorBox">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
+              <h3 class="sub-heading" style="margin: 0;">الحاسبة المالية التفاعلية</h3>
+              <button type="button" class="text-btn" id="resetCalcBtn">استعادة القيم الابتدائية</button>
+            </div>
+
+            <div class="calc-group-title">نظام التشغيل</div>
+            <div class="calc-grid">
+              <div class="field-box">
+                <label for="calcModel">نظام التشغيل</label>
+                <select id="calcModel">
+                  <option value="stock" selected>Stock Model (نظام المخزون)</option>
+                  <option value="stockless">Stockless Model (العمل بدون مخزون)</option>
+                </select>
+                <span class="field-hint" id="modelHint">في نظام المخزون يتم احتساب تكلفة المخزون المبدئي ولا يُضاف موظف التنفيذ تلقائيًا.</span>
+              </div>
+              <div class="field-box" id="liquidityFieldWrap" style="display: none;">
+                <label for="calcLiquidity">السيولة التشغيلية التقديرية المتاحة لشراء المنتجات قبل التحصيل (جنيه — اختياري)</label>
+                <input type="number" id="calcLiquidity" min="0" step="100" placeholder="غير محدد (اختياري)">
+                <span class="field-hint">حقل اختياري لتوضيح الحاجة إلى سيولة تشغيلية قبل تحصيل قيمة الشحنات من شركة الشحن.</span>
+                <span class="field-error" id="err-calcLiquidity"></span>
+              </div>
+            </div>
+
+            <div class="calc-group-title">المنتجات والمخزون</div>
+            <div class="calc-grid">
+              <div class="field-box">
+                <label for="calcInitStock">عدد قطع المخزون المبدئي</label>
+                <input type="number" id="calcInitStock" min="0" step="1" value="300">
+                <span class="field-hint">الحد الأدنى المقترح في التقرير: <span class="num">300</span> قطعة (يُحسب عند نظام المخزون).</span>
+                <span class="field-error" id="err-calcInitStock"></span>
+              </div>
+              <div class="field-box">
+                <label for="calcUnitCost">تكلفة شراء القطعة (جنيه)</label>
+                <input type="number" id="calcUnitCost" min="0" step="1" value="350">
+                <span class="field-hint">متوسط نطاق <span class="num">300 – 400</span> جنيه في التقرير.</span>
+                <span class="field-error" id="err-calcUnitCost"></span>
+              </div>
+              <div class="field-box">
+                <label for="calcUnitPrice">سعر بيع القطعة (جنيه)</label>
+                <input type="number" id="calcUnitPrice" min="0" step="1" value="700">
+                <span class="field-hint">متوسط نطاق <span class="num">600 – 800</span> جنيه في التقرير.</span>
+                <span class="field-error" id="err-calcUnitPrice"></span>
+              </div>
+              <div class="field-box">
+                <label for="calcItemsPerOrder">متوسط عدد القطع في الأوردر</label>
+                <input type="number" id="calcItemsPerOrder" min="0.1" step="0.1" value="1">
+                <span class="field-hint">افتراض تفاعلي قابل للتعديل (الافتراضي <span class="num">1</span> قطعة/أوردر).</span>
+                <span class="field-error" id="err-calcItemsPerOrder"></span>
+              </div>
+            </div>
+
+            <div class="calc-group-title">الإعلانات</div>
+            <div class="calc-grid">
+              <div class="field-box">
+                <label for="calcDailyAd">الميزانية الإعلانية اليومية (جنيه)</label>
+                <input type="number" id="calcDailyAd" min="0" step="10" value="1000">
+                <span class="field-hint">متوسط نطاق <span class="num">750 – 1,250</span> جنيه يوميًا في التقرير.</span>
+                <span class="field-error" id="err-calcDailyAd"></span>
+              </div>
+              <div class="field-box">
+                <label for="calcAdDays">عدد أيام الحملة الإعلانية</label>
+                <input type="number" id="calcAdDays" min="0" max="365" step="1" value="30">
+                <span class="field-hint">أساس الشهر في التقرير: <span class="num">30</span> يومًا.</span>
+                <span class="field-error" id="err-calcAdDays"></span>
+              </div>
+              <div class="field-box">
+                <label for="calcCpo">تكلفة الحصول على الأوردر (جنيه)</label>
+                <input type="number" id="calcCpo" min="0.01" step="1" value="70">
+                <span class="field-hint">متوسط النطاق المستهدف <span class="num">60 – 80</span> جنيه في التقرير.</span>
+                <span class="field-error" id="err-calcCpo"></span>
+              </div>
+              <div class="field-box">
+                <label for="calcTaxRate">نسبة الضرائب الإعلانية (%)</label>
+                <input type="number" id="calcTaxRate" min="0" max="100" step="0.1" placeholder="غير محددة">
+                <span class="field-hint">غير محددة في التقرير؛ اتركها فارغة إذا لم تُحدد أو أدخل النسبة.</span>
+                <span class="field-error" id="err-calcTaxRate"></span>
+              </div>
+            </div>
+
+            <div class="calc-group-title">تكاليف التأسيس والإدارة</div>
+            <div class="calc-grid">
+              <div class="field-box">
+                <label for="calcSetupStore">تكلفة إنشاء المتجر (جنيه — لمرة واحدة)</label>
+                <input type="number" id="calcSetupStore" min="0" step="100" value="4000">
+                <span class="field-hint">تكلفة إنشاء <bdi lang="en">EasyOrder</bdi> في التقرير: <span class="num">4,000</span> جنيه.</span>
+                <span class="field-error" id="err-calcSetupStore"></span>
+              </div>
+              <div class="field-box">
+                <label for="calcMgmtFee">أتعاب الإدارة الشهرية (جنيه)</label>
+                <input type="number" id="calcMgmtFee" min="0" step="100" value="6000">
+                <span class="field-hint">أتعاب الإدارة الشهرية في التقرير: <span class="num">6,000</span> جنيه.</span>
+                <span class="field-error" id="err-calcMgmtFee"></span>
+              </div>
+              <div class="field-box">
+                <label for="calcFulfillmentFee">تكلفة موظف تنفيذ الطلبات (جنيه شهريًا)</label>
+                <input type="number" id="calcFulfillmentFee" min="0" step="100" value="4000">
+                <span class="field-hint"><span class="num">4,000</span> جنيه عند <bdi lang="en">Stockless</bdi> (لا تُضاف تلقائيًا في <bdi lang="en">Stock Model</bdi>).</span>
+                <span class="field-error" id="err-calcFulfillmentFee"></span>
+              </div>
+              <div class="field-box">
+                <label for="calcModeration">نظام المودريشن (جنيه شهريًا)</label>
+                <select id="calcModeration">
+                  <option value="none" selected>غير محدد / بدون مودريشن في السيناريو الأساسي</option>
+                  <option value="2500">شيفت واحد (12 ساعة) — 2,500 جنيه</option>
+                  <option value="5000">شيفتان (24 ساعة) — 5,000 جنيه</option>
+                </select>
+                <span class="field-hint">يُضاف فقط عند اختيار نظام مودريشن.</span>
+              </div>
+              <div class="field-box">
+                <label for="calcExtraSetup">مصروفات تأسيس إضافية (جنيه — اختياري)</label>
+                <input type="number" id="calcExtraSetup" min="0" step="100" placeholder="غير محددة">
+                <span class="field-hint">مثال: دومين، لغة ثانية، تغليف خاص، أو غيرها.</span>
+                <span class="field-error" id="err-calcExtraSetup"></span>
+              </div>
+              <div class="field-box">
+                <label for="calcExtraMonthly">مصروفات تشغيلية إضافية شهرية (جنيه — اختياري)</label>
+                <input type="number" id="calcExtraMonthly" min="0" step="100" placeholder="غير محددة">
+                <span class="field-hint">أي مصروفات تشغيلية شهرية إضافية غير محددة في التقرير.</span>
+                <span class="field-error" id="err-calcExtraMonthly"></span>
+              </div>
+            </div>
+
+            <div class="calc-group-title">أداء الطلبات</div>
+            <div class="calc-grid">
+              <div class="field-box">
+                <label for="calcConfirmRate">نسبة تأكيد الطلبات (%)</label>
+                <input type="number" id="calcConfirmRate" min="0" max="100" step="1" placeholder="غير محددة">
+                <span class="field-hint">غير محددة في التقرير؛ أدخل النسبة لاختبار الأثر.</span>
+                <span class="field-error" id="err-calcConfirmRate"></span>
+              </div>
+              <div class="field-box">
+                <label for="calcDeliveryRate">نسبة تسليم الطلبات المؤكدة (%)</label>
+                <input type="number" id="calcDeliveryRate" min="0" max="100" step="1" placeholder="غير محددة">
+                <span class="field-hint">غير محددة في التقرير؛ أدخل النسبة لاختبار الأثر.</span>
+                <span class="field-error" id="err-calcDeliveryRate"></span>
+              </div>
+              <div class="field-box">
+                <label for="calcReturnRate">نسبة المرتجعات بعد التسليم (%)</label>
+                <input type="number" id="calcReturnRate" min="0" max="100" step="1" placeholder="غير محددة">
+                <span class="field-hint">غير محددة في التقرير؛ أدخل النسبة لاختبار الأثر.</span>
+                <span class="field-error" id="err-calcReturnRate"></span>
+              </div>
+            </div>
+
+            <div class="calc-group-title">الشحن والتغليف</div>
+            <div class="calc-grid">
+              <div class="field-box">
+                <label for="calcPackCost">تكلفة تغليف الأوردر المجهّز (جنيه)</label>
+                <input type="number" id="calcPackCost" min="0" step="1" placeholder="غير محددة">
+                <span class="field-hint">تُحتسب على الأوردرات المجهّزة فعليًا.</span>
+                <span class="field-error" id="err-calcPackCost"></span>
+              </div>
+              <div class="field-box">
+                <label for="calcShipCost">تكلفة الشحن التي يتحملها المشروع للأوردر المسلم (جنيه)</label>
+                <input type="number" id="calcShipCost" min="0" step="1" placeholder="غير محددة">
+                <span class="field-hint">أدخل التكلفة التي يتحملها المشروع إن وُجدت.</span>
+                <span class="field-error" id="err-calcShipCost"></span>
+              </div>
+              <div class="field-box">
+                <label for="calcRejectedCost">تكلفة الشحنات المرفوضة أو غير المسلمة لكل أوردر (جنيه)</label>
+                <input type="number" id="calcRejectedCost" min="0" step="1" placeholder="غير محددة">
+                <span class="field-hint">تُحتسب على الأوردرات المؤكدة غير المسلمة.</span>
+                <span class="field-error" id="err-calcRejectedCost"></span>
+              </div>
+              <div class="field-box">
+                <label for="calcReturnCost">تكلفة معالجة/شحن المرتجع لكل أوردر مرتجع (جنيه)</label>
+                <input type="number" id="calcReturnCost" min="0" step="1" placeholder="غير محددة">
+                <span class="field-hint">تُحتسب على الأوردرات المرتجعة بعد التسليم.</span>
+                <span class="field-error" id="err-calcReturnCost"></span>
+              </div>
+              <div class="field-box">
+                <label for="calcResellablePct">نسبة القطع المرتجعة القابلة لإعادة البيع (%)</label>
+                <input type="number" id="calcResellablePct" min="0" max="100" step="1" placeholder="غير محددة">
+                <span class="field-hint">لا يُفترض أن جميع المرتجعات صالحة لإعادة البيع.</span>
+                <span class="field-error" id="err-calcResellablePct"></span>
+              </div>
+              <div class="field-box">
+                <label for="calcDamagedUnits">عدد القطع التالفة أو غير القابلة لإعادة البيع</label>
+                <input type="number" id="calcDamagedUnits" min="0" step="1" placeholder="غير محددة">
+                <span class="field-hint">تُخصم من المخزون المتاح ولا تُعاد للبيع.</span>
+                <span class="field-error" id="err-calcDamagedUnits"></span>
+              </div>
+            </div>
+
+            <!-- Alerts -->
+            <div class="calc-alert" id="stockAlertBox" role="status"></div>
+            <div class="calc-alert error-alert" id="completenessAlertBox" role="status"></div>
+
+            <!-- Calculator Results -->
+            <div class="calc-group-title">نتائج الحاسبة المالية</div>
+            <div class="results-grid" id="calcResultsGrid">
+              <div class="result-cell">
+                <span class="result-cell-label">تكلفة المخزون المبدئي</span>
+                <span class="result-cell-val num" id="res-initStockCost">0 جنيه</span>
+              </div>
+              <div class="result-cell">
+                <span class="result-cell-label">الميزانية الإعلانية الشهرية قبل الضرائب</span>
+                <span class="result-cell-val num" id="res-adBeforeTax">0 جنيه</span>
+              </div>
+              <div class="result-cell">
+                <span class="result-cell-label">قيمة الضرائب الإعلانية</span>
+                <span class="result-cell-val num" id="res-adTax">غير محددة</span>
+              </div>
+              <div class="result-cell">
+                <span class="result-cell-label">الميزانية الإعلانية بعد الضرائب</span>
+                <span class="result-cell-val num" id="res-adAfterTax">غير مكتملة</span>
+              </div>
+              <div class="result-cell">
+                <span class="result-cell-label">المصروفات الشهرية (تشمل الإدارة والإعلانات والبنود المحددة)</span>
+                <span class="result-cell-val num" id="res-monthlyExpenses">0 جنيه</span>
+              </div>
+              <div class="result-cell">
+                <span class="result-cell-label">تكاليف التأسيس (لمرة واحدة)</span>
+                <span class="result-cell-val num" id="res-setupCosts">0 جنيه</span>
+              </div>
+              <div class="result-cell accent-cell">
+                <span class="result-cell-label">إجمالي الاحتياج المالي المبدئي</span>
+                <span class="result-cell-val num" id="res-initCapitalNeed">0 جنيه</span>
+              </div>
+              <div class="result-cell">
+                <span class="result-cell-label">الطلب المحتمل الناتج عن الميزانية الإعلانية (أوردرات مسجلة)</span>
+                <span class="result-cell-val num" id="res-recordedOrders">0</span>
+              </div>
+              <div class="result-cell">
+                <span class="result-cell-label">عدد الأوردرات المتوقع تأكيدها</span>
+                <span class="result-cell-val num" id="res-confirmedOrders">غير محددة</span>
+              </div>
+              <div class="result-cell">
+                <span class="result-cell-label">عدد الأوردرات المتوقع تسليمها</span>
+                <span class="result-cell-val num" id="res-deliveredOrders">غير محددة</span>
+              </div>
+              <div class="result-cell">
+                <span class="result-cell-label">عدد الأوردرات المرفوضة أو غير المسلمة</span>
+                <span class="result-cell-val num" id="res-rejectedOrders">غير محددة</span>
+              </div>
+              <div class="result-cell">
+                <span class="result-cell-label">عدد المرتجعات المتوقعة</span>
+                <span class="result-cell-val num" id="res-returnedOrders">غير محددة</span>
+              </div>
+              <div class="result-cell">
+                <span class="result-cell-label">صافي عدد الأوردرات بعد المرتجعات</span>
+                <span class="result-cell-val num" id="res-netOrders">غير محددة</span>
+              </div>
+              <div class="result-cell">
+                <span class="result-cell-label">الطلبات الممكن تنفيذها بالمخزون الحالي</span>
+                <span class="result-cell-val num" id="res-fulfillableOrders">0</span>
+              </div>
+              <div class="result-cell">
+                <span class="result-cell-label">عدد القطع المتوقع بيعها فعليًا</span>
+                <span class="result-cell-val num" id="res-soldUnits">0</span>
+              </div>
+              <div class="result-cell">
+                <span class="result-cell-label">إجمالي الإيرادات المتوقعة (المبيعات الممكن تحقيقها)</span>
+                <span class="result-cell-val num" id="res-revenue">0 جنيه</span>
+              </div>
+              <div class="result-cell">
+                <span class="result-cell-label">تكلفة البضاعة المباعة (<bdi lang="en">COGS</bdi>)</span>
+                <span class="result-cell-val num" id="res-cogs">0 جنيه</span>
+              </div>
+              <div class="result-cell">
+                <span class="result-cell-label">الربح الإجمالي (<bdi lang="en">Gross Profit</bdi>)</span>
+                <span class="result-cell-val num" id="res-grossProfit">0 جنيه</span>
+              </div>
+              <div class="result-cell">
+                <span class="result-cell-label">هامش الربح الإجمالي (<bdi lang="en">Gross Margin</bdi>)</span>
+                <span class="result-cell-val num" id="res-grossMargin">0%</span>
+              </div>
+              <div class="result-cell">
+                <span class="result-cell-label">تكلفة الإعلان لكل قطعة مباعة (قبل الضرائب)</span>
+                <span class="result-cell-val num" id="res-adPerUnitBefore">0 جنيه</span>
+              </div>
+              <div class="result-cell">
+                <span class="result-cell-label">تكلفة الإعلان لكل قطعة مباعة (بعد الضرائب)</span>
+                <span class="result-cell-val num" id="res-adPerUnitAfter">غير مكتملة</span>
+              </div>
+              <div class="result-cell">
+                <span class="result-cell-label">إجمالي المصروفات ذات الصلة</span>
+                <span class="result-cell-val num" id="res-totalExpenses">0 جنيه</span>
+              </div>
+              <div class="result-cell accent-cell">
+                <span class="result-cell-label">صافي الربح المتوقع (<bdi lang="en">Net Profit</bdi>)</span>
+                <span class="result-cell-val num" id="res-netProfit">غير مكتمل</span>
+              </div>
+              <div class="result-cell">
+                <span class="result-cell-label">هامش صافي الربح (<bdi lang="en">Net Margin</bdi>)</span>
+                <span class="result-cell-val num" id="res-netMargin">غير مكتمل</span>
+              </div>
+              <div class="result-cell">
+                <span class="result-cell-label">نقطة التعادل (بالقطع)</span>
+                <span class="result-cell-val num" id="res-breakEvenUnits">0 قطعة</span>
+              </div>
+              <div class="result-cell">
+                <span class="result-cell-label">المخزون المتبقي (قطع)</span>
+                <span class="result-cell-val num" id="res-remStockUnits">0</span>
+              </div>
+              <div class="result-cell">
+                <span class="result-cell-label">قيمة المخزون المتبقي (جنيه)</span>
+                <span class="result-cell-val num" id="res-remStockValue">0 جنيه</span>
+              </div>
+              <div class="result-cell">
+                <span class="result-cell-label">الكمية الإضافية المطلوب توفيرها (قطع)</span>
+                <span class="result-cell-val num" id="res-extraStockUnits">0</span>
+              </div>
+              <div class="result-cell">
+                <span class="result-cell-label">تكلفة إعادة شراء المخزون الإضافي (جنيه)</span>
+                <span class="result-cell-val num" id="res-extraStockCost">0 جنيه</span>
+              </div>
+            </div>
+
+            <div class="callout-note" style="margin-top: 1rem; margin-bottom: 0;">
+              <p style="margin-bottom: 0.35rem;">
+                <strong>الشهر الأول مقابل الشهور التالية:</strong> في الشهر الأول تظهر تكاليف التأسيس لمرة واحدة (مثل إنشاء المتجر <span class="num">4,000</span> جنيه وأي مصروفات تأسيس محددة)، بينما تقتصر الشهور التالية على المصروفات الشهرية المستمرة والعمليات التشغيلية وإعادة شراء المخزون حسب الطلب، كما أن المخزون المتبقي يُعد أصلًا مخزنيًا ولا يُخصم مرتين مع تكلفة البضاعة المباعة.
+              </p>
+              <p style="margin-bottom: 0;">
+                <strong>تنويه:</strong> جميع نتائج الحاسبة تقديرية وتخطيطية وليست ضمانًا لتحقيق المبيعات أو الأرباح.
+              </p>
+            </div>
+          </div>
+
+          <!-- Financial Scenarios Tool -->
+          <div class="calc-panel" id="scenariosBox">
+            <h3 class="sub-heading" style="margin-top: 0;">السيناريوهات المالية (<bdi lang="en">Financial Scenarios</bdi>)</h3>
+            <p>
+              يمكن التبديل بين السيناريوهات الثلاثة لاستعراض وتعديل افتراضاتها المبنية على حدود ونطاقات التقرير، ومقارنة المؤشرات المالية الرئيسية عبر الجدول والرسم البياني. النسب التشغيلية (التأكيد والتسليم والمرتجعات) هنا افتراضات تفاعلية قابلة للتعديل وليست أرقامًا ثابتة من التقرير.
+            </p>
+
+            <div class="scenario-switcher" role="group" aria-label="اختيار السيناريو">
+              <button type="button" class="text-btn" id="btnScenConservative" data-scen="conservative"><bdi lang="en">Conservative Scenario</bdi> — المتحفظ</button>
+              <button type="button" class="text-btn active" id="btnScenBase" data-scen="base"><bdi lang="en">Base Scenario</bdi> — المتوسط</button>
+              <button type="button" class="text-btn" id="btnScenOptimistic" data-scen="optimistic"><bdi lang="en">Optimistic Scenario</bdi> — المتفائل</button>
+            </div>
+
+            <div class="scenario-assumptions">
+              <div class="minor-heading" style="margin-top: 0;" id="activeScenarioHeading">افتراضات السيناريو المتوسط (<bdi lang="en">Base Scenario</bdi>) — قابلة للتعديل</div>
+              <div class="calc-grid" id="scenarioInputsGrid">
+                <div class="field-box">
+                  <label for="sc-initStock">المخزون المبدئي (قطع)</label>
+                  <input type="number" id="sc-initStock" min="0" step="1">
+                </div>
+                <div class="field-box">
+                  <label for="sc-unitCost">تكلفة القطعة (جنيه)</label>
+                  <input type="number" id="sc-unitCost" min="0" step="1">
+                </div>
+                <div class="field-box">
+                  <label for="sc-unitPrice">سعر بيع القطعة (جنيه)</label>
+                  <input type="number" id="sc-unitPrice" min="0" step="1">
+                </div>
+                <div class="field-box">
+                  <label for="sc-dailyAd">الميزانية اليومية (جنيه)</label>
+                  <input type="number" id="sc-dailyAd" min="0" step="10">
+                </div>
+                <div class="field-box">
+                  <label for="sc-cpo">تكلفة الحصول على الأوردر (جنيه)</label>
+                  <input type="number" id="sc-cpo" min="1" step="1">
+                </div>
+                <div class="field-box">
+                  <label for="sc-itemsPerOrder">متوسط القطع في الأوردر</label>
+                  <input type="number" id="sc-itemsPerOrder" min="0.5" step="0.1">
+                </div>
+                <div class="field-box">
+                  <label for="sc-confirmPct">نسبة التأكيد الافتراضية (% — قابلة للتعديل)</label>
+                  <input type="number" id="sc-confirmPct" min="0" max="100" step="1">
+                </div>
+                <div class="field-box">
+                  <label for="sc-deliveryPct">نسبة التسليم الافتراضية (% — قابلة للتعديل)</label>
+                  <input type="number" id="sc-deliveryPct" min="0" max="100" step="1">
+                </div>
+                <div class="field-box">
+                  <label for="sc-returnPct">نسبة المرتجعات الافتراضية (% — قابلة للتعديل)</label>
+                  <input type="number" id="sc-returnPct" min="0" max="100" step="1">
+                </div>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table id="scenariosComparisonTable">
+                <thead>
+                  <tr>
+                    <th>المؤشر المقارن</th>
+                    <th>المتحفظ (<bdi lang="en">Conservative</bdi>)</th>
+                    <th>المتوسط (<bdi lang="en">Base</bdi>)</th>
+                    <th>المتفائل (<bdi lang="en">Optimistic</bdi>)</th>
+                  </tr>
+                </thead>
+                <tbody id="scenariosTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Interactive SVG Charts -->
+          <div class="chart-box">
+            <div class="chart-title">مقارنة السيناريوهات المالية (الإيرادات، الربح الإجمالي، صافي الربح التقديري)</div>
+            <div class="chart-sub">رسم بياني تفاعلي مبني على افتراضات السيناريوهات الثلاثة (بالجنيه المصري) — مرّر أو انقر على أي عمود لعرض التفاصيل.</div>
+            <svg id="scenariosSvgChart" class="chart-svg" viewBox="0 0 760 320" role="img" aria-label="رسم بياني لمقارنة السيناريوهات المالية"></svg>
+            <div id="scenariosChartReadout" class="note-text" style="margin-top: 0.5rem;">اختر أو مرّر فوق عمود لمشاهدة القيمة الدقيقة.</div>
+          </div>
+
+          <div class="chart-box">
+            <div class="chart-title">توزيع رأس المال المبدئي التقديري للحد الأدنى والحد الأقصى</div>
+            <div class="chart-sub">مقارنة بنود رأس المال المبدئي الواردة في الدراسة المبدئية: المخزون (<span class="num">90,000 – 120,000</span>)، إنشاء المتجر (<span class="num">4,000</span>)، الإعلانات (<span class="num">22,500 – 37,500</span>)، الإدارة (<span class="num">6,000</span>).</div>
+            <svg id="capitalSvgChart" class="chart-svg" viewBox="0 0 760 260" role="img" aria-label="رسم بياني لتوزيع رأس المال المبدئي"></svg>
+            <div id="capitalChartReadout" class="note-text" style="margin-top: 0.5rem;">الإجمالي المبدئي: <span class="num">122,500</span> جنيه في الحد الأدنى و<span class="num">167,500</span> جنيه في الحد الأقصى.</div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="content-container">
+      <p style="margin-bottom: 0.35rem;">
+        <strong><bdi lang="en">Hoodies Brand — Business &amp; Marketing Proposal</bdi></strong> | مقترح مشروع إنشاء وإدارة براند ملابس شبابي — مقدم إلى المهندس محمود الخطيب.
+      </p>
+      <p class="note-text" style="margin-bottom: 0;">
+        جميع البيانات والأرقام والافتراضات مستمدة من التقرير المرفق؛ والأرقام التخطيطية والتقديرية لا تمثل ضمانًا للنتائج الفعلية.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ======================================================================
+         01. STORAGE SAFE WRAPPER
+         ====================================================================== */
+      const storageAvailable = (function () {
+        try {
+          const testKey = "__hoodies_proposal_test__";
+          window.localStorage.setItem(testKey, "1");
+          window.localStorage.removeItem(testKey);
+          return true;
+        } catch (e) {
+          return false;
+        }
+      })();
+
+      function readStorage(key) {
+        if (!storageAvailable) return null;
+        try {
+          return window.localStorage.getItem(key);
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function writeStorage(key, val) {
+        if (!storageAvailable) return;
+        try {
+          window.localStorage.setItem(key, val);
+        } catch (e) {
+          // Ignore storage quota or privacy mode errors
+        }
+      }
+
+      function formatNum(val, decimals = 0) {
+        if (!Number.isFinite(val)) return "—";
+        return "\u2066" + val.toLocaleString("en-US", {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals
+        }) + "\u2069";
+      }
+
+      function formatPct(val) {
+        if (!Number.isFinite(val)) return "—";
+        return "\u2066" + val.toFixed(1) + "%\u2069";
+      }
+
+      function formatEgp(val, decimals = 0) {
+        if (!Number.isFinite(val)) return "—";
+        return formatNum(val, decimals) + " جنيه";
+      }
+
+      /* ======================================================================
+         02. NAVIGATION TOC & SCROLL SPY & READING PROGRESS
+         ====================================================================== */
+      const tocSections = [
+        { id: "hero", num: "00", title: "المقدمة" },
+        { id: "executive-overview", num: "ملخص", title: "نظرة عامة تنفيذية" },
+        { id: "sec-01", num: "01", title: "فكرة المشروع" },
+        { id: "sec-02", num: "02", title: "نظام توفير المنتجات والمخزون" },
+        { id: "sec-03", num: "03", title: "استراتيجية المنتجات والكوليكشن" },
+        { id: "sec-04", num: "04", title: "استراتيجية التسعير وتكلفة المنتجات" },
+        { id: "sec-05", num: "05", title: "دراسة السوق والمنافسين" },
+        { id: "sec-06", num: "06", title: "الهوية التجارية والبراند" },
+        { id: "sec-07", num: "07", title: "المنصات الرقمية وإدارة المحتوى" },
+        { id: "sec-08", num: "08", title: "استراتيجية الإعلانات الممولة" },
+        { id: "sec-09", num: "09", title: "قنوات البيع والمتجر الإلكتروني" },
+        { id: "sec-10", num: "10", title: "اختيار شركة الشحن" },
+        { id: "sec-11", num: "11", title: "توزيع المخزون وإدارة المنتجات" },
+        { id: "sec-12", num: "12", title: "دراسة الجدوى المبدئية والتكاليف" },
+        { id: "sec-13", num: "13", title: "نطاق خدمات الإدارة والأتعاب" },
+        { id: "sec-14", num: "14", title: "خطة إطلاق المشروع" },
+        { id: "sec-15", num: "15", title: "مؤشرات قياس الأداء (KPIs)" },
+        { id: "sec-16", num: "16", title: "متطلبات بدء المشروع" },
+        { id: "sec-17", num: "17", title: "التوصية النهائية" },
+        { id: "financial-study-tools", num: "أدوات", title: "الحاسبة والسيناريوهات والرسوم" }
+      ];
+
+      function buildTocLists() {
+        const containers = [
+          document.getElementById("desktopTocList"),
+          document.getElementById("mobileTocList")
+        ];
+        containers.forEach((ul) => {
+          if (!ul) return;
+          ul.innerHTML = "";
+          tocSections.forEach((sec) => {
+            const li = document.createElement("li");
+            li.className = "toc-item";
+            const a = document.createElement("a");
+            a.className = "toc-link";
+            a.href = "#" + sec.id;
+            a.dataset.targetId = sec.id;
+            a.innerHTML = `<span class="toc-num num">${sec.num}</span><span>${sec.title}</span>`;
+            a.addEventListener("click", (ev) => {
+              ev.preventDefault();
+              scrollToSection(sec.id);
+              closeDrawer();
+            });
+            li.appendChild(a);
+            ul.appendChild(li);
+          });
+        });
+      }
+
+      function scrollToSection(id) {
+        const target = document.getElementById(id);
+        if (!target) return;
+        const headerOffset = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--header-h"), 10) || 64;
+        const y = target.getBoundingClientRect().top + window.scrollY - (headerOffset + 14);
+        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+      }
+
+      // Intercept anchor clicks to account for fixed header
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          const href = this.getAttribute("href");
+          if (href && href.length > 1) {
+            const id = href.slice(1);
+            if (document.getElementById(id)) {
+              e.preventDefault();
+              scrollToSection(id);
+            }
+          }
+        });
+      });
+
+      // Mobile Index Drawer
+      const openDrawerBtn = document.getElementById("openDrawerBtn");
+      const closeDrawerBtn = document.getElementById("closeDrawerBtn");
+      const indexDrawer = document.getElementById("indexDrawer");
+      const drawerBackdrop = document.getElementById("drawerBackdrop");
+
+      function openDrawer() {
+        indexDrawer.classList.add("open");
+        drawerBackdrop.classList.add("open");
+        openDrawerBtn.setAttribute("aria-expanded", "true");
+        closeDrawerBtn.focus();
+      }
+
+      function closeDrawer() {
+        indexDrawer.classList.remove("open");
+        drawerBackdrop.classList.remove("open");
+        openDrawerBtn.setAttribute("aria-expanded", "false");
+      }
+
+      openDrawerBtn.addEventListener("click", openDrawer);
+      closeDrawerBtn.addEventListener("click", closeDrawer);
+      drawerBackdrop.addEventListener("click", closeDrawer);
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          if (indexDrawer.classList.contains("open")) {
+            closeDrawer();
+            openDrawerBtn.focus();
+          } else if (searchPanel.classList.contains("open")) {
+            closeSearch();
+          }
+        }
+      });
+
+      // Print Button
+      document.getElementById("printReportBtn").addEventListener("click", () => {
+        window.print();
+      });
+
+      // Reading Progress & Scroll Spy
+      const progressBar = document.getElementById("readingProgressBar");
+      const progressText = document.getElementById("headerProgressText");
+
+      function updateReadingProgress() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.min(100, Math.max(0, Math.round((scrollTop / docHeight) * 100)));
+        progressBar.style.width = pct + "%";
+        progressText.textContent = pct + "%";
+      }
+
+      function setActiveTocLink(id) {
+        document.querySelectorAll(".toc-link").forEach((link) => {
+          link.classList.toggle("active", link.dataset.targetId === id);
+        });
+      }
+
+      if ("IntersectionObserver" in window) {
+        const spyObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                setActiveTocLink(entry.target.id);
+              }
+            });
+          },
+          {
+            rootMargin: "-18% 0px -68% 0px",
+            threshold: 0
+          }
+        );
+        tocSections.forEach((sec) => {
+          const el = document.getElementById(sec.id);
+          if (el) spyObserver.observe(el);
+        });
+      }
+
+      window.addEventListener("scroll", updateReadingProgress, { passive: true });
+      window.addEventListener("resize", updateReadingProgress, { passive: true });
+      updateReadingProgress();
+
+      /* ======================================================================
+         03. IN-REPORT SEARCH
+         ====================================================================== */
+      const toggleSearchBtn = document.getElementById("toggleSearchBtn");
+      const searchPanel = document.getElementById("searchPanel");
+      const searchInput = document.getElementById("searchInput");
+      const prevHitBtn = document.getElementById("prevHitBtn");
+      const nextHitBtn = document.getElementById("nextHitBtn");
+      const clearSearchBtn = document.getElementById("clearSearchBtn");
+      const searchStatus = document.getElementById("searchStatus");
+      const mainContainer = document.getElementById("mainContent");
+
+      let hits = [];
+      let currentHitIndex = -1;
+
+      function clearHighlights() {
+        const marks = mainContainer.querySelectorAll("mark.search-hit");
+        marks.forEach((m) => {
+          const parent = m.parentNode;
+          parent.replaceChild(document.createTextNode(m.textContent), m);
+          parent.normalize();
+        });
+        hits = [];
+        currentHitIndex = -1;
+      }
+
+      function performSearch() {
+        clearHighlights();
+        const query = searchInput.value.trim();
+        if (!query) {
+          searchStatus.textContent = "أدخل كلمة للبحث داخل محتوى التقرير.";
+          return;
+        }
+        const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const regex = new RegExp(escaped, "gi");
+
+        const walker = document.createTreeWalker(mainContainer, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+            // closest() يشمل عناصر SVG (وسومها بحروف صغيرة) حتى لا يُفسد البحث الرسوم
+            if (node.parentElement && node.parentElement.closest("script, style, mark, select, textarea, svg")) {
+              return NodeFilter.FILTER_REJECT;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const textNodes = [];
+        let cur;
+        while ((cur = walker.nextNode())) {
+          textNodes.push(cur);
+        }
+
+        textNodes.forEach((node) => {
+          const text = node.nodeValue;
+          regex.lastIndex = 0;
+          if (!regex.test(text)) return;
+          regex.lastIndex = 0;
+
+          const frag = document.createDocumentFragment();
+          let lastIdx = 0;
+          let match;
+          while ((match = regex.exec(text)) !== null) {
+            if (match.index > lastIdx) {
+              frag.appendChild(document.createTextNode(text.slice(lastIdx, match.index)));
+            }
+            const mark = document.createElement("mark");
+            mark.className = "search-hit";
+            mark.textContent = match[0];
+            frag.appendChild(mark);
+            hits.push(mark);
+            lastIdx = match.index + match[0].length;
+            if (match[0].length === 0) break;
+          }
+          if (lastIdx < text.length) {
+            frag.appendChild(document.createTextNode(text.slice(lastIdx)));
+          }
+          node.parentNode.replaceChild(frag, node);
+        });
+
+        if (hits.length === 0) {
+          searchStatus.textContent = `لا توجد نتائج مطابقة للكلمة "${query}".`;
+        } else {
+          currentHitIndex = 0;
+          focusHit(0);
+        }
+      }
+
+      function focusHit(index) {
+        if (!hits.length) return;
+        currentHitIndex = ((index % hits.length) + hits.length) % hits.length;
+        const targetMark = hits[currentHitIndex];
+        searchStatus.textContent = `النتيجة ${currentHitIndex + 1} من ${hits.length}`;
+        const headerOffset = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--header-h"), 10) || 64;
+        const top = targetMark.getBoundingClientRect().top + window.scrollY - (headerOffset + 70);
+        window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+      }
+
+      function openSearch() {
+        searchPanel.classList.add("open");
+        toggleSearchBtn.setAttribute("aria-expanded", "true");
+        toggleSearchBtn.classList.add("active");
+        searchInput.focus();
+      }
+
+      function closeSearch() {
+        searchPanel.classList.remove("open");
+        toggleSearchBtn.setAttribute("aria-expanded", "false");
+        toggleSearchBtn.classList.remove("active");
+        clearHighlights();
+        searchInput.value = "";
+        searchStatus.textContent = "أدخل كلمة للبحث داخل محتوى التقرير.";
+      }
+
+      toggleSearchBtn.addEventListener("click", () => {
+        if (searchPanel.classList.contains("open")) closeSearch();
+        else openSearch();
+      });
+
+      searchInput.addEventListener("input", performSearch);
+      nextHitBtn.addEventListener("click", () => {
+        if (hits.length) focusHit(currentHitIndex + 1);
+      });
+      prevHitBtn.addEventListener("click", () => {
+        if (hits.length) focusHit(currentHitIndex - 1);
+      });
+      clearSearchBtn.addEventListener("click", () => {
+        clearHighlights();
+        searchInput.value = "";
+        searchStatus.textContent = "أدخل كلمة للبحث داخل محتوى التقرير.";
+        searchInput.focus();
+      });
+
+      /* ======================================================================
+         04. SECTION 16 INTERACTIVE READINESS CHECKLIST
+         ====================================================================== */
+      const CHECKLIST_STORAGE_KEY = "beblark_hoodies_proposal_checklist_v1";
+      const checkboxes = Array.from(document.querySelectorAll('#checklistContainer input[type="checkbox"]'));
+      const doneCountEl = document.getElementById("doneCount");
+      const remCountEl = document.getElementById("remCount");
+      const totCountEl = document.getElementById("totCount");
+      const readyPctEl = document.getElementById("readyPct");
+      const checklistProgressFill = document.getElementById("checklistProgressFill");
+      const checklistProgressBar = document.getElementById("checklistProgressBar");
+      const resetChecklistBtn = document.getElementById("resetChecklistBtn");
+
+      function loadChecklistState() {
+        // Default: all unchecked unless saved by user
+        checkboxes.forEach((cb) => { cb.checked = false; });
+        const raw = readStorage(CHECKLIST_STORAGE_KEY);
+        if (!raw) return;
+        try {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) {
+            checkboxes.forEach((cb, idx) => {
+              if (typeof arr[idx] === "boolean") cb.checked = arr[idx];
+            });
+          }
+        } catch (e) {
+          // Ignore malformed storage data
+        }
+      }
+
+      function saveChecklistState() {
+        const states = checkboxes.map((cb) => cb.checked);
+        writeStorage(CHECKLIST_STORAGE_KEY, JSON.stringify(states));
+      }
+
+      function updateChecklistUI() {
+        const total = checkboxes.length;
+        const done = checkboxes.filter((cb) => cb.checked).length;
+        const rem = total - done;
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+        doneCountEl.textContent = formatNum(done);
+        remCountEl.textContent = formatNum(rem);
+        totCountEl.textContent = formatNum(total);
+        readyPctEl.textContent = pct + "%";
+        checklistProgressFill.style.width = pct + "%";
+        checklistProgressBar.setAttribute("aria-valuenow", String(pct));
+
+        checkboxes.forEach((cb) => {
+          const row = cb.closest(".checklist-row");
+          if (row) row.classList.toggle("is-done", cb.checked);
+        });
+      }
+
+      checkboxes.forEach((cb) => {
+        cb.addEventListener("change", () => {
+          saveChecklistState();
+          updateChecklistUI();
+        });
+      });
+
+      resetChecklistBtn.addEventListener("click", () => {
+        checkboxes.forEach((cb) => { cb.checked = false; });
+        saveChecklistState();
+        updateChecklistUI();
+      });
+
+      loadChecklistState();
+      updateChecklistUI();
+
+      /* ======================================================================
+         05. INTERACTIVE FINANCIAL CALCULATOR ENGINE
+         ====================================================================== */
+      const els = {
+        model: document.getElementById("calcModel"),
+        modelHint: document.getElementById("modelHint"),
+        liquidityWrap: document.getElementById("liquidityFieldWrap"),
+        liquidity: document.getElementById("calcLiquidity"),
+        initStock: document.getElementById("calcInitStock"),
+        unitCost: document.getElementById("calcUnitCost"),
+        unitPrice: document.getElementById("calcUnitPrice"),
+        itemsPerOrder: document.getElementById("calcItemsPerOrder"),
+        dailyAd: document.getElementById("calcDailyAd"),
+        adDays: document.getElementById("calcAdDays"),
+        cpo: document.getElementById("calcCpo"),
+        taxRate: document.getElementById("calcTaxRate"),
+        setupStore: document.getElementById("calcSetupStore"),
+        mgmtFee: document.getElementById("calcMgmtFee"),
+        fulfillmentFee: document.getElementById("calcFulfillmentFee"),
+        moderation: document.getElementById("calcModeration"),
+        extraSetup: document.getElementById("calcExtraSetup"),
+        extraMonthly: document.getElementById("calcExtraMonthly"),
+        confirmRate: document.getElementById("calcConfirmRate"),
+        deliveryRate: document.getElementById("calcDeliveryRate"),
+        returnRate: document.getElementById("calcReturnRate"),
+        packCost: document.getElementById("calcPackCost"),
+        shipCost: document.getElementById("calcShipCost"),
+        rejectedCost: document.getElementById("calcRejectedCost"),
+        returnCost: document.getElementById("calcReturnCost"),
+        resellablePct: document.getElementById("calcResellablePct"),
+        damagedUnits: document.getElementById("calcDamagedUnits"),
+        resetBtn: document.getElementById("resetCalcBtn"),
+        stockAlert: document.getElementById("stockAlertBox"),
+        completenessAlert: document.getElementById("completenessAlertBox")
+      };
+
+      const resEls = {
+        initStockCost: document.getElementById("res-initStockCost"),
+        adBeforeTax: document.getElementById("res-adBeforeTax"),
+        adTax: document.getElementById("res-adTax"),
+        adAfterTax: document.getElementById("res-adAfterTax"),
+        monthlyExpenses: document.getElementById("res-monthlyExpenses"),
+        setupCosts: document.getElementById("res-setupCosts"),
+        initCapitalNeed: document.getElementById("res-initCapitalNeed"),
+        recordedOrders: document.getElementById("res-recordedOrders"),
+        confirmedOrders: document.getElementById("res-confirmedOrders"),
+        deliveredOrders: document.getElementById("res-deliveredOrders"),
+        rejectedOrders: document.getElementById("res-rejectedOrders"),
+        returnedOrders: document.getElementById("res-returnedOrders"),
+        netOrders: document.getElementById("res-netOrders"),
+        fulfillableOrders: document.getElementById("res-fulfillableOrders"),
+        soldUnits: document.getElementById("res-soldUnits"),
+        revenue: document.getElementById("res-revenue"),
+        cogs: document.getElementById("res-cogs"),
+        grossProfit: document.getElementById("res-grossProfit"),
+        grossMargin: document.getElementById("res-grossMargin"),
+        adPerUnitBefore: document.getElementById("res-adPerUnitBefore"),
+        adPerUnitAfter: document.getElementById("res-adPerUnitAfter"),
+        totalExpenses: document.getElementById("res-totalExpenses"),
+        netProfit: document.getElementById("res-netProfit"),
+        netMargin: document.getElementById("res-netMargin"),
+        breakEvenUnits: document.getElementById("res-breakEvenUnits"),
+        remStockUnits: document.getElementById("res-remStockUnits"),
+        remStockValue: document.getElementById("res-remStockValue"),
+        extraStockUnits: document.getElementById("res-extraStockUnits"),
+        extraStockCost: document.getElementById("res-extraStockCost")
+      };
+
+      function setDefaultCalcValues() {
+        els.model.value = "stock";
+        els.liquidity.value = "";
+        els.initStock.value = "300";
+        els.unitCost.value = "350";
+        els.unitPrice.value = "700";
+        els.itemsPerOrder.value = "1";
+        els.dailyAd.value = "1000";
+        els.adDays.value = "30";
+        els.cpo.value = "70";
+        els.taxRate.value = "";
+        els.setupStore.value = "4000";
+        els.mgmtFee.value = "6000";
+        els.fulfillmentFee.value = "4000";
+        els.moderation.value = "none";
+        els.extraSetup.value = "";
+        els.extraMonthly.value = "";
+        els.confirmRate.value = "";
+        els.deliveryRate.value = "";
+        els.returnRate.value = "";
+        els.packCost.value = "";
+        els.shipCost.value = "";
+        els.rejectedCost.value = "";
+        els.returnCost.value = "";
+        els.resellablePct.value = "";
+        els.damagedUnits.value = "";
+      }
+
+      function parseNumericInput(inputEl, opts = {}) {
+        const errEl = document.getElementById("err-" + inputEl.id);
+        const rawStr = inputEl.value.trim();
+
+        if (errEl) errEl.textContent = "";
+
+        if (rawStr === "") {
+          return { present: false, value: null, invalid: false };
+        }
+
+        const num = Number(rawStr);
+        if (!Number.isFinite(num)) {
+          if (errEl) errEl.textContent = "يرجى إدخال رقم صحيح.";
+          return { present: false, value: null, invalid: true };
+        }
+
+        if (opts.minPositive && num <= 0) {
+          if (errEl) errEl.textContent = "يجب أن تكون القيمة أكبر من صفر لتجنب القسمة على صفر.";
+          return { present: false, value: null, invalid: true };
+        }
+
+        if (num < 0) {
+          inputEl.value = "0";
+          if (errEl) errEl.textContent = "لا يُسمح بالقيم السالبة.";
+          return { present: true, value: 0, invalid: false };
+        }
+
+        if (opts.maxPct && num > 100) {
+          inputEl.value = "100";
+          if (errEl) errEl.textContent = "النسبة لا يمكن أن تتجاوز 100%.";
+          return { present: true, value: 100, invalid: false };
+        }
+
+        return { present: true, value: num, invalid: false };
+      }
+
+      function computeFinancialModel(params) {
+        const isStock = params.model === "stock";
+        const initStockUnits = isStock ? Math.max(0, params.initStock) : 0;
+        const unitCost = Math.max(0, params.unitCost);
+        const unitPrice = Math.max(0, params.unitPrice);
+        const itemsPerOrder = params.itemsPerOrder > 0 ? params.itemsPerOrder : 1;
+
+        const initStockCost = isStock ? initStockUnits * unitCost : 0;
+        const adBeforeTax = Math.max(0, params.dailyAd) * Math.max(0, params.adDays);
+
+        const hasTaxRate = params.taxRate !== null && Number.isFinite(params.taxRate);
+        const adTax = hasTaxRate ? adBeforeTax * (params.taxRate / 100) : null;
+        const adAfterTax = adTax !== null ? adBeforeTax + adTax : null;
+
+        const setupStore = Math.max(0, params.setupStore);
+        const hasExtraSetup = params.extraSetup !== null && Number.isFinite(params.extraSetup);
+        const setupCosts = setupStore + (hasExtraSetup ? params.extraSetup : 0);
+
+        const mgmtFee = Math.max(0, params.mgmtFee);
+        const fulfillmentFee = !isStock ? Math.max(0, params.fulfillmentFee) : 0;
+        const modFee = params.moderationFee > 0 ? params.moderationFee : 0;
+        const hasExtraMonthly = params.extraMonthly !== null && Number.isFinite(params.extraMonthly);
+        const extraMonthly = hasExtraMonthly ? params.extraMonthly : 0;
+
+        const effectiveAdForExpense = adAfterTax !== null ? adAfterTax : adBeforeTax;
+        const hasLiquidity = !isStock && params.liquidity !== null && Number.isFinite(params.liquidity);
+
+        // Monthly recurring expenses (ad tax included once it is entered)
+        const monthlyExpenses = effectiveAdForExpense + mgmtFee + fulfillmentFee + modFee + extraMonthly;
+
+        // Initial capital need: stock + setup + first month expenses + optional liquidity (stockless)
+        const initCapitalNeed = initStockCost + setupCosts + monthlyExpenses + (hasLiquidity ? params.liquidity : 0);
+
+        // Potential recorded orders from ad budget and CPO
+        const cpoValid = params.cpo > 0;
+        const recordedOrders = cpoValid ? adBeforeTax / params.cpo : 0;
+
+        const hasConfirm = params.confirmRate !== null && Number.isFinite(params.confirmRate);
+        const hasDelivery = params.deliveryRate !== null && Number.isFinite(params.deliveryRate);
+        const hasReturn = params.returnRate !== null && Number.isFinite(params.returnRate);
+
+        const confirmedOrders = hasConfirm ? recordedOrders * (params.confirmRate / 100) : null;
+        const deliveredOrders = (confirmedOrders !== null && hasDelivery) ? confirmedOrders * (params.deliveryRate / 100) : null;
+        const rejectedOrders = (confirmedOrders !== null && deliveredOrders !== null) ? Math.max(0, confirmedOrders - deliveredOrders) : null;
+        const returnedOrders = (deliveredOrders !== null && hasReturn) ? deliveredOrders * (params.returnRate / 100) : null;
+        const netOrders = (deliveredOrders !== null && returnedOrders !== null) ? Math.max(0, deliveredOrders - returnedOrders) : null;
+
+        // نسب القمع: الحقل الفارغ يُعامل مؤقتًا كأنه بلا فاقد، ويظهر صافي الربح "غير مكتمل"
+        const confirmShare = hasConfirm ? params.confirmRate / 100 : 1;
+        const deliveryShare = hasDelivery ? params.deliveryRate / 100 : 1;
+        const returnShare = hasReturn ? params.returnRate / 100 : 0;
+
+        // Units that need to leave stock (delivered, before returns)
+        const shippedDemand = recordedOrders * confirmShare * deliveryShare * itemsPerOrder;
+        const potentialUnits = shippedDemand * (1 - returnShare);
+
+        // Stock handling
+        const damagedUnits = isStock && params.damagedUnits !== null && Number.isFinite(params.damagedUnits)
+          ? Math.min(params.damagedUnits, initStockUnits) : 0;
+        const hasResellable = params.resellablePct !== null && Number.isFinite(params.resellablePct);
+        const resellableShare = hasResellable ? params.resellablePct / 100 : 0;
+        const availableUnits = isStock ? initStockUnits - damagedUnits : Infinity;
+
+        const shippedUnits = Math.min(shippedDemand, availableUnits);
+        const fillRatio = shippedDemand > 0 ? shippedUnits / shippedDemand : 1;
+        const stockExceeded = shippedDemand > availableUnits;
+        const extraStockUnits = stockExceeded ? shippedDemand - availableUnits : 0;
+        const returnedUnits = shippedUnits * returnShare;
+        const soldUnits = shippedUnits - returnedUnits;
+
+        const extraStockCost = extraStockUnits * unitCost;
+        const fulfillableOrders = soldUnits / itemsPerOrder;
+
+        const revenue = soldUnits * unitPrice;
+        const cogs = soldUnits * unitCost;
+        const grossProfit = revenue - cogs;
+        const grossMargin = revenue > 0 ? (grossProfit / revenue) * 100 : 0;
+
+        const adPerUnitBefore = soldUnits > 0 ? adBeforeTax / soldUnits : 0;
+        const adPerUnitAfter = (adAfterTax !== null && soldUnits > 0) ? adAfterTax / soldUnits : null;
+
+        // Remaining stock: only resellable returns go back to stock
+        const remStockUnits = isStock ? Math.max(0, availableUnits - shippedUnits + returnedUnits * resellableShare) : 0;
+        const remStockValue = remStockUnits * unitCost;
+
+        // Cost of damaged units and of returns that cannot be resold
+        const lostReturnUnits = hasResellable ? returnedUnits * (1 - resellableShare) : 0;
+        const stockLoss = (lostReturnUnits + damagedUnits) * unitCost;
+
+        // Check shipping & packaging inputs completeness for net profit
+        const hasPack = params.packCost !== null && Number.isFinite(params.packCost);
+        const hasShip = params.shipCost !== null && Number.isFinite(params.shipCost);
+        const hasRejectedCost = params.rejectedCost !== null && Number.isFinite(params.rejectedCost);
+        const hasReturnCost = params.returnCost !== null && Number.isFinite(params.returnCost);
+
+        // If any shipping/packaging/return/confirm/delivery/return/tax field is left blank (undetermined), net profit cannot be declared final/complete
+        const missingForNetProfit = [];
+        if (!hasTaxRate) missingForNetProfit.push("نسبة الضرائب الإعلانية");
+        if (!hasConfirm) missingForNetProfit.push("نسبة تأكيد الطلبات");
+        if (!hasDelivery) missingForNetProfit.push("نسبة تسليم الطلبات المؤكدة");
+        if (!hasReturn) missingForNetProfit.push("نسبة المرتجعات");
+        if (!hasPack) missingForNetProfit.push("تكلفة تغليف الأوردر");
+        if (!hasShip) missingForNetProfit.push("تكلفة الشحن التي يتحملها المشروع");
+        if (rejectedOrders !== null && rejectedOrders > 0 && !hasRejectedCost) missingForNetProfit.push("تكلفة الشحنات المرفوضة");
+        if (returnedOrders !== null && returnedOrders > 0 && !hasReturnCost) missingForNetProfit.push("تكلفة المرتجعات");
+
+        if (!cpoValid) missingForNetProfit.push("تكلفة الحصول على الأوردر");
+        if (returnedUnits > 0 && !hasResellable) missingForNetProfit.push("نسبة القطع المرتجعة القابلة لإعادة البيع");
+
+        // تكاليف الأوردرات على قدر ما يمكن تنفيذه فعلًا من المخزون
+        const preparedOrders = recordedOrders * confirmShare * fillRatio;
+        const shippedOrders = shippedUnits / itemsPerOrder;
+
+        const packTotal = hasPack ? preparedOrders * params.packCost : 0;
+        const shipTotal = hasShip ? shippedOrders * params.shipCost : 0;
+        const rejectedTotal = hasRejectedCost ? (preparedOrders - shippedOrders) * params.rejectedCost : 0;
+        const returnTotal = hasReturnCost ? shippedOrders * returnShare * params.returnCost : 0;
+
+        // Expenses without double counting ads or initial stock vs COGS
+        const totalExpenses = effectiveAdForExpense + mgmtFee + fulfillmentFee + modFee + extraMonthly + packTotal + shipTotal + rejectedTotal + returnTotal + stockLoss;
+
+        const isNetProfitComplete = missingForNetProfit.length === 0;
+        const netProfit = isNetProfitComplete ? (grossProfit - totalExpenses) : null;
+        const netMargin = (isNetProfitComplete && revenue > 0) ? (netProfit / revenue) * 100 : null;
+
+        // Break-even: fixed expenses / contribution per sold (kept) unit, including rejections and returns
+        const keptShare = deliveryShare * (1 - returnShare);
+        let contributionPerUnit = 0;
+        if (keptShare > 0) {
+          const orderCostsPerPrepared =
+            (hasPack ? params.packCost : 0) +
+            (hasShip ? params.shipCost * deliveryShare : 0) +
+            (hasRejectedCost ? params.rejectedCost * (1 - deliveryShare) : 0) +
+            (hasReturnCost ? params.returnCost * deliveryShare * returnShare : 0);
+          const lostPerKept = hasResellable ? returnShare * (1 - resellableShare) / (1 - returnShare) : 0;
+          contributionPerUnit = unitPrice - unitCost - orderCostsPerPrepared / (keptShare * itemsPerOrder) - lostPerKept * unitCost;
+        }
+        const fixedExpenses = mgmtFee + fulfillmentFee + modFee + extraMonthly + effectiveAdForExpense + damagedUnits * unitCost;
+
+        let breakEvenUnits = null;
+        let breakEvenImpossible = false;
+        if (fixedExpenses === 0) {
+          breakEvenUnits = 0;
+        } else if (contributionPerUnit <= 0) {
+          breakEvenImpossible = true;
+        } else {
+          breakEvenUnits = fixedExpenses / contributionPerUnit;
+        }
+
+        return {
+          isStock,
+          initStockCost,
+          adBeforeTax,
+          adTax,
+          adAfterTax,
+          monthlyExpenses,
+          setupCosts,
+          initCapitalNeed,
+          recordedOrders,
+          confirmedOrders,
+          deliveredOrders,
+          rejectedOrders,
+          returnedOrders,
+          netOrders,
+          potentialUnits,
+          shippedDemand,
+          fulfillableOrders,
+          soldUnits,
+          revenue,
+          cogs,
+          grossProfit,
+          grossMargin,
+          adPerUnitBefore,
+          adPerUnitAfter,
+          totalExpenses,
+          netProfit,
+          netMargin,
+          isNetProfitComplete,
+          missingForNetProfit,
+          breakEvenUnits,
+          breakEvenImpossible,
+          remStockUnits,
+          remStockValue,
+          extraStockUnits,
+          extraStockCost,
+          stockExceeded,
+          initStockUnits
+        };
+      }
+
+      function recalculateCalculator() {
+        const isStock = els.model.value === "stock";
+        els.liquidityWrap.style.display = isStock ? "none" : "flex";
+        els.modelHint.textContent = isStock
+          ? "في نظام المخزون يتم احتساب تكلفة المخزون المبدئي ولا يُضاف موظف التنفيذ تلقائيًا."
+          : "في العمل بدون مخزون لا يُحتسب مخزون مبدئي وتُضاف تكلفة موظف التنفيذ (4,000 جنيه) عند تفعيلها، مع الحاجة لسيولة تشغيلية قبل التحصيل.";
+
+        const pInitStock = parseNumericInput(els.initStock);
+        const pUnitCost = parseNumericInput(els.unitCost);
+        const pUnitPrice = parseNumericInput(els.unitPrice);
+        const pItems = parseNumericInput(els.itemsPerOrder, { minPositive: true });
+        const pDailyAd = parseNumericInput(els.dailyAd);
+        const pDays = parseNumericInput(els.adDays);
+        const pCpo = parseNumericInput(els.cpo, { minPositive: true });
+        const pTax = parseNumericInput(els.taxRate, { maxPct: true });
+        const pSetupStore = parseNumericInput(els.setupStore);
+        const pMgmt = parseNumericInput(els.mgmtFee);
+        const pFulfill = parseNumericInput(els.fulfillmentFee);
+        const pExtraSetup = parseNumericInput(els.extraSetup);
+        const pExtraMonthly = parseNumericInput(els.extraMonthly);
+        const pConfirm = parseNumericInput(els.confirmRate, { maxPct: true });
+        const pDelivery = parseNumericInput(els.deliveryRate, { maxPct: true });
+        const pReturn = parseNumericInput(els.returnRate, { maxPct: true });
+        const pPack = parseNumericInput(els.packCost);
+        const pShip = parseNumericInput(els.shipCost);
+        const pRejected = parseNumericInput(els.rejectedCost);
+        const pReturnCost = parseNumericInput(els.returnCost);
+        const pResellable = parseNumericInput(els.resellablePct, { maxPct: true });
+        const pDamaged = parseNumericInput(els.damagedUnits);
+        const pLiquidity = parseNumericInput(els.liquidity);
+
+        const out = computeFinancialModel({
+          model: els.model.value,
+          liquidity: pLiquidity.present ? pLiquidity.value : null,
+          initStock: pInitStock.present ? pInitStock.value : 0,
+          unitCost: pUnitCost.present ? pUnitCost.value : 0,
+          unitPrice: pUnitPrice.present ? pUnitPrice.value : 0,
+          itemsPerOrder: pItems.present ? pItems.value : 1,
+          dailyAd: pDailyAd.present ? pDailyAd.value : 0,
+          adDays: pDays.present ? pDays.value : 0,
+          cpo: pCpo.present ? pCpo.value : 0,
+          taxRate: pTax.present ? pTax.value : null,
+          setupStore: pSetupStore.present ? pSetupStore.value : 0,
+          mgmtFee: pMgmt.present ? pMgmt.value : 0,
+          fulfillmentFee: pFulfill.present ? pFulfill.value : 0,
+          moderationFee: Number(els.moderation.value) || 0,
+          extraSetup: pExtraSetup.present ? pExtraSetup.value : null,
+          extraMonthly: pExtraMonthly.present ? pExtraMonthly.value : null,
+          confirmRate: pConfirm.present ? pConfirm.value : null,
+          deliveryRate: pDelivery.present ? pDelivery.value : null,
+          returnRate: pReturn.present ? pReturn.value : null,
+          packCost: pPack.present ? pPack.value : null,
+          shipCost: pShip.present ? pShip.value : null,
+          rejectedCost: pRejected.present ? pRejected.value : null,
+          returnCost: pReturnCost.present ? pReturnCost.value : null,
+          resellablePct: pResellable.present ? pResellable.value : null,
+          damagedUnits: pDamaged.present ? pDamaged.value : null
+        });
+
+        resEls.initStockCost.textContent = formatEgp(out.initStockCost);
+        resEls.adBeforeTax.textContent = formatEgp(out.adBeforeTax);
+        resEls.adTax.textContent = out.adTax !== null ? formatEgp(out.adTax, 1) : "غير محددة";
+        resEls.adAfterTax.textContent = out.adAfterTax !== null ? formatEgp(out.adAfterTax, 1) : "غير مكتملة (الضرائب غير محددة)";
+        resEls.monthlyExpenses.textContent = formatEgp(out.monthlyExpenses);
+        resEls.setupCosts.textContent = formatEgp(out.setupCosts);
+        resEls.initCapitalNeed.textContent = formatEgp(out.initCapitalNeed);
+
+        resEls.recordedOrders.textContent = formatNum(out.recordedOrders, 1) + " أوردر";
+        resEls.confirmedOrders.textContent = out.confirmedOrders !== null ? formatNum(out.confirmedOrders, 1) + " أوردر" : "غير محددة";
+        resEls.deliveredOrders.textContent = out.deliveredOrders !== null ? formatNum(out.deliveredOrders, 1) + " أوردر" : "غير محددة";
+        resEls.rejectedOrders.textContent = out.rejectedOrders !== null ? formatNum(out.rejectedOrders, 1) + " أوردر" : "غير محددة";
+        resEls.returnedOrders.textContent = out.returnedOrders !== null ? formatNum(out.returnedOrders, 1) + " أوردر" : "غير محددة";
+        resEls.netOrders.textContent = out.netOrders !== null ? formatNum(out.netOrders, 1) + " أوردر" : "غير محددة";
+
+        resEls.fulfillableOrders.textContent = out.isStock ? formatNum(out.fulfillableOrders, 1) + " أوردر" : "حسب التوريد";
+        resEls.soldUnits.textContent = formatNum(out.soldUnits, 1) + " قطعة";
+        resEls.revenue.textContent = formatEgp(out.revenue);
+        resEls.cogs.textContent = formatEgp(out.cogs);
+
+        resEls.grossProfit.textContent = formatEgp(out.grossProfit);
+        resEls.grossProfit.className = "result-cell-val num " + (out.grossProfit >= 0 ? "val-positive" : "val-negative");
+        resEls.grossMargin.textContent = formatPct(out.grossMargin);
+
+        resEls.adPerUnitBefore.textContent = formatEgp(out.adPerUnitBefore, 2);
+        resEls.adPerUnitAfter.textContent = out.adPerUnitAfter !== null ? formatEgp(out.adPerUnitAfter, 2) : "غير مكتملة";
+        resEls.totalExpenses.textContent = formatEgp(out.totalExpenses);
+
+        if (out.isNetProfitComplete && out.netProfit !== null) {
+          resEls.netProfit.textContent = formatEgp(out.netProfit);
+          resEls.netProfit.className = "result-cell-val num " + (out.netProfit >= 0 ? "val-positive" : "val-negative");
+          resEls.netMargin.textContent = formatPct(out.netMargin);
+          resEls.netMargin.className = "result-cell-val num " + (out.netMargin >= 0 ? "val-positive" : "val-negative");
+          els.completenessAlert.classList.remove("visible");
+          els.completenessAlert.textContent = "";
+        } else {
+          resEls.netProfit.textContent = "غير مكتمل";
+          resEls.netProfit.className = "result-cell-val val-pending";
+          resEls.netMargin.textContent = "غير مكتمل";
+          resEls.netMargin.className = "result-cell-val val-pending";
+          els.completenessAlert.textContent =
+            "صافي الربح النهائي غير مكتمل لوجود مدخلات غير محددة في التقرير أو لم يتم إدخالها بعد: " +
+            out.missingForNetProfit.join("، ") +
+            ". النتائج المعروضة حاليًا أولية: تفترض مؤقتًا عدم وجود رفض أو مرتجعات أو تكاليف للحقول الفارغة.";
+          els.completenessAlert.classList.add("visible");
+        }
+
+        if (out.breakEvenImpossible) {
+          resEls.breakEvenUnits.textContent = "غير قابلة للتحقيق وفق المدخلات الحالية";
+          resEls.breakEvenUnits.className = "result-cell-val val-negative";
+        } else {
+          resEls.breakEvenUnits.textContent = formatNum(Math.ceil(out.breakEvenUnits)) + " قطعة";
+          resEls.breakEvenUnits.className = "result-cell-val num";
+        }
+
+        if (out.isStock) {
+          resEls.remStockUnits.textContent = formatNum(out.remStockUnits, 1) + " قطعة";
+          resEls.remStockValue.textContent = formatEgp(out.remStockValue);
+          resEls.extraStockUnits.textContent = formatNum(out.extraStockUnits, 1) + " قطعة";
+          resEls.extraStockCost.textContent = formatEgp(out.extraStockCost);
+        } else {
+          resEls.remStockUnits.textContent = "نظام بدون مخزون";
+          resEls.remStockValue.textContent = "0 جنيه";
+          resEls.extraStockUnits.textContent = "حسب التوريد عند الطلب";
+          resEls.extraStockCost.textContent = "تُحسب حسب تكلفة الشراء عند الطلب";
+        }
+
+        if (out.isStock && out.stockExceeded) {
+          els.stockAlert.textContent =
+            `تنبيه: الطلب المطلوب شحنه (${formatNum(out.shippedDemand, 1)} قطعة) يتجاوز المخزون المتاح (${formatNum(out.initStockUnits)} قطعة). ` +
+            `المبيعات الممكن تنفيذها بالمخزون الحالي هي ${formatEgp(out.revenue)} (${formatNum(out.soldUnits, 1)} قطعة)، ` +
+            `والكمية الإضافية المطلوب توفيرها هي ${formatNum(out.extraStockUnits, 1)} قطعة بتكلفة تقديرية ${formatEgp(out.extraStockCost)}.`;
+          els.stockAlert.classList.add("visible");
+        } else {
+          els.stockAlert.textContent = "";
+          els.stockAlert.classList.remove("visible");
+        }
+      }
+
+      document.querySelectorAll("#calculatorBox input, #calculatorBox select").forEach((ctrl) => {
+        if (ctrl.id === "resetCalcBtn") return;
+        ctrl.addEventListener("input", recalculateCalculator);
+        ctrl.addEventListener("change", recalculateCalculator);
+      });
+
+      els.resetBtn.addEventListener("click", () => {
+        setDefaultCalcValues();
+        recalculateCalculator();
+      });
+
+      setDefaultCalcValues();
+      recalculateCalculator();
+
+      /* ======================================================================
+         06. FINANCIAL SCENARIOS TOOL & SVG CHARTS
+         ====================================================================== */
+      // Scenarios built from report bounds/averages + adjustable operational rates
+      const scenariosState = {
+        conservative: {
+          label: "السيناريو المتحفظ (Conservative Scenario)",
+          initStock: 300,
+          unitCost: 400,
+          unitPrice: 600,
+          dailyAd: 750,
+          adDays: 30,
+          cpo: 80,
+          itemsPerOrder: 1,
+          confirmPct: 70,
+          deliveryPct: 75,
+          returnPct: 12
+        },
+        base: {
+          label: "السيناريو المتوسط (Base Scenario)",
+          initStock: 300,
+          unitCost: 350,
+          unitPrice: 700,
+          dailyAd: 1000,
+          adDays: 30,
+          cpo: 70,
+          itemsPerOrder: 1,
+          confirmPct: 80,
+          deliveryPct: 85,
+          returnPct: 8
+        },
+        optimistic: {
+          label: "السيناريو المتفائل (Optimistic Scenario)",
+          initStock: 300,
+          unitCost: 300,
+          unitPrice: 800,
+          dailyAd: 1250,
+          adDays: 30,
+          cpo: 60,
+          itemsPerOrder: 1.2,
+          confirmPct: 88,
+          deliveryPct: 90,
+          returnPct: 5
+        }
+      };
+
+      let activeScenarioKey = "base";
+
+      const scInputs = {
+        initStock: document.getElementById("sc-initStock"),
+        unitCost: document.getElementById("sc-unitCost"),
+        unitPrice: document.getElementById("sc-unitPrice"),
+        dailyAd: document.getElementById("sc-dailyAd"),
+        cpo: document.getElementById("sc-cpo"),
+        itemsPerOrder: document.getElementById("sc-itemsPerOrder"),
+        confirmPct: document.getElementById("sc-confirmPct"),
+        deliveryPct: document.getElementById("sc-deliveryPct"),
+        returnPct: document.getElementById("sc-returnPct")
+      };
+
+      function evaluateScenario(sc) {
+        // Complete illustrative scenario calculation using report parameters (store 4,000 + mgmt 6,000 + ad budget)
+        const adMonthly = sc.dailyAd * sc.adDays;
+        const stockCost = sc.initStock * sc.unitCost;
+        const capitalNeed = stockCost + 4000 + adMonthly + 6000;
+        const recordedOrders = sc.cpo > 0 ? adMonthly / sc.cpo : 0;
+        const confirmedOrders = recordedOrders * (sc.confirmPct / 100);
+        const deliveredOrders = confirmedOrders * (sc.deliveryPct / 100);
+        const shippedDemand = deliveredOrders * sc.itemsPerOrder;
+        const shippedUnits = Math.min(shippedDemand, sc.initStock);
+        const soldUnits = shippedUnits * (1 - sc.returnPct / 100);
+        const stockExceeded = shippedDemand > sc.initStock;
+        const extraUnits = stockExceeded ? shippedDemand - sc.initStock : 0;
+        const extraCost = extraUnits * sc.unitCost;
+
+        const revenue = soldUnits * sc.unitPrice;
+        const cogs = soldUnits * sc.unitCost;
+        const grossProfit = revenue - cogs;
+        // Scenario recurring costs include monthly ads + monthly management fee (6,000)
+        const netProfitEst = grossProfit - (adMonthly + 6000);
+        const marginPct = revenue > 0 ? (grossProfit / revenue) * 100 : 0;
+
+        return {
+          capitalNeed,
+          stockCost,
+          adMonthly,
+          cpo: sc.cpo,
+          recordedOrders,
+          revenue,
+          grossProfit,
+          netProfitEst,
+          marginPct,
+          stockExceeded,
+          extraUnits,
+          extraCost
+        };
+      }
+
+      function populateScenarioInputs(key) {
+        const s = scenariosState[key];
+        document.getElementById("activeScenarioHeading").innerHTML =
+          `افتراضات ${s.label} — قابلة للتعديل <span class="note-text">(نسب التأكيد والتسليم والمرتجعات افتراضات قابلة للتعديل)</span>`;
+        scInputs.initStock.value = s.initStock;
+        scInputs.unitCost.value = s.unitCost;
+        scInputs.unitPrice.value = s.unitPrice;
+        scInputs.dailyAd.value = s.dailyAd;
+        scInputs.cpo.value = s.cpo;
+        scInputs.itemsPerOrder.value = s.itemsPerOrder;
+        scInputs.confirmPct.value = s.confirmPct;
+        scInputs.deliveryPct.value = s.deliveryPct;
+        scInputs.returnPct.value = s.returnPct;
+
+        document.querySelectorAll(".scenario-switcher .text-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.scen === key);
+        });
+      }
+
+      function renderScenariosTableAndCharts() {
+        const cRes = evaluateScenario(scenariosState.conservative);
+        const bRes = evaluateScenario(scenariosState.base);
+        const oRes = evaluateScenario(scenariosState.optimistic);
+
+        const rows = [
+          {
+            label: "رأس المال المبدئي التقديري",
+            c: formatEgp(cRes.capitalNeed),
+            b: formatEgp(bRes.capitalNeed),
+            o: formatEgp(oRes.capitalNeed)
+          },
+          {
+            label: "تكلفة المخزون المبدئي",
+            c: formatEgp(cRes.stockCost),
+            b: formatEgp(bRes.stockCost),
+            o: formatEgp(oRes.stockCost)
+          },
+          {
+            label: "الميزانية الإعلانية الشهرية (قبل الضرائب)",
+            c: formatEgp(cRes.adMonthly),
+            b: formatEgp(bRes.adMonthly),
+            o: formatEgp(oRes.adMonthly)
+          },
+          {
+            label: "تكلفة الحصول على الأوردر (مفترضة)",
+            c: formatEgp(cRes.cpo),
+            b: formatEgp(bRes.cpo),
+            o: formatEgp(oRes.cpo)
+          },
+          {
+            label: "عدد الأوردرات المسجلة المتوقع",
+            c: formatNum(cRes.recordedOrders, 1) + " أوردر",
+            b: formatNum(bRes.recordedOrders, 1) + " أوردر",
+            o: formatNum(oRes.recordedOrders, 1) + " أوردر"
+          },
+          {
+            label: "الإيرادات المحتملة (ضمن المخزون المتاح)",
+            c: formatEgp(cRes.revenue),
+            b: formatEgp(bRes.revenue),
+            o: formatEgp(oRes.revenue)
+          },
+          {
+            label: "الربح الإجمالي (قبل المصروفات الشهرية)",
+            c: formatEgp(cRes.grossProfit),
+            b: formatEgp(bRes.grossProfit),
+            o: formatEgp(oRes.grossProfit)
+          },
+          {
+            label: "صافي الربح التقديري (بعد الإعلان والإدارة؛ قبل البنود غير المحددة)",
+            c: formatEgp(cRes.netProfitEst),
+            b: formatEgp(bRes.netProfitEst),
+            o: formatEgp(oRes.netProfitEst)
+          },
+          {
+            label: "هامش الربح الإجمالي",
+            c: formatPct(cRes.marginPct),
+            b: formatPct(bRes.marginPct),
+            o: formatPct(oRes.marginPct)
+          },
+          {
+            label: "الاحتياج لإعادة شراء المخزون",
+            c: cRes.stockExceeded ? `نعم (${formatNum(cRes.extraUnits, 1)} قطعة — ${formatEgp(cRes.extraCost)})` : "لا يتجاوز المخزون الحالي",
+            b: bRes.stockExceeded ? `نعم (${formatNum(bRes.extraUnits, 1)} قطعة — ${formatEgp(bRes.extraCost)})` : "لا يتجاوز المخزون الحالي",
+            o: oRes.stockExceeded ? `نعم (${formatNum(oRes.extraUnits, 1)} قطعة — ${formatEgp(oRes.extraCost)})` : "لا يتجاوز المخزون الحالي"
+          }
+        ];
+
+        const tbody = document.getElementById("scenariosTableBody");
+        tbody.innerHTML = "";
+        rows.forEach((r) => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${r.label}</td>
+            <td class="num">${r.c}</td>
+            <td class="num">${r.b}</td>
+            <td class="num">${r.o}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+        drawScenariosSvgChart(cRes, bRes, oRes);
+      }
+
+      function drawScenariosSvgChart(cRes, bRes, oRes) {
+        const svg = document.getElementById("scenariosSvgChart");
+        const readout = document.getElementById("scenariosChartReadout");
+        if (!svg) return;
+
+        const groups = [
+          {
+            name: "المتحفظ",
+            values: [
+              { metric: "الإيرادات", val: cRes.revenue, color: "#0F2342" },
+              { metric: "الربح الإجمالي", val: cRes.grossProfit, color: "#1E3A6D" },
+              { metric: "صافي الربح التقديري", val: cRes.netProfitEst, color: "#5177BA" }
+            ]
+          },
+          {
+            name: "المتوسط",
+            values: [
+              { metric: "الإيرادات", val: bRes.revenue, color: "#0F2342" },
+              { metric: "الربح الإجمالي", val: bRes.grossProfit, color: "#1E3A6D" },
+              { metric: "صافي الربح التقديري", val: bRes.netProfitEst, color: "#5177BA" }
+            ]
+          },
+          {
+            name: "المتفائل",
+            values: [
+              { metric: "الإيرادات", val: oRes.revenue, color: "#0F2342" },
+              { metric: "الربح الإجمالي", val: oRes.grossProfit, color: "#1E3A6D" },
+              { metric: "صافي الربح التقديري", val: oRes.netProfitEst, color: "#5177BA" }
+            ]
+          }
+        ];
+
+        const allVals = groups.flatMap((g) => g.values.map((v) => v.val));
+        const maxVal = Math.max(10000, ...allVals);
+        const minVal = Math.min(0, ...allVals);
+        const span = Math.max(1, maxVal - minVal);
+
+        const padLeft = 75;
+        const padRight = 25;
+        const padTop = 32;
+        const padBottom = 55;
+        const plotW = 760 - padLeft - padRight;
+        const plotH = 320 - padTop - padBottom;
+
+        const zeroY = padTop + plotH * (maxVal / span);
+
+        let parts = [];
+        for (let i = 0; i <= 4; i++) {
+          const v = minVal + (span * i) / 4;
+          const y = padTop + plotH - (plotH * i) / 4;
+          parts.push(`<line x1="${padLeft}" y1="${y.toFixed(1)}" x2="${760 - padRight}" y2="${y.toFixed(1)}" stroke="#E2E6EE" stroke-width="1" />`);
+          parts.push(`<text x="${padLeft - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="#6C7585">${Math.round(v / 1000)}k</text>`);
+        }
+
+        parts.push(`<line x1="${padLeft}" y1="${zeroY.toFixed(1)}" x2="${760 - padRight}" y2="${zeroY.toFixed(1)}" stroke="#0F2342" stroke-width="1.2" />`);
+
+        const groupW = plotW / groups.length;
+        groups.forEach((g, gi) => {
+          const gx = padLeft + gi * groupW;
+          const barW = Math.min(48, (groupW - 36) / 3);
+          const totalBarsW = barW * 3 + 12;
+          const startX = gx + (groupW - totalBarsW) / 2;
+
+          g.values.forEach((item, bi) => {
+            const bx = startX + bi * (barW + 6);
+            const scaledH = Math.max(2, (Math.abs(item.val) / span) * plotH);
+            const by = item.val >= 0 ? (zeroY - scaledH) : zeroY;
+            const fillCol = item.val < 0 ? "#b91c1c" : item.color;
+
+            parts.push(
+              `<rect class="scen-bar" data-info="${g.name} — ${item.metric}: ${formatEgp(item.val)}" x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${scaledH.toFixed(1)}" rx="3" fill="${fillCol}" style="cursor:pointer;" />`
+            );
+            const labelY = item.val >= 0 ? (by - 4) : (by + scaledH + 12);
+            parts.push(
+              `<text x="${(bx + barW / 2).toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="#1F2633">${Math.round(item.val / 1000)}k</text>`
+            );
+          });
+
+          parts.push(
+            `<text x="${(gx + groupW / 2).toFixed(1)}" y="${320 - 16}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F2342">${g.name}</text>`
+          );
+        });
+
+        parts.push(`<rect x="${padLeft}" y="8" width="12" height="12" rx="2" fill="#0F2342" /><text x="${padLeft + 18}" y="18" font-size="11" fill="#1F2633">الإيرادات</text>`);
+        parts.push(`<rect x="${padLeft + 85}" y="8" width="12" height="12" rx="2" fill="#1E3A6D" /><text x="${padLeft + 103}" y="18" font-size="11" fill="#1F2633">الربح الإجمالي</text>`);
+        parts.push(`<rect x="${padLeft + 195}" y="8" width="12" height="12" rx="2" fill="#5177BA" /><text x="${padLeft + 213}" y="18" font-size="11" fill="#1F2633">صافي الربح التقديري</text>`);
+
+        svg.innerHTML = parts.join("");
+
+        svg.querySelectorAll(".scen-bar").forEach((rect) => {
+          const showInfo = () => {
+            if (readout) readout.textContent = rect.getAttribute("data-info");
+          };
+          rect.addEventListener("mouseenter", showInfo);
+          rect.addEventListener("click", showInfo);
+        });
+      }
+
+      function drawCapitalSvgChart() {
+        const svg = document.getElementById("capitalSvgChart");
+        const readout = document.getElementById("capitalChartReadout");
+        if (!svg) return;
+
+        const items = [
+          { name: "المخزون المبدئي", min: 90000, max: 120000 },
+          { name: "إنشاء المتجر", min: 4000, max: 4000 },
+          { name: "إعلانات الشهر الأول", min: 22500, max: 37500 },
+          { name: "أتعاب الإدارة", min: 6000, max: 6000 }
+        ];
+
+        const maxVal = 125000;
+        const padLeft = 145;
+        const padRight = 35;
+        const padTop = 28;
+        const rowH = 48;
+        const barAreaW = 760 - padLeft - padRight;
+
+        let parts = [
+          `<text x="${padLeft}" y="16" font-size="11" font-weight="700" fill="#1E3A6D">الحد الأدنى (إجمالي 122,500 جنيه)</text>`,
+          `<text x="${padLeft + 230}" y="16" font-size="11" font-weight="700" fill="#0F2342">الحد الأقصى (إجمالي 167,500 جنيه)</text>`
+        ];
+
+        items.forEach((it, idx) => {
+          const y = padTop + idx * rowH;
+          const wMin = Math.max(3, (it.min / maxVal) * barAreaW);
+          const wMax = Math.max(3, (it.max / maxVal) * barAreaW);
+
+          parts.push(`<text x="${padLeft - 10}" y="${y + 18}" text-anchor="end" font-size="12" font-weight="700" fill="#0F2342">${it.name}</text>`);
+          parts.push(`<rect class="cap-bar" data-info="${it.name} — الحد الأدنى: ${formatEgp(it.min)}" x="${padLeft}" y="${y + 4}" width="${wMin.toFixed(1)}" height="12" rx="3" fill="#1E3A6D" style="cursor:pointer;" />`);
+          parts.push(`<text x="${(padLeft + wMin + 6).toFixed(1)}" y="${y + 14}" font-size="10.5" fill="#1E3A6D">${formatNum(it.min)}</text>`);
+
+          parts.push(`<rect class="cap-bar" data-info="${it.name} — الحد الأقصى: ${formatEgp(it.max)}" x="${padLeft}" y="${y + 20}" width="${wMax.toFixed(1)}" height="12" rx="3" fill="#6B94D6" style="cursor:pointer;" />`);
+          parts.push(`<text x="${(padLeft + wMax + 6).toFixed(1)}" y="${y + 30}" font-size="10.5" fill="#0F2342">${formatNum(it.max)}</text>`);
+        });
+
+        svg.innerHTML = parts.join("");
+
+        svg.querySelectorAll(".cap-bar").forEach((rect) => {
+          const showInfo = () => {
+            if (readout) readout.textContent = rect.getAttribute("data-info");
+          };
+          rect.addEventListener("mouseenter", showInfo);
+          rect.addEventListener("click", showInfo);
+        });
+      }
+
+      document.querySelectorAll(".scenario-switcher .text-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeScenarioKey = btn.dataset.scen;
+          populateScenarioInputs(activeScenarioKey);
+          renderScenariosTableAndCharts();
+        });
+      });
+
+      Object.keys(scInputs).forEach((fieldKey) => {
+        scInputs[fieldKey].addEventListener("input", () => {
+          let val = Number(scInputs[fieldKey].value);
+          if (!Number.isFinite(val) || val < 0) {
+            val = 0;
+            scInputs[fieldKey].value = "0";
+          }
+          if (["confirmPct", "deliveryPct", "returnPct"].includes(fieldKey) && val > 100) {
+            val = 100;
+            scInputs[fieldKey].value = "100";
+          }
+          scenariosState[activeScenarioKey][fieldKey] = val;
+          renderScenariosTableAndCharts();
+        });
+      });
+
+      buildTocLists();
+      setActiveTocLink("hero");
+      populateScenarioInputs("base");
+      renderScenariosTableAndCharts();
+      drawCapitalSvgChart();
+    })();
+  </script>
+</body>
+</html>
