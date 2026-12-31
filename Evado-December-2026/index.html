@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EVADO - تقرير الأداء الشهري | ديسمبر 2026</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --primary: #626B43;       /* Olive Green */
+            --secondary: #023b3c;     /* Deep Teal */
+            --bg-main: #F8F7F2;       /* Off-White / Warm White */
+            --bg-card: #FFFFFF;
+            --text-main: #252A27;     /* Dark Charcoal */
+            --text-muted: #777C77;    /* Muted Gray */
+            --accent-light: #E9EDDF;  /* Light Olive Accent */
+            --border-color: #E6E7DF;
+            --shadow: 0 4px 20px -2px rgba(2, 59, 60, 0.06);
+            --shadow-hover: 0 10px 25px -5px rgba(2, 59, 60, 0.12);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --success: #15803d;
+            --warning: #b45309;
+            --danger: #b91c1c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cairo', 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+
+        /* Number Font Override */
+        .num {
+            font-family: 'Inter', sans-serif;
+            direction: ltr;
+            display: inline-block;
+            unicode-bidi: isolate;
+        }
+
+        td.num, th.num {
+            display: table-cell;
+            direction: rtl;
+        }
+        td.num { unicode-bidi: plaintext; text-align: right; }
+
+        div.num {
+            display: block;
+            text-align: right;
+        }
+        [style*="text-align: center"] div.num,
+        .financial-card div.num { text-align: center; }
+        [style*="text-align: left"] div.num { text-align: left; }
+
+        /* Layout Architecture */
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Navigation Sidebar */
+        .sidebar {
+            width: 280px;
+            background-color: var(--secondary);
+            color: #ffffff;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            right: 0;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+            box-shadow: -4px 0 20px rgba(2, 59, 60, 0.18);
+        }
+
+        .sidebar-header {
+            padding: 1.75rem 1.5rem 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .brand-logo {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: 4px;
+            color: #ffffff;
+            margin-bottom: 0.2rem;
+        }
+
+        .brand-slogan {
+            font-size: 0.72rem;
+            letter-spacing: 1.5px;
+            color: #B7C49B;
+            text-transform: uppercase;
+        }
+
+        .nav-menu {
+            list-style: none;
+            padding: 0.75rem 0;
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+
+        .nav-menu::-webkit-scrollbar {
+            width: 4px;
+        }
+        .nav-menu::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.25);
+            border-radius: 4px;
+        }
+
+        .nav-item a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0.62rem 1.4rem;
+            color: rgba(255, 255, 255, 0.76);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: var(--transition);
+            border-right: 4px solid transparent;
+        }
+
+        .nav-item a i, .nav-item a svg {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+        }
+
+        .nav-item a:hover, .nav-item.active a {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.08);
+            border-right-color: var(--primary);
+        }
+
+        /* Main Content Area */
+        .main-content {
+            margin-right: 280px;
+            flex-grow: 1;
+            padding: 2rem 3rem;
+            max-width: 1440px;
+            width: calc(100% - 280px);
+        }
+
+        /* Sticky Action Header */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            background: rgba(248, 247, 242, 0.92);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+        }
+
+        .top-title {
+            font-size: 1.05rem;
+            color: var(--secondary);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .top-badge {
+            background: var(--accent-light);
+            color: var(--primary);
+            padding: 0.25rem 0.85rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border: 1px solid rgba(98, 107, 67, 0.22);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.55rem 1.1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            text-decoration: none;
+            font-family: inherit;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--secondary);
+            border: 1px solid var(--secondary);
+        }
+
+        .btn-secondary:hover, .btn-secondary.active-sort {
+            background-color: var(--secondary);
+            color: #ffffff;
+        }
+
+        /* Sections & Cards */
+        .section {
+            margin-bottom: 3.5rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+            scroll-margin-top: 80px;
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-header {
+            margin-bottom: 1.35rem;
+        }
+
+        .section-tag {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.82rem;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            margin-bottom: 0.2rem;
+            display: block;
+        }
+
+        .section-title {
+            font-size: 1.65rem;
+            color: var(--secondary);
+            font-weight: 800;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 14px;
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            margin-bottom: 1.5rem;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* Hero Section Styling */
+        .hero-card {
+            background: linear-gradient(135deg, #012728 0%, #023b3c 55%, #626B43 100%);
+            color: #ffffff;
+            border: none;
+            padding: 3.5rem 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-card::after {
+            content: '';
+            position: absolute;
+            top: -40%;
+            left: -15%;
+            width: 520px;
+            height: 520px;
+            background: radial-gradient(circle, rgba(233, 237, 223, 0.16) 0%, rgba(0,0,0,0) 70%);
+            pointer-events: none;
+        }
+
+        .hero-title {
+            font-size: 3.4rem;
+            font-weight: 800;
+            letter-spacing: 5px;
+            margin-bottom: 0.35rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.35rem;
+            color: #E9EDDF;
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+
+        .hero-meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 1.5rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.16);
+        }
+
+        .hero-meta-item label {
+            display: block;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.68);
+            margin-bottom: 0.25rem;
+        }
+
+        .hero-meta-item span {
+            font-weight: 700;
+            font-size: 1.05rem;
+        }
+
+        /* KPI Grid */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .kpi-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 1.4rem;
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--primary);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .kpi-title {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+        }
+
+        .kpi-value {
+            font-size: 1.85rem;
+            font-weight: 800;
+            color: var(--secondary);
+            margin-bottom: 0.35rem;
+        }
+
+        .kpi-sub {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.18rem 0.6rem;
+            border-radius: 20px;
+            background: var(--accent-light);
+            color: var(--primary);
+        }
+
+        /* Visual Highlight Box */
+        .highlight-box {
+            background-color: var(--accent-light);
+            border-right: 4px solid var(--primary);
+            padding: 1.25rem 1.5rem;
+            border-radius: 10px 0 0 10px;
+            margin: 1.25rem 0;
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        .warning-box {
+            background-color: #FCF9F2;
+            border-right: 4px solid var(--warning);
+            padding: 1.25rem 1.5rem;
+            border-radius: 10px 0 0 10px;
+            margin: 1.25rem 0;
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        /* Data Tables */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            margin: 1rem 0;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: right;
+            font-size: 0.94rem;
+        }
+
+        .data-table th {
+            background-color: var(--secondary);
+            color: #ffffff;
+            padding: 0.95rem 1.15rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .data-table td {
+            padding: 0.9rem 1.15rem;
+            border-bottom: 1px solid var(--border-color);
+            background-color: var(--bg-card);
+        }
+
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .data-table tr:hover td {
+            background-color: #f4f6ef;
+        }
+
+        .winner-row td {
+            background-color: rgba(98, 107, 67, 0.08) !important;
+            font-weight: 700;
+        }
+
+        /* Badge Styling */
+        .badge {
+            display: inline-block;
+            padding: 0.22rem 0.65rem;
+            border-radius: 50px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            background-color: var(--primary);
+            color: #ffffff;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-secondary {
+            background-color: var(--secondary);
+            color: #ffffff;
+        }
+
+        /* Charts Layout */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .charts-grid > * { min-width: 0; }
+
+        .chart-container {
+            position: relative;
+            height: 330px;
+            width: 100%;
+        }
+
+        /* Lists & Task Items */
+        .custom-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .custom-list li {
+            position: relative;
+            padding-right: 1.7rem;
+            margin-bottom: 0.65rem;
+        }
+
+        .custom-list li::before {
+            content: '✓';
+            position: absolute;
+            right: 0;
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .numbered-list {
+            list-style: none;
+            padding: 0;
+            counter-reset: item;
+        }
+
+        .numbered-list li {
+            position: relative;
+            padding-right: 2.35rem;
+            margin-bottom: 0.85rem;
+            counter-increment: item;
+        }
+
+        .numbered-list li::before {
+            content: counter(item);
+            position: absolute;
+            right: 0;
+            top: 0.1rem;
+            width: 1.65rem;
+            height: 1.65rem;
+            background: var(--secondary);
+            color: #ffffff;
+            border-radius: 50%;
+            font-size: 0.82rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Sub-grid for Strategy / Scaling */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+            gap: 1.25rem;
+        }
+
+        .sub-card {
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--primary);
+            padding: 1.35rem;
+            border-radius: 10px;
+            background: var(--bg-main);
+        }
+
+        .sub-card.teal {
+            border-top-color: var(--secondary);
+        }
+
+        /* Financial Box */
+        .financial-card {
+            background: linear-gradient(135deg, var(--secondary) 0%, #626B43 100%);
+            color: #ffffff;
+            text-align: center;
+            padding: 2.75rem 2rem;
+            border-radius: 14px;
+            box-shadow: var(--shadow);
+        }
+
+        .financial-amount {
+            font-size: 3.3rem;
+            font-weight: 800;
+            color: #E9EDDF;
+            margin: 0.6rem 0;
+        }
+
+        /* Mobile Menu Toggle */
+        .mobile-nav-toggle {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 1001;
+            background: var(--secondary);
+            color: #fff;
+            border: none;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            box-shadow: 0 4px 15px rgba(2, 59, 60, 0.35);
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Scroll To Top */
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 99;
+            transition: var(--transition);
+            box-shadow: 0 4px 12px rgba(2, 59, 60, 0.2);
+        }
+
+        .back-to-top:hover {
+            background: var(--secondary);
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(100%);
+            }
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            .main-content {
+                margin-right: 0;
+                width: 100%;
+                padding: 1.5rem;
+            }
+            .mobile-nav-toggle {
+                display: flex;
+            }
+            .charts-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .main-content { padding: 1rem; }
+            .data-table { font-size: 0.82rem; }
+            .data-table th, .data-table td { padding: 0.65rem 0.55rem; }
+            .data-table th { white-space: normal; }
+            .card .data-table td.num { white-space: nowrap; }
+            .section-title { font-size: 1.35rem; overflow-wrap: anywhere; }
+            .financial-amount { font-size: 2.5rem; }
+            .hero-title { font-size: 2.4rem; }
+            .hero-subtitle { font-size: 1.1rem; }
+            .kpi-grid { grid-template-columns: 1fr; }
+            .top-bar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.75rem;
+            }
+            .card { padding: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="mobile-nav-toggle" id="mobileNavBtn" aria-label="Toggle Menu">
+        <i data-lucide="menu"></i>
+    </button>
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i data-lucide="arrow-up"></i>
+    </button>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="brand-logo">EVADO</div>
+                <div class="brand-slogan">OWN EVERY STEP</div>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item active"><a href="#hero"><i data-lucide="home"></i>الرئيسية</a></li>
+                <li class="nav-item"><a href="#sec-1"><i data-lucide="file-text"></i>1. Executive Summary</a></li>
+                <li class="nav-item"><a href="#sec-2"><i data-lucide="video"></i>2. Content &amp; Social Media</a></li>
+                <li class="nav-item"><a href="#sec-3"><i data-lucide="target"></i>3. Paid Advertising</a></li>
+                <li class="nav-item"><a href="#sec-4"><i data-lucide="store"></i>4. Shopify Performance</a></li>
+                <li class="nav-item"><a href="#sec-5"><i data-lucide="bar-chart-3"></i>5. Sales Performance</a></li>
+                <li class="nav-item"><a href="#sec-6"><i data-lucide="shopping-bag"></i>6. Sales by Product</a></li>
+                <li class="nav-item"><a href="#sec-7"><i data-lucide="headphones"></i>7. Customer Service</a></li>
+                <li class="nav-item"><a href="#sec-8"><i data-lucide="award"></i>8. Business Evaluation</a></li>
+                <li class="nav-item"><a href="#sec-9"><i data-lucide="gauge"></i>9. Advertising Efficiency</a></li>
+                <li class="nav-item"><a href="#sec-10"><i data-lucide="alert-triangle"></i>10. Challenges &amp; Factors</a></li>
+                <li class="nav-item"><a href="#sec-11"><i data-lucide="compass"></i>11. January 2027 Strategy</a></li>
+                <li class="nav-item"><a href="#sec-12"><i data-lucide="credit-card"></i>12. Assessment &amp; Settlement</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Action Bar -->
+            <div class="top-bar">
+                <div class="top-title">
+                    EVADO | Monthly Performance Report – December <span class="num">2026</span>
+                </div>
+                <span class="top-badge">December 2026</span>
+            </div>
+
+            <!-- HERO SECTION -->
+            <section id="hero" class="section visible">
+                <div class="card hero-card">
+                    <div style="font-size: 0.85rem; letter-spacing: 2px; color: #E9EDDF; margin-bottom: 0.75rem; text-transform: uppercase;">
+                        Monthly Performance Report
+                    </div>
+                    <h1 class="hero-title">EVADO</h1>
+                    <div class="hero-subtitle">EVADO – Monthly Performance Report | December 2026</div>
+                    
+                    <div class="hero-meta">
+                        <div class="hero-meta-item">
+                            <label>الفترة الزمنية</label>
+                            <span>ديسمبر 2026</span>
+                        </div>
+                        <div class="hero-meta-item">
+                            <label>إجمالي المبيعات المسجلة</label>
+                            <span class="num">746,402 EGP</span>
+                        </div>
+                        <div class="hero-meta-item">
+                            <label>هوية البراند</label>
+                            <span>EVADO – OWN EVERY STEP</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 1. Executive Summary -->
+            <section id="sec-1" class="section">
+                <div class="section-header">
+                    <span class="section-tag">Section 01</span>
+                    <h2 class="section-title">1. Executive Summary</h2>
+                </div>
+                <div class="card">
+                    <p style="font-size: 1.04rem; margin-bottom: 1rem;">
+                        شهد شهر ديسمبر 2026 استمرارًا في نمو مبيعات <strong>EVADO</strong>، حيث سجل المتجر إجمالي <strong class="num">835</strong> أوردرًا بإجمالي مبيعات بلغ <strong class="num">746,402</strong> جنيه شاملًا الشحن، وبقيمة مبيعات منتجات بلغت <strong class="num">692,722</strong> جنيه بدون الشحن، مع بيع إجمالي <strong class="num">1,051</strong> قطعة.
+                    </p>
+
+                    <div class="kpi-grid">
+                        <div class="kpi-card">
+                            <div class="kpi-title">إجمالي المبيعات شامل الشحن</div>
+                            <div class="kpi-value"><span class="num" data-counter="746402">0</span> <span style="font-size:1rem; font-weight:normal;">جنيه</span></div>
+                            <span class="kpi-sub">+2.7% عن نوفمبر</span>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-title">مبيعات المنتجات بدون الشحن</div>
+                            <div class="kpi-value"><span class="num" data-counter="692722">0</span> <span style="font-size:1rem; font-weight:normal;">جنيه</span></div>
+                            <span class="kpi-sub">+2.4% عن نوفمبر</span>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-title">إجمالي الأوردرات</div>
+                            <div class="kpi-value"><span class="num" data-counter="835">0</span> <span style="font-size:1rem; font-weight:normal;">أوردر</span></div>
+                            <span class="kpi-sub">1,051 قطعة مباعة</span>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-title">ROAS (شامل الشحن)</div>
+                            <div class="kpi-value"><span class="num">8.45x</span></div>
+                            <span class="kpi-sub">7.85x بدون الشحن</span>
+                        </div>
+                    </div>
+
+                    <p style="margin-bottom: 0.9rem;">
+                        ورغم ارتفاع حجم الإنفاق الإعلاني خلال الشهر مقارنة بشهر نوفمبر، فإن الزيادة في عدد الطلبات والمبيعات كانت محدودة نسبيًا، نتيجة التحديات التي أثرت على أداء الحملات الإعلانية، وعلى رأسها المشكلات التقنية والتحديثات المتكررة التي واجهتها منصة <strong>Meta</strong> بداية من 12 ديسمبر، بالإضافة إلى إرهاق بعض المواد الإعلانية والحاجة إلى اختبار <strong>Creatives</strong> جديدة.
+                    </p>
+                    <p style="margin-bottom: 0.9rem;">
+                        شهد أول 12 يومًا أداءً إيجابيًا، وكانت الحملات تسير وفق التارجت المحدد، مع تحقيق نمو تجاوز <strong>15%</strong> مقارنة بالفترة نفسها من الشهر السابق. وكانت المؤشرات تسير في اتجاه تحقيق التارجت الشهري وتجاوزه إذا استمر الأداء بالمعدلات نفسها. ولكن مع بداية المشكلات التقنية في منتصف الشهر، تأثر استقرار الحملات، واستمرت محاولات المعالجة وإعادة ضبط الأداء حتى ما بعد يوم 22 ديسمبر، حيث بدأت النتائج تستعيد قدرًا من الاستقرار.
+                    </p>
+                    <div class="highlight-box" style="margin-bottom: 0;">
+                        ورغم عدم تحقيق التارجت الشهري، فإن النتائج تظل جيدة جدًا بالنظر إلى الظروف التي واجهتنا، قبل احتساب تكاليف التشغيل والشحن الفعلية ونسب التسليم والمرتجعات. ويظل هدفنا تحقيق نمو أكبر وأكثر استقرارًا وتحسين تجربة العميل وزيادة نسبة الطلبات التي تتحول إلى مبيعات فعلية مُسلّمة.
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. Content Creation & Social Media Management -->
+            <section id="sec-2" class="section">
+                <div class="section-header">
+                    <span class="section-tag">Section 02</span>
+                    <h2 class="section-title">2. Content Creation &amp; Social Media Management</h2>
+                </div>
+                <div class="card">
+                    <div class="grid-2" style="margin-bottom: 1.5rem;">
+                        <div style="background: var(--bg-main); padding: 1.5rem; border-radius: 12px; text-align: center; border: 1px solid var(--border-color); border-top: 4px solid var(--primary);">
+                            <i data-lucide="layers" style="color: var(--primary); margin-bottom: 0.5rem;"></i>
+                            <div style="font-size: 2.2rem; font-weight: 800; color: var(--secondary);" class="num">66</div>
+                            <div style="font-size: 0.95rem; font-weight: 700;">قطعة محتوى على Facebook وInstagram</div>
+                            <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.25rem;">فيديوهات، صور، وتصميمات AI</div>
+                        </div>
+                        <div style="background: var(--bg-main); padding: 1.5rem; border-radius: 12px; text-align: center; border: 1px solid var(--border-color); border-top: 4px solid var(--secondary);">
+                            <i data-lucide="video" style="color: var(--secondary); margin-bottom: 0.5rem;"></i>
+                            <div style="font-size: 2.2rem; font-weight: 800; color: var(--secondary);" class="num">+30</div>
+                            <div style="font-size: 0.95rem; font-weight: 700;">فيديو على TikTok</div>
+                            <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.25rem;">الحفاظ على ظهور البراند أمام الجمهور</div>
+                        </div>
+                    </div>
+
+                    <ul class="custom-list" style="margin-bottom: 1.25rem;">
+                        <li>تنوع المحتوى بين الفيديوهات والصور والتصميمات المعتمدة على أدوات الذكاء الاصطناعي <strong>AI</strong>.</li>
+                        <li>الاستمرار في إبراز المنتجات والحفاظ على ظهور البراند أمام الجمهور الحالي والمستهدف.</li>
+                    </ul>
+                    <p style="margin-bottom: 1.5rem;">
+                        استهدف المحتوى الحفاظ على الوعي بالعلامة التجارية واستمرار التواصل مع الجمهور ودعم الحملات الإعلانية.
+                    </p>
+
+                    <h3 style="color: var(--secondary); font-size: 1.2rem; margin-bottom: 0.75rem;">Creative Strategy</h3>
+                    <p style="margin-bottom: 0.75rem;">
+                        ظهر <strong>Creative Fatigue</strong> نتيجة تكرار استخدام بعض المواد الإعلانية، ولذلك تم اختبار <strong>Creatives</strong> جديدة وتنويع شكل الإعلانات لنفس المنتجات. وخلال المرحلة القادمة سنركز على:
+                    </p>
+                    <ul class="custom-list" style="margin-bottom: 1.25rem;">
+                        <li>تقييمات وتجارب العملاء <strong>Customer Reviews</strong>.</li>
+                        <li>فيديوهات <strong>UGC</strong> تعرض المنتجات بصورة واقعية.</li>
+                        <li>إبراز المنتجات الـ <strong>Winners</strong>.</li>
+                        <li>التركيز على المنتجات التي يتوفر منها مخزون كبير.</li>
+                        <li>تقديم أكثر من زاوية تسويقية للمنتج الواحد.</li>
+                        <li>تجديد المحتوى الإعلاني باستمرار.</li>
+                    </ul>
+                    <div class="highlight-box" style="margin-bottom: 0;">
+                        يهدف هذا التوجه إلى تعزيز ثقة العملاء وتقليل ترددهم قبل الشراء وتوفير مواد إعلانية متنوعة لتحسين معدلات التحويل ورفع كفاءة الحملات.
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Paid Advertising & Media Buying -->
+            <section id="sec-3" class="section">
+                <div class="section-header">
+                    <span class="section-tag">Section 03</span>
+                    <h2 class="section-title">3. Paid Advertising &amp; Media Buying</h2>
+                </div>
+                <div class="card">
+                    <div class="kpi-grid" style="margin-bottom: 1.25rem;">
+                        <div class="kpi-card">
+                            <div class="kpi-title">الإنفاق الإعلاني في ديسمبر</div>
+                            <div class="kpi-value"><span class="num">88,297</span> <span style="font-size:1rem; font-weight:normal;">EGP</span></div>
+                            <span class="kpi-sub">مقارنة بـ 69,400 في نوفمبر (+27.3%)</span>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-title">نمو عدد الطلبات</div>
+                            <div class="kpi-value"><span class="num">812 → 835</span></div>
+                            <span class="kpi-sub">نمو 2.8% فقط</span>
+                        </div>
+                    </div>
+
+                    <h3 style="color: var(--secondary); font-size: 1.2rem; margin-bottom: 0.75rem;">Advertising Challenges</h3>
+                    <div class="grid-2" style="margin-bottom: 1.25rem;">
+                        <div class="sub-card teal">
+                            <span class="badge badge-secondary" style="margin-bottom: 0.5rem;">أولًا</span>
+                            <h4 style="color: var(--secondary); margin-bottom: 0.45rem;">مشكلات منصة Meta</h4>
+                            <p style="font-size: 0.92rem; margin-bottom: 0;">بدأت المشكلات التقنية والتحديثات المتكررة في الظهور بداية من 12 ديسمبر، وتم توضيحها لصاحب البراند خلال عدة مكالمات ومناقشات على مدار الشهر.</p>
+                        </div>
+                        <div class="sub-card">
+                            <span class="badge" style="margin-bottom: 0.5rem;">ثانيًا</span>
+                            <h4 style="color: var(--secondary); margin-bottom: 0.45rem;">Creative Fatigue</h4>
+                            <p style="font-size: 0.92rem; margin-bottom: 0;">ظهرت مشكلة إرهاق بعض المواد الإعلانية نتيجة تكرار استخدامها لفترات طويلة، مما استدعى اختبار أشكال جديدة من المحتوى.</p>
+                        </div>
+                        <div class="sub-card teal" style="grid-column: 1 / -1;">
+                            <span class="badge badge-secondary" style="margin-bottom: 0.5rem;">ثالثًا</span>
+                            <h4 style="color: var(--secondary); margin-bottom: 0.45rem;">الاختبارات ومحاولات استعادة الاستقرار</h4>
+                            <p style="font-size: 0.92rem; margin-bottom: 0;">تم استهلاك جزء من الميزانية في اختبار <strong>Creatives</strong> جديدة، خصوصًا خلال منتصف الشهر وآخر 10 أيام. وبعد يوم 20 ديسمبر تم تعديل الميزانيات وتغيير الصور داخل <strong>Catalog Ads</strong> واختبار مواد إعلانية جديدة وإعادة ضبط بعض الحملات.</p>
+                        </div>
+                    </div>
+
+                    <div class="highlight-box" style="margin-bottom: 0;">
+                        بعد يوم 22 ديسمبر بدأت النتائج تستعيد قدرًا من الاستقرار، ووصل متوسط الطلبات إلى حوالي <strong>20–25 أوردرًا يوميًا</strong>، مع تحقيق أرقام أعلى في بعض الأيام. وظل من الصعب تجاوز حاجز <strong>30 أوردرًا يوميًا</strong> بصورة مستمرة.
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. Shopify Store Performance -->
+            <section id="sec-4" class="section">
+                <div class="section-header">
+                    <span class="section-tag">Section 04</span>
+                    <h2 class="section-title">4. Shopify Store Performance</h2>
+                </div>
+                <div class="card">
+                    <div class="kpi-grid">
+                        <div class="kpi-card">
+                            <div class="kpi-title">Sessions</div>
+                            <div class="kpi-value"><span class="num">29,639</span></div>
+                            <span class="kpi-sub">+6.9% عن نوفمبر (27,725)</span>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-title">Conversion Rate</div>
+                            <div class="kpi-value"><span class="num">2.7%</span></div>
+                            <span class="kpi-sub">مستقر مقارنة بنوفمبر</span>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-title">Total Orders</div>
+                            <div class="kpi-value"><span class="num">835</span></div>
+                            <span class="kpi-sub">+2.8% عن نوفمبر</span>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-title">Total Sales</div>
+                            <div class="kpi-value"><span class="num">746,402</span> <span style="font-size:1rem; font-weight:normal;">EGP</span></div>
+                            <span class="kpi-sub">شامل الشحن</span>
+                        </div>
+                    </div>
+
+                    <div class="highlight-box" style="margin-bottom: 0;">
+                        <strong>Shopify Store Optimization:</strong> إضافة جدول مقاسات للأحذية بالسنتيمتر (<strong>CM Size Chart</strong>) لمساعدة العملاء على اختيار المقاس المناسب وتقليل طلبات الاستبدال والاسترجاع، بالتنسيق مع إدارة <strong>EVADO</strong> لضمان دقة البيانات. كما سيتم تحسين تجربة الشراء من تصفح المنتجات وحتى إتمام الطلب.
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. Sales Performance -->
+            <section id="sec-5" class="section">
+                <div class="section-header">
+                    <span class="section-tag">Section 05</span>
+                    <h2 class="section-title">5. Sales Performance</h2>
+                </div>
+                <div class="card">
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>المؤشر</th>
+                                    <th>نوفمبر</th>
+                                    <th>ديسمبر</th>
+                                    <th>التغير</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="winner-row">
+                                    <td>المبيعات شامل الشحن</td>
+                                    <td class="num">726,505</td>
+                                    <td class="num">746,402</td>
+                                    <td class="num" style="color: var(--success); font-weight: 700;">+2.7%</td>
+                                </tr>
+                                <tr>
+                                    <td>مبيعات المنتجات بدون الشحن</td>
+                                    <td class="num">676,585</td>
+                                    <td class="num">692,722</td>
+                                    <td class="num" style="color: var(--success); font-weight: 700;">+2.4%</td>
+                                </tr>
+                                <tr>
+                                    <td>مصاريف الشحن</td>
+                                    <td class="num">49,920</td>
+                                    <td class="num">53,680</td>
+                                    <td class="num">+7.5%</td>
+                                </tr>
+                                <tr>
+                                    <td>عدد الأوردرات</td>
+                                    <td class="num">812</td>
+                                    <td class="num">835</td>
+                                    <td class="num" style="color: var(--success); font-weight: 700;">+2.8%</td>
+                                </tr>
+                                <tr>
+                                    <td>عدد القطع</td>
+                                    <td class="num">1,034</td>
+                                    <td class="num">1,051</td>
+                                    <td class="num" style="color: var(--success); font-weight: 700;">+1.6%</td>
+                                </tr>
+                                <tr>
+                                    <td>الإنفاق الإعلاني</td>
+                                    <td class="num">69,400</td>
+                                    <td class="num">88,297</td>
+                                    <td class="num" style="color: var(--warning); font-weight: 700;">+27.3%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="charts-grid">
+                        <div style="background: var(--bg-main); padding: 1.25rem; border-radius: 10px; border: 1px solid var(--border-color);">
+                            <h4 style="margin-bottom: 1rem; text-align: center; color: var(--secondary);">مقارنة المبيعات (نوفمبر vs ديسمبر)</h4>
+                            <div class="chart-container" style="height: 270px;">
+                                <canvas id="salesCompareChart"></canvas>
+                            </div>
+                        </div>
+                        <div style="background: var(--bg-main); padding: 1.25rem; border-radius: 10px; border: 1px solid var(--border-color);">
+                            <h4 style="margin-bottom: 1rem; text-align: center; color: var(--secondary);">مقارنة الإنفاق الإعلاني والأوردرات</h4>
+                            <div class="chart-container" style="height: 270px;">
+                                <canvas id="spendOrdersChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="highlight-box" style="margin-bottom: 0;">
+                        رغم ارتفاع الإنفاق بنسبة أكبر من نمو المبيعات والطلبات، استطاع المتجر الحفاظ على نمو إيجابي، لكن النتائج توضح انخفاض كفاءة الإنفاق الإعلاني مقارنة بنوفمبر.
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. Sales by Product -->
+            <section id="sec-6" class="section">
+                <div class="section-header">
+                    <span class="section-tag">Section 06</span>
+                    <h2 class="section-title">6. Sales by Product</h2>
+                </div>
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.75rem;">
+                        <h3 style="color: var(--secondary); font-size: 1.2rem;">مبيعات المنتجات (16 منتجًا)</h3>
+                        <div style="display: flex; gap: 0.5rem; align-items: center;">
+                            <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">ترتيب حسب:</span>
+                            <button class="btn btn-secondary active-sort" id="sortBySales" style="padding: 0.35rem 0.8rem; font-size: 0.82rem;">إجمالي المبيعات</button>
+                            <button class="btn btn-secondary" id="sortByUnits" style="padding: 0.35rem 0.8rem; font-size: 0.82rem;">عدد القطع</button>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Product Title</th>
+                                    <th>Total Sales (EGP)</th>
+                                    <th>Net Items Sold</th>
+                                    <th>Share</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productTableBody">
+                                <!-- Rendered via JS -->
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td style="font-weight: 800; background: var(--secondary); color: #fff;">Total</td>
+                                    <td style="font-weight: 800; background: var(--secondary); color: #fff;" class="num">692,722</td>
+                                    <td style="font-weight: 800; background: var(--secondary); color: #fff;" class="num">1,051</td>
+                                    <td style="font-weight: 800; background: var(--secondary); color: #fff;" class="num">100%</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+
+                    <div class="charts-grid">
+                        <div style="background: var(--bg-main); padding: 1.25rem; border-radius: 10px; border: 1px solid var(--border-color);">
+                            <h4 id="productsBarTitle" style="margin-bottom: 1rem; text-align: center; color: var(--secondary);">أعلى المنتجات مبيعًا (EGP)</h4>
+                            <div class="chart-container">
+                                <canvas id="productsBarChart" dir="ltr"></canvas>
+                            </div>
+                        </div>
+                        <div style="background: var(--bg-main); padding: 1.25rem; border-radius: 10px; border: 1px solid var(--border-color);">
+                            <h4 style="margin-bottom: 1rem; text-align: center; color: var(--secondary);">توزيع حصة المبيعات (Top Products)</h4>
+                            <div class="chart-container">
+                                <canvas id="productsDonutChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="highlight-box" style="margin-bottom: 0;">
+                        <strong>Product Performance Analysis:</strong> يظل <strong>adidas Eva AERO</strong> المنتج الأقوى بـ <strong class="num">631</strong> قطعة وقيمة <strong class="num">410,150</strong> جنيهًا، يليه <strong>Adidas Eva</strong> بـ <strong class="num">146</strong> قطعة وقيمة <strong class="num">100,740</strong> جنيهًا، ثم <strong>Nike Zoom EVA</strong> بـ <strong class="num">85</strong> قطعة وقيمة <strong class="num">58,650</strong> جنيهًا. وتوضح النتائج أهمية التركيز على المنتجات الـ <strong>Winners</strong> وتوفير مخزون كافٍ منها، مع الاستمرار في اختبار المنتجات الأخرى.
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. Customer Service & Community Management -->
+            <section id="sec-7" class="section">
+                <div class="section-header">
+                    <span class="section-tag">Section 07</span>
+                    <h2 class="section-title">7. Customer Service &amp; Community Management</h2>
+                </div>
+                <div class="card">
+                    <ul class="custom-list" style="margin-bottom: 1.5rem;">
+                        <li>الرد على رسائل العملاء والتعليقات على <strong>Facebook</strong> و<strong>Instagram</strong>.</li>
+                        <li>متابعة العملاء والرد على استفساراتهم.</li>
+                        <li>تحقيق ما لا يقل عن <strong class="num">75</strong> أوردرًا من خلال رسائل الصفحات.</li>
+                        <li>التنسيق مع فريق <strong>Operations</strong> للتعامل مع مشكلات العملاء.</li>
+                    </ul>
+
+                    <div class="warning-box" style="margin-bottom: 0;">
+                        <strong>Customer Service Issues &amp; Observations:</strong> تم رصد زيادة ملحوظة في طلبات الاستبدال والاسترجاع، مما يستدعي تحليل الأسباب سواء كانت مرتبطة بالمقاسات أو جودة المنتج أو توقعات العملاء أو عوامل أخرى. كما تم رصد حالات تأخير ومشكلات متعلقة بشركة الشحن، ويجب العمل على حلها في أسرع وقت لما لها من تأثير على رضا العملاء.
+                    </div>
+                </div>
+            </section>
+
+            <!-- 8. Business Performance Evaluation -->
+            <section id="sec-8" class="section">
+                <div class="section-header">
+                    <span class="section-tag">Section 08</span>
+                    <h2 class="section-title">8. Business Performance Evaluation</h2>
+                </div>
+                <div class="card">
+                    <h3 style="color: var(--secondary); font-size: 1.18rem; margin-bottom: 0.65rem;">Target Achievement</h3>
+                    <p style="margin-bottom: 1.25rem;">
+                        لم نتمكن من تحقيق التارجت البيعي المحدد لديسمبر نتيجة التحديات التي أثرت على استقرار الحملات. لكن أول 12 يومًا شهدت نموًا تجاوز <strong>15%</strong> مقارنة بالفترة نفسها من نوفمبر. وفي حال استمرار الأداء بالمعدلات نفسها دون المشكلات التي ظهرت في منتصف الشهر، كان من المتوقع تجاوز <strong class="num">950</strong> أوردرًا خلال الشهر، وهو تقدير للأداء المحتمل وليس نتيجة فعلية.
+                    </p>
+
+                    <h3 style="color: var(--secondary); font-size: 1.18rem; margin-bottom: 0.65rem;">Overall Business Performance Assessment</h3>
+                    <p style="margin-bottom: 0.75rem;">
+                        حقق المتجر <strong class="num">746,402</strong> جنيه و<strong class="num">835</strong> أوردرًا، وبلغت المبيعات بدون الشحن <strong class="num">7.85</strong> ضعف الإنفاق الإعلاني. لكن هذه المؤشرات لا تمثل صافي الربحية النهائية لأنها لا تتضمن جميع تكاليف التشغيل أو أثر نسب التسليم والاستبدال والاسترجاع.
+                    </p>
+                    <p style="margin-bottom: 1.25rem;">
+                        نركز خلال المرحلة القادمة على تحسين نسب تأكيد وتسليم الطلبات، وتقليل الاستبدال والاسترجاع، ومعالجة مشكلات الشحن، وتحسين تجربة العميل ورفع كفاءة الإنفاق الإعلاني. فالنجاح لا يقتصر على أرقام الداشبورد، بل يمتد إلى تحويل الطلبات إلى مبيعات فعلية مُسلّمة وتجربة شراء ناجحة ومربحة.
+                    </p>
+
+                    <div class="financial-card" style="padding: 2rem;">
+                        <div style="font-size: 0.85rem; letter-spacing: 1.5px; color: #E9EDDF; text-transform: uppercase;">Brand Growth &amp; Milestones</div>
+                        <h3 style="font-size: 1.35rem; margin: 0.5rem 0;">منذ الانطلاق في سبتمبر 2026 (أكتوبر – نوفمبر – ديسمبر)</h3>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.25rem; margin: 1.25rem 0;">
+                            <div>
+                                <div class="financial-amount num" style="font-size: 2.5rem; margin: 0;">+2,200</div>
+                                <div style="font-size: 0.9rem; color: rgba(255,255,255,0.85);">أوردر مسجل</div>
+                            </div>
+                            <div>
+                                <div class="financial-amount num" style="font-size: 2.5rem; margin: 0;">~2M EGP</div>
+                                <div style="font-size: 0.9rem; color: rgba(255,255,255,0.85);">مبيعات مسجلة على الداشبورد</div>
+                            </div>
+                        </div>
+                        <p style="font-size: 0.92rem; color: rgba(255,255,255,0.88); max-width: 700px; margin: 0 auto;">
+                            وهذا إنجاز بفضل ربنا أولًا ثم جهود وتعاون الإدارة وفريق التسويق والتشغيل وخدمة العملاء. والمرحلة القادمة هدفها تحويل النمو السريع إلى نمو أكثر استقرارًا واستدامة.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 9. Advertising Efficiency & Cost Analysis -->
+            <section id="sec-9" class="section">
+                <div class="section-header">
+                    <span class="section-tag">Section 09</span>
+                    <h2 class="section-title">9. Advertising Efficiency &amp; Cost Analysis</h2>
+                </div>
+                <div class="card">
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>المؤشر</th>
+                                    <th>نوفمبر</th>
+                                    <th>ديسمبر</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>ROAS شامل الشحن</td>
+                                    <td class="num">10.47x</td>
+                                    <td class="num" style="font-weight: 700;">8.45x</td>
+                                </tr>
+                                <tr>
+                                    <td>ROAS بدون الشحن</td>
+                                    <td class="num">9.75x</td>
+                                    <td class="num" style="font-weight: 700;">7.85x</td>
+                                </tr>
+                                <tr>
+                                    <td>Cost Per Order</td>
+                                    <td class="num">85.47 EGP</td>
+                                    <td class="num" style="font-weight: 700; color: var(--warning);">105.74 EGP</td>
+                                </tr>
+                                <tr>
+                                    <td>Cost Per Item Sold</td>
+                                    <td class="num">67.12 EGP</td>
+                                    <td class="num" style="font-weight: 700; color: var(--warning);">84.01 EGP</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="highlight-box" style="margin-bottom: 0;">
+                        توضح المقارنة ارتفاع تكلفة الأوردر والقطعة المباعة وتراجع العائد الإعلاني، بالتزامن مع مشكلات <strong>Meta</strong> والاختبارات المتكررة ومحاولات استعادة الاستقرار. ورغم ذلك حقق المتجر نموًا في المبيعات والطلبات.
+                    </div>
+                </div>
+            </section>
+
+            <!-- 10. Challenges & External Factors -->
+            <section id="sec-10" class="section">
+                <div class="section-header">
+                    <span class="section-tag">Section 10</span>
+                    <h2 class="section-title">10. Challenges &amp; External Factors</h2>
+                </div>
+                <div class="card">
+                    <ol class="numbered-list" style="margin-bottom: 1.5rem;">
+                        <li>المشكلات التقنية والتحديثات المتكررة في <strong>Meta</strong> بداية من 12 ديسمبر.</li>
+                        <li>تأثر استقرار الحملات خلال منتصف الشهر.</li>
+                        <li>إرهاق بعض المواد الإعلانية.</li>
+                        <li>استهلاك جزء من الميزانية في اختبار <strong>Creatives</strong> جديدة.</li>
+                        <li>ارتفاع تكلفة الأوردر مقارنة بنوفمبر.</li>
+                        <li>زيادة طلبات الاستبدال والاسترجاع.</li>
+                        <li>مشكلات التأخير والشحن.</li>
+                    </ol>
+
+                    <div class="warning-box" style="margin-bottom: 0;">
+                        <strong>Delivery &amp; Operations Performance:</strong> لا تتوفر بيانات تفصيلية عن نسب تأكيد وتسليم الطلبات أو معدلات المرتجعات والاستبدالات، وبالتالي لا يمكن تقديم تقييم رقمي دقيق لأداء التشغيل والتسليم.
+                    </div>
+                </div>
+            </section>
+
+            <!-- 11. January 2027 Strategy & Growth Plan -->
+            <section id="sec-11" class="section">
+                <div class="section-header">
+                    <span class="section-tag">Section 11</span>
+                    <h2 class="section-title">11. January 2027 Strategy &amp; Growth Plan</h2>
+                </div>
+                <div class="card">
+                    <p style="margin-bottom: 1.25rem;">
+                        هدف يناير تجاوز الأزمة واستعادة استقرار الحملات وتحقيق نتائج أعلى. ويجب مراعاة المنافسة الإعلانية القوية بالتزامن مع أعياد الإخوة المسيحيين والاستعدادات لموسم رمضان، حيث قد ترتفع تكاليف الوصول للعملاء. الهدف ليس مجرد زيادة الميزانية، بل إدارتها بذكاء لتحقيق أفضل عائد ممكن.
+                    </p>
+
+                    <div class="grid-2" style="margin-bottom: 1.5rem;">
+                        <div class="sub-card">
+                            <span class="badge" style="margin-bottom: 0.5rem;">A</span>
+                            <h3 style="color: var(--secondary); font-size: 1.08rem; margin-bottom: 0.5rem;">TikTok Ads Readiness &amp; Platform Diversification</h3>
+                            <p style="font-size: 0.92rem; margin-bottom: 0;">ربط <strong>TikTok Pixel</strong> بمتجر <strong>Shopify</strong> والتأكد من إعداده بصورة صحيحة، لتنويع مصادر الزيارات والمبيعات وعدم الاعتماد الكامل على Meta Ads. لن يكون TikTok منصة الاعتماد الأساسية حاليًا، بل قناة بديلة وداعمة جاهزة للتفعيل عند الحاجة.</p>
+                        </div>
+                        <div class="sub-card teal">
+                            <span class="badge badge-secondary" style="margin-bottom: 0.5rem;">B</span>
+                            <h3 style="color: var(--secondary); font-size: 1.08rem; margin-bottom: 0.5rem;">Shopify Store Optimization</h3>
+                            <p style="font-size: 0.92rem; margin-bottom: 0;">إضافة <strong>CM Size Chart</strong> بالتنسيق مع إدارة <strong>EVADO</strong>، وتحسين تجربة التسوق وتقليل العقبات أثناء إتمام عملية الشراء وتقليل أخطاء المقاسات والاستبدال والاسترجاع.</p>
+                        </div>
+                        <div class="sub-card" style="grid-column: 1 / -1;">
+                            <span class="badge" style="margin-bottom: 0.5rem;">C</span>
+                            <h3 style="color: var(--secondary); font-size: 1.08rem; margin-bottom: 0.5rem;">New Creatives, Customer Reviews &amp; UGC Videos</h3>
+                            <p style="font-size: 0.92rem; margin-bottom: 0;">إنتاج فيديوهات إعلانية جديدة تعتمد على تقييمات العملاء وتجاربهم الحقيقية، مع التركيز على المنتجات الـ <strong>Winners</strong> والمنتجات ذات المخزون الكبير، وتعزيز الثقة وتجديد المحتوى وتوفير زوايا تسويقية مختلفة واختبار الرسائل الإعلانية ودعم تصريف المخزون. والاستفادة من الفيديوهات في Meta وTikTok لبناء مكتبة إعلانية متجددة تساعد على رفع معدلات التحويل.</p>
+                        </div>
+                    </div>
+
+                    <h3 style="color: var(--secondary); font-size: 1.25rem; margin: 1.5rem 0 0.75rem;">D. Roadmap to 100 Orders Per Day</h3>
+                    <p style="margin-bottom: 1rem;">الوصول إلى 100 أوردر يوميًا يحتاج إلى توسع تدريجي ومدروس في جميع جوانب العمل، وليس مجرد زيادة الميزانية.</p>
+
+                    <h4 style="color: var(--primary); margin-bottom: 0.5rem;">1. Advertising Budget &amp; Scaling</h4>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Cost Per Order</th>
+                                    <th>Daily Orders</th>
+                                    <th>Daily Budget</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td class="num">75 EGP</td><td class="num">100</td><td class="num">7,500 EGP</td></tr>
+                                <tr><td class="num">80 EGP</td><td class="num">100</td><td class="num">8,000 EGP</td></tr>
+                                <tr><td class="num">90 EGP</td><td class="num">100</td><td class="num">9,000 EGP</td></tr>
+                                <tr class="winner-row"><td class="num">100 EGP</td><td class="num">100</td><td class="num">10,000 EGP</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+                        الميزانية التشغيلية الإعلانية المستهدفة <strong>8,000 إلى 10,000 جنيه يوميًا</strong>، بافتراض تكلفة أوردر بين <strong>80 و100 جنيه</strong>، وقد تتغير حسب الأداء والمنافسة.
+                    </p>
+
+                    <h4 style="color: var(--primary); margin-bottom: 0.5rem;">2. Gradual Scaling Strategy</h4>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>المرحلة</th>
+                                    <th>الهدف اليومي</th>
+                                    <th>الميزانية التقديرية</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>الأولى</td><td class="num">30–40 أوردر</td><td class="num">2,500–3,500 EGP</td></tr>
+                                <tr><td>الثانية</td><td class="num">50–60 أوردر</td><td class="num">4,000–5,500 EGP</td></tr>
+                                <tr><td>الثالثة</td><td class="num">70–80 أوردر</td><td class="num">5,500–7,500 EGP</td></tr>
+                                <tr class="winner-row"><td>الرابعة</td><td class="num">90–100 أوردر</td><td class="num">7,500–10,000 EGP</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+                        يتم الانتقال بين المراحل بناءً على استقرار تكلفة الأوردر والعائد الإعلاني وجودة النتائج، وليس بمجرد مرور عدد معين من الأيام. الهدف ليس الوصول إلى 100 أوردر في يوم واحد، وإنما الحفاظ على المعدل بشكل مستقر ومستدام.
+                    </p>
+
+                    <h4 style="color: var(--primary); margin-bottom: 0.75rem;">3. Preparing the Entire Business for Scaling (حوالي 3,000 أوردر شهريًا)</h4>
+                    <div class="grid-2" style="margin-bottom: 1.25rem;">
+                        <div class="sub-card">
+                            <h5 style="color: var(--secondary); margin-bottom: 0.45rem;">Advertising &amp; Creative Production</h5>
+                            <ul class="custom-list" style="font-size: 0.88rem; margin-bottom: 0;">
+                                <li>تجهيز عدد كبير من الكريتيفز الجديدة وفيديوهات UGC وتقييمات العملاء.</li>
+                                <li>التركيز على المنتجات الـ Winners وذات المخزون الكبير.</li>
+                                <li>تجهيز زوايا إعلانية مختلفة وتوزيع الميزانية على إعلانات متنوعة.</li>
+                                <li>توفير محتوى جديد باستمرار.</li>
+                            </ul>
+                        </div>
+                        <div class="sub-card teal">
+                            <h5 style="color: var(--secondary); margin-bottom: 0.45rem;">Stock Availability</h5>
+                            <ul class="custom-list" style="font-size: 0.88rem; margin-bottom: 0;">
+                                <li>توفير كميات كافية من المنتجات الأكثر مبيعًا.</li>
+                                <li>تحديد مخزون آمن لكل منتج ولون ومقاس.</li>
+                                <li>إعادة توفير المنتجات قبل نفادها.</li>
+                                <li>عدم توجيه ميزانيات كبيرة لمنتجات لا يتوفر منها مخزون كافٍ.</li>
+                            </ul>
+                        </div>
+                        <div class="sub-card">
+                            <h5 style="color: var(--secondary); margin-bottom: 0.45rem;">Operations &amp; Customer Service</h5>
+                            <ul class="custom-list" style="font-size: 0.88rem; margin-bottom: 0;">
+                                <li>التأكد من قدرة فريق التأكيد والمتابعة على التعامل مع 100 أوردر يوميًا.</li>
+                                <li>توفير عدد كافٍ من الموظفين لمتابعة الرسائل والمكالمات.</li>
+                                <li>سرعة التعامل مع استفسارات ومشكلات العملاء.</li>
+                                <li>تنظيم متابعة الطلبات لتقليل الإلغاء.</li>
+                            </ul>
+                        </div>
+                        <div class="sub-card teal">
+                            <h5 style="color: var(--secondary); margin-bottom: 0.45rem;">Shipping &amp; Delivery</h5>
+                            <ul class="custom-list" style="font-size: 0.88rem; margin-bottom: 0;">
+                                <li>التأكد من قدرة شركة الشحن على استيعاب الطلبات.</li>
+                                <li>مراجعة مواعيد الاستلام والتسليم.</li>
+                                <li>وضع آلية للتعامل مع التأخيرات والشكاوى.</li>
+                                <li>متابعة الاستبدالات والمرتجعات.</li>
+                            </ul>
+                        </div>
+                        <div class="sub-card" style="grid-column: 1 / -1;">
+                            <h5 style="color: var(--secondary); margin-bottom: 0.45rem;">Shopify Store</h5>
+                            <ul class="custom-list" style="font-size: 0.88rem; margin-bottom: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.5rem;">
+                                <li>تحسين تجربة الشراء وإتمام الطلب.</li>
+                                <li>إضافة جدول المقاسات بالسنتيمتر.</li>
+                                <li>التأكد من سرعة المتجر وعمل خطوات الطلب.</li>
+                                <li>اختبار قدرة المتجر على التعامل مع ارتفاع الزيارات والطلبات.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <h4 style="color: var(--primary); margin-bottom: 0.5rem;">4. Measuring Scaling Success</h4>
+                    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem;">
+                        <span class="badge badge-secondary">عدد الأوردرات اليومية</span>
+                        <span class="badge">Cost Per Order</span>
+                        <span class="badge badge-secondary">ROAS</span>
+                        <span class="badge">نسبة تأكيد الطلبات</span>
+                        <span class="badge badge-secondary">نسبة التسليم</span>
+                        <span class="badge">معدلات الاستبدال والاسترجاع</span>
+                        <span class="badge badge-secondary">توافر المخزون</span>
+                        <span class="badge">صافي الربحية بعد التكاليف</span>
+                    </div>
+
+                    <div class="highlight-box" style="margin-bottom: 0;">
+                        <strong>الخلاصة:</strong> الوصول إلى 100 أوردر يوميًا يحتاج إلى توسع مدروس ومتزامن في جميع جوانب العمل، ومنظومة متكاملة قادرة على استقبال الطلبات ومعالجتها وتسليمها بكفاءة.
+                    </div>
+                </div>
+            </section>
+
+            <!-- 12. Overall Assessment & Financial Settlement -->
+            <section id="sec-12" class="section">
+                <div class="section-header">
+                    <span class="section-tag">Section 12</span>
+                    <h2 class="section-title">12. Overall Assessment &amp; Financial Settlement</h2>
+                </div>
+                <div class="card">
+                    <h3 style="color: var(--secondary); font-size: 1.2rem; margin-bottom: 0.65rem;">Overall Assessment</h3>
+                    <p style="margin-bottom: 1.5rem;">
+                        على الرغم من عدم تحقيق التارجت، فإن النتائج جيدة جدًا بالنظر إلى الظروف والتحديات. بدأ <strong>EVADO</strong> في سبتمبر 2026، وحقق خلال أكتوبر ونوفمبر وديسمبر أكثر من <strong class="num">2,200</strong> أوردر واقترب من حاجز <strong>2 مليون جنيه</strong> مبيعات مسجلة على الداشبورد. وهذا نجاح بفضل ربنا أولًا ثم جهود جميع القائمين على البراند. ويمثل ما تحقق أساسًا قويًا للبناء عليه وتحسين جودة النتائج ورفع نسب التسليم وتجربة العميل.
+                    </p>
+
+                    <h3 style="color: var(--secondary); font-size: 1.2rem; margin-bottom: 0.65rem;">Financial Settlement – December 2026</h3>
+                    <p style="margin-bottom: 1.25rem;">
+                        وفقًا للاتفاق السابق، كانت العمولة على المبيعات من المفترض أن تبدأ خلال ديسمبر. ولكن نظرًا للظروف والتحديات، وبالاتفاق المتبادل مع إدارة <strong>EVADO</strong> وبناءً على اقتراح فريق التسويق وموافقة الإدارة، تقرر عدم احتساب أي عمولة مبيعات عن ديسمبر وعدم تطبيق أي زيادة على الأتعاب الشهرية، تقديرًا للظروف وحرصًا على مصلحة البراند وعدم تحميله أعباء إضافية في شهر لم تصل فيه النتائج إلى المستوى المستهدف.
+                    </p>
+
+                    <div class="financial-card" style="margin-bottom: 1.5rem;">
+                        <i data-lucide="credit-card" style="width: 44px; height: 44px; color: #E9EDDF; margin-bottom: 0.6rem;"></i>
+                        <h3 style="font-size: 1.15rem; font-weight: 600;">Monthly Management Fees – December 2026</h3>
+                        <div class="financial-amount num">7,500 EGP</div>
+                        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; margin-top: 1rem; font-size: 0.92rem; color: #E9EDDF;">
+                            <span>Sales Commission for December: <strong class="num">0 EGP</strong></span>
+                            <span>Monthly Fee Increase: <strong class="num">0 EGP</strong></span>
+                        </div>
+                    </div>
+
+                    <h3 style="color: var(--secondary); font-size: 1.2rem; margin-bottom: 0.65rem;">Final Conclusion</h3>
+                    <p style="margin-bottom: 0.75rem;">
+                        كان ديسمبر شهرًا مليئًا بالتحديات، ورغم ذلك استطاع <strong>EVADO</strong> الحفاظ على نمو إيجابي في المبيعات والطلبات، وتحقيق نتائج جيدة على مستوى الداشبورد، مع استمرار التواجد التسويقي وإدارة المحتوى والموديريشن على مدار الشهر.
+                    </p>
+                    <p style="margin-bottom: 0.75rem;">
+                        وندرك أن هناك الكثير من الفرص التي لم نستطع استغلالها بالكامل نتيجة المشكلات التي ظهرت خلال منتصف الشهر، لكن المرحلة القادمة تحمل فرصًا مهمة للنمو، خاصة مع الاستعداد للمواسم القادمة وتطوير المحتوى الإعلاني والمتجر.
+                    </p>
+                    <div class="highlight-box" style="margin-bottom: 0;">
+                        هدفنا هو أن ننتقل بـ <strong>EVADO</strong> من مرحلة تحقيق نمو سريع إلى مرحلة بناء براند قوي ومستقر، قادر على تحقيق مبيعات أكبر وعائد أفضل وتجربة شراء مميزة لعملائه.
+                    </div>
+                </div>
+            </section>
+
+            <!-- FINAL FOOTER SECTION -->
+            <section id="final-footer" class="section" style="margin-bottom: 2rem;">
+                <div class="card hero-card" style="text-align: center; padding: 3rem 1.5rem;">
+                    <h2 style="font-size: 2.5rem; font-weight: 800; letter-spacing: 4px; margin-bottom: 0.4rem;">EVADO</h2>
+                    <div style="font-size: 1.05rem; letter-spacing: 2px; color: #E9EDDF; margin-bottom: 1.25rem;">OWN EVERY STEP</div>
+                    <div style="font-size: 0.92rem; color: rgba(255,255,255,0.78); border-top: 1px solid rgba(255,255,255,0.16); padding-top: 1.25rem; max-width: 550px; margin: 0 auto;">
+                        End of December 2026 Monthly Performance Report – EVADO
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        if (window.lucide) lucide.createIcons();
+
+        // EVADO December 2026 Product Data (Total Product Sales: 692,722 EGP | Total Items: 1,051)
+        const totalProductSales = 692722;
+        const productsData = [
+            { name: "adidas Eva AERO", sales: 410150, units: 631, top: true },
+            { name: "Adidas Eva", sales: 100740, units: 146, top: false },
+            { name: "Nike Zoom EVA", sales: 58650, units: 85, top: false },
+            { name: "Under Armour CORE EVA", sales: 42840, units: 68, top: false },
+            { name: "PUMA Eva VOLT", sales: 36180, units: 54, top: false },
+            { name: "Nike Eva RUSH", sales: 28350, units: 45, top: false },
+            { name: "O2X Eva", sales: 6120, units: 9, top: false },
+            { name: "Suit LACOST", sales: 2198, units: 2, top: false },
+            { name: "On Cloud Crewneck Sweatshirt", sales: 1680, units: 2, top: false },
+            { name: "LUXE Leather Sneaker", sales: 1290, units: 2, top: false },
+            { name: "Adidas Trio-Color Shoes", sales: 1100, units: 2, top: false },
+            { name: "Horse Logo Sweatshirt", sales: 749, units: 1, top: false },
+            { name: "Barca Crewneck Sweatshirt", sales: 745, units: 1, top: false },
+            { name: "Triple Polo Bear Cotton Sweatshirt", sales: 740, units: 1, top: false },
+            { name: "Hilfiger Clasta Sweatshirt", sales: 740, units: 1, top: false },
+            { name: "HILFIGER Stripe Tee", sales: 450, units: 1, top: false }
+        ];
+
+        function renderProductTable(data) {
+            const tbody = document.getElementById('productTableBody');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+
+            data.forEach(item => {
+                const share = ((item.sales / totalProductSales) * 100).toFixed(1);
+                const tr = document.createElement('tr');
+                if (item.top) tr.classList.add('winner-row');
+                tr.innerHTML = `
+                    <td>${item.name} ${item.top ? '<span class="badge">TOP SELLER</span>' : ''}</td>
+                    <td class="num">${item.sales.toLocaleString('en-US')}</td>
+                    <td class="num">${item.units.toLocaleString('en-US')}</td>
+                    <td class="num">${share}%</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        let productsBarChart = null;
+
+        function updateProductsBar(data, key) {
+            if (!productsBarChart) return;
+            const top6 = data.slice(0, 6);
+            productsBarChart.data.labels = top6.map(p => p.name);
+            productsBarChart.data.datasets[0].data = top6.map(p => p[key]);
+            productsBarChart.data.datasets[0].label = key === 'sales' ? 'المبيعات (EGP)' : 'عدد القطع';
+            productsBarChart.data.datasets[0].backgroundColor = top6.map(p => p.top ? '#023b3c' : '#626B43');
+            productsBarChart.update();
+            document.getElementById('productsBarTitle').textContent =
+                key === 'sales' ? 'أعلى المنتجات مبيعًا (EGP)' : 'أعلى المنتجات بعدد القطع';
+        }
+
+        const sortBySalesBtn = document.getElementById('sortBySales');
+        const sortByUnitsBtn = document.getElementById('sortByUnits');
+
+        sortBySalesBtn?.addEventListener('click', () => {
+            sortBySalesBtn.classList.add('active-sort');
+            sortByUnitsBtn.classList.remove('active-sort');
+            const sorted = [...productsData].sort((a, b) => b.sales - a.sales);
+            renderProductTable(sorted);
+            updateProductsBar(sorted, 'sales');
+        });
+
+        sortByUnitsBtn?.addEventListener('click', () => {
+            sortByUnitsBtn.classList.add('active-sort');
+            sortBySalesBtn.classList.remove('active-sort');
+            const sorted = [...productsData].sort((a, b) => b.units - a.units);
+            renderProductTable(sorted);
+            updateProductsBar(sorted, 'units');
+        });
+
+        // Counter Animation
+        function animateCounters() {
+            const counters = document.querySelectorAll('[data-counter]');
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-counter');
+                const duration = 1300;
+                const stepTime = 20;
+                const steps = duration / stepTime;
+                const increment = target / steps;
+                let current = 0;
+
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        counter.textContent = target.toLocaleString('en-US');
+                        clearInterval(timer);
+                    } else {
+                        counter.textContent = Math.floor(current).toLocaleString('en-US');
+                    }
+                }, stepTime);
+            });
+        }
+
+        // Section Reveal & Sidebar Scroll Spy
+        const sections = document.querySelectorAll('.section');
+        if ('IntersectionObserver' in window) {
+            const revealObserver = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0 });
+            sections.forEach(section => revealObserver.observe(section));
+
+            const navObserver = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    const link = document.querySelector(`.nav-item a[href="#${entry.target.id}"]`);
+                    if (entry.isIntersecting && link) {
+                        document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+                        link.parentElement.classList.add('active');
+                    }
+                });
+            }, { rootMargin: '-20% 0px -75% 0px' });
+            sections.forEach(section => navObserver.observe(section));
+        } else {
+            sections.forEach(section => section.classList.add('visible'));
+        }
+
+        // Mobile Nav Toggle
+        const mobileNavBtn = document.getElementById('mobileNavBtn');
+        const sidebar = document.getElementById('sidebar');
+
+        mobileNavBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!sidebar.contains(e.target) && !mobileNavBtn.contains(e.target) && sidebar.classList.contains('open')) {
+                sidebar.classList.remove('open');
+            }
+        });
+
+        document.querySelectorAll('.nav-item a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 1024) sidebar.classList.remove('open');
+            });
+        });
+
+        // Scroll to Top Button
+        const backToTopBtn = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            backToTopBtn.style.display = window.scrollY > 400 ? 'flex' : 'none';
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        renderProductTable(productsData);
+        animateCounters();
+
+        const fmt = v => v.toLocaleString('en-US');
+        const compact = v => v >= 1000 ? (v / 1000).toLocaleString('en-US', { maximumFractionDigits: 1 }) + 'K' : fmt(v);
+
+        function initCharts() {
+            if (!window.Chart) return;
+            Chart.defaults.font.family = "'Cairo', 'Inter', sans-serif";
+
+            // 1. Sales Compare Chart (Nov vs Dec)
+            const salesCompareCtx = document.getElementById('salesCompareChart').getContext('2d');
+            new Chart(salesCompareCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['شامل الشحن', 'بدون الشحن', 'مصاريف الشحن'],
+                    datasets: [
+                        { label: 'نوفمبر', data: [726505, 676585, 49920], backgroundColor: '#98A27A', borderRadius: 4 },
+                        { label: 'ديسمبر', data: [746402, 692722, 53680], backgroundColor: '#023b3c', borderRadius: 4 }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom', rtl: true, textDirection: 'rtl' } },
+                    scales: { y: { beginAtZero: true, ticks: { callback: v => compact(v) } } }
+                }
+            });
+
+            // 2. Spend vs Orders Chart
+            const spendOrdersCtx = document.getElementById('spendOrdersChart').getContext('2d');
+            new Chart(spendOrdersCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['الإنفاق الإعلاني (EGP)', 'عدد الأوردرات (×100)', 'عدد القطع (×100)'],
+                    datasets: [
+                        { label: 'نوفمبر', data: [69400, 81200, 103400], backgroundColor: '#98A27A', borderRadius: 4 },
+                        { label: 'ديسمبر', data: [88297, 83500, 105100], backgroundColor: '#626B43', borderRadius: 4 }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom', rtl: true, textDirection: 'rtl' } },
+                    scales: { y: { beginAtZero: true, ticks: { callback: v => compact(v) } } }
+                }
+            });
+
+            // 3. Top 6 Products Bar Chart
+            const top6 = productsData.slice(0, 6);
+            const productsBarCtx = document.getElementById('productsBarChart').getContext('2d');
+            productsBarChart = new Chart(productsBarCtx, {
+                type: 'bar',
+                data: {
+                    labels: top6.map(p => p.name),
+                    datasets: [{
+                        label: 'المبيعات (EGP)',
+                        data: top6.map(p => p.sales),
+                        backgroundColor: top6.map(p => p.top ? '#023b3c' : '#626B43'),
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: { callbacks: { label: c => c.dataset.label + ': ' + fmt(c.parsed.x) } }
+                    },
+                    scales: {
+                        x: { beginAtZero: true, ticks: { callback: v => compact(v) } },
+                        y: { ticks: { autoSkip: false, font: { size: 11 } } }
+                    }
+                }
+            });
+
+            // 4. Products Donut Chart (Top 6 + Others)
+            const othersSum = productsData.slice(6).reduce((s, p) => s + p.sales, 0);
+            const donutLabels = [...top6.map(p => p.name), 'Other Products'];
+            const donutData = [...top6.map(p => p.sales), othersSum];
+            const pct = v => (v / totalProductSales * 100).toFixed(1) + '%';
+
+            const productsDonutCtx = document.getElementById('productsDonutChart').getContext('2d');
+            new Chart(productsDonutCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: donutLabels.map((l, i) => `${l} (${pct(donutData[i])})`),
+                    datasets: [{
+                        data: donutData,
+                        backgroundColor: ['#023b3c', '#626B43', '#7A8556', '#949F73', '#AEB892', '#C7CFAB', '#E6E7DF'],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', rtl: true, textDirection: 'rtl', labels: { boxWidth: 12, font: { size: 11 } } },
+                        tooltip: { rtl: true, textDirection: 'rtl', callbacks: { label: c => fmt(c.parsed) + ' EGP' } }
+                    }
+                }
+            });
+        }
+
+        Promise.race([
+            document.fonts ? document.fonts.ready : Promise.resolve(),
+            new Promise(resolve => setTimeout(resolve, 1500))
+        ]).then(initCharts);
+    </script>
+</body>
+</html>
