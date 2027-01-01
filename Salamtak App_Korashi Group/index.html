@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الخطة الاستراتيجية والتسويقية | تطبيق سلامتك - Q1 2027</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Chart.js for Interactive Data Visualizations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        salamtak: {
+                            navy: '#24236E',
+                            blue: '#2D2C7A',
+                            sky: '#17C3B2',
+                            teal: '#00A8B5',
+                            light: '#F4F5FA',
+                            soft: '#EAEAF5',
+                            dark: '#161445'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #FFFFFF;
+            color: #1E293B;
+        }
+        .gradient-hero {
+            background: linear-gradient(125deg, #161445 0%, #24236E 55%, #1E2E68 100%);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(226, 232, 240, 0.9);
+        }
+        .nav-blur {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f4f5fa;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #24236E;
+            border-radius: 9999px;
+        }
+        .scenario-btn.active {
+            background-color: #24236E;
+            color: white;
+            border-color: #24236E;
+            box-shadow: 0 10px 15px -3px rgba(36, 35, 110, 0.25);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-salamtak-sky selection:text-white">
+
+    <!-- Top Navigation Bar -->
+    <header class="fixed top-0 inset-x-0 z-50 nav-blur border-b border-slate-200/80 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Logo -->
+                <a href="#top" class="flex items-center gap-3 group">
+                    <div class="flex items-center justify-center bg-white rounded-xl p-1">
+                        <img src="https://www.salamtakgroup.com/images/logo.png" 
+                             alt="Salamtak Logo" 
+                             class="h-8 md:h-9 w-auto object-contain"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <!-- Inline SVG Fallback Logo matching Salamtak exact identity from screenshots -->
+                        <div class="hidden items-center gap-2.5 px-1">
+                            <svg class="w-10 h-9" viewBox="0 0 64 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="22" cy="22" r="14" stroke="#24236E" stroke-width="3.5"/>
+                                <circle cx="22" cy="22" r="8" stroke="#17C3B2" stroke-width="3.5"/>
+                                <circle cx="22" cy="22" r="3" fill="#24236E"/>
+                                <path d="M36 22H58L52 16" stroke="#24236E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <div class="flex flex-col leading-none">
+                                <span class="font-extrabold text-lg text-salamtak-navy tracking-tight">سلامتك</span>
+                                <span class="font-inter text-[10px] font-bold text-salamtak-navy tracking-widest uppercase">Salamtak</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hidden sm:flex flex-col border-r border-slate-200 pr-3">
+                        <span class="text-xs font-bold text-salamtak-navy">Korashi Group</span>
+                        <span class="text-[11px] text-slate-500">Plan Q1 2027 | v3.0</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden lg:flex items-center gap-1 xl:gap-2 text-sm font-semibold text-slate-600">
+                    <a href="#summary" class="px-3 py-2 rounded-lg hover:bg-salamtak-light hover:text-salamtak-blue transition">الملخص</a>
+                    <a href="#audit" class="px-3 py-2 rounded-lg hover:bg-salamtak-light hover:text-salamtak-blue transition">المراجعة الرقمية</a>
+                    <a href="#services" class="px-3 py-2 rounded-lg hover:bg-salamtak-light hover:text-salamtak-blue transition">الخدمات</a>
+                    <a href="#budget" class="px-3 py-2 rounded-lg hover:bg-salamtak-light hover:text-salamtak-blue transition">الميزانية والسيناريوهات</a>
+                    <a href="#roadmap" class="px-3 py-2 rounded-lg hover:bg-salamtak-light hover:text-salamtak-blue transition">الجدول الزمني</a>
+                    <a href="#checklist" class="px-3 py-2 rounded-lg hover:bg-salamtak-light hover:text-salamtak-blue transition">المتطلبات</a>
+                </nav>
+
+                <!-- Author CTA -->
+                <div class="flex items-center gap-3">
+                    <a href="https://www.ahmedhusseinmb.com/" target="_blank" rel="noopener noreferrer" 
+                       class="inline-flex items-center gap-2 bg-salamtak-navy hover:bg-salamtak-blue text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-md hover:shadow-lg transition-all duration-200">
+                        <i class="fa-solid fa-user-tie text-salamtak-sky"></i>
+                        <span>إعداد: أحمد حسين</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-80"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="top" class="relative pt-28 pb-20 md:pt-36 md:pb-28 gradient-hero text-white overflow-hidden">
+        <!-- Decorative Elements -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <svg class="absolute -top-24 -left-24 w-96 h-96 text-white" fill="currentColor" viewBox="0 0 200 200">
+                <path d="M80 20H120V80H180V120H120V180H80V120H20V80H80V20Z"/>
+            </svg>
+            <svg class="absolute -bottom-24 -right-24 w-96 h-96 text-salamtak-sky" fill="currentColor" viewBox="0 0 200 200">
+                <circle cx="100" cy="100" r="90"/>
+            </svg>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-8 space-y-6">
+                    <div class="inline-flex flex-wrap items-center gap-2 bg-white/15 backdrop-blur-md border border-white/25 rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-salamtak-teal animate-pulse"></span>
+                        <span>الإصدار 3.0</span>
+                        <span class="opacity-50">|</span>
+                        <span>فترة التخطيط: 1 يناير – 31 مارس 2027</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-black leading-tight">
+                        الخطة الاستراتيجية والتسويقية والإعلانية
+                        <span class="block text-salamtak-sky mt-2">  Salamtak App | Korashi Group  </span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-100/90 max-w-2xl leading-relaxed">
+                        منظومة نمو متكاملة تهدف إلى تحويل الزيارات والتحميلات إلى <strong class="text-white">حجوزات فعلية ومؤكدة</strong> عبر جميع الخدمات الصحية الرقمية، مع قياس دقيق لتكلفة الاكتساب والربحية.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#budget" class="inline-flex items-center gap-2 bg-white text-salamtak-navy hover:bg-salamtak-light font-bold px-6 py-3.5 rounded-xl shadow-lg transition">
+                            <span>استعراض سيناريوهات الميزانية</span>
+                        </a>
+                        <a href="https://www.ahmedhusseinmb.com/" target="_blank" rel="noopener noreferrer" 
+                           class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/30 text-white font-bold px-6 py-3.5 rounded-xl transition">
+                            <span>زيارة صفحة أحمد حسين</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Key Highlight Card with Real Medical Visual -->
+                <div class="lg:col-span-4">
+                    <div class="bg-white/10 backdrop-blur-lg border border-white/20 rounded-3xl overflow-hidden shadow-2xl">
+                        <div class="h-44 w-full overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=800&q=80" 
+                                 alt="الرعاية الصحية الرقمية" 
+                                 class="w-full h-full object-cover"
+                                 onerror="this.src='https://placehold.co/800x400/0B2E59/FFFFFF?text=Salamtak+Digital+Health'">
+                            <div class="absolute inset-0 bg-gradient-to-t from-salamtak-navy/90 via-salamtak-navy/20 to-transparent"></div>
+                            <span class="absolute bottom-3 right-4 text-xs font-bold text-salamtak-sky bg-salamtak-navy/70 px-3 py-1 rounded-full">المؤشر الأهم للنجاح</span>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <div>
+                                <div class="text-2xl sm:text-3xl font-extrabold text-white">CPFBC</div>
+                                <p class="text-sm text-slate-100 mt-1">تكلفة الحصول على أول حجز مؤكد (Cost Per First Confirmed Booking)</p>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3 pt-1">
+                                <div class="bg-white/10 rounded-2xl p-3.5">
+                                    <div class="text-xs text-slate-200">الميزانية المقترحة</div>
+                                    <div class="text-lg font-extrabold text-white mt-0.5">50,000 <span class="text-xs font-normal">ج/شهرياً</span></div>
+                                </div>
+                                <div class="bg-white/10 rounded-2xl p-3.5">
+                                    <div class="text-xs text-slate-200">حجوزات ربع سنوية</div>
+                                    <div class="text-lg font-extrabold text-salamtak-teal mt-0.5">~362 <span class="text-xs font-normal">حجز</span></div>
+                                </div>
+                            </div>
+                            <div class="pt-3 border-t border-white/15 flex items-center justify-between text-xs text-slate-200">
+                        <span>إعداد: أحمد حسين</span>
+                        <span class="font-inter">Paid Ads &amp; Performance</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 space-y-20">
+
+        <!-- 1. Executive Summary -->
+        <section id="summary" class="scroll-mt-24">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="inline-block text-xs font-extrabold text-salamtak-blue bg-salamtak-soft px-3 py-1 rounded-full mb-2">أولاً</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-salamtak-navy">الملخص التنفيذي والهدف الرئيسي</h2>
+                </div>
+                <p class="text-sm text-slate-600 max-w-xl">لا يقتصر تطبيق «سلامتك» على حجز العيادات فقط، بل يمثل منصة متكاملة للوصول إلى مجموعة متنوعة من الخدمات الصحية.</p>
+            </div>
+
+            <!-- 5 Stages Framework -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-10">
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 hover:border-salamtak-sky/50 transition">
+                    <div class="w-10 h-10 rounded-xl bg-salamtak-soft text-salamtak-blue flex items-center justify-center font-bold mb-3">1</div>
+                    <h3 class="font-bold text-salamtak-navy mb-1">جذب العملاء</h3>
+                    <p class="text-xs text-slate-500 font-inter mb-2">Acquisition</p>
+                    <p class="text-sm text-slate-600">الوصول إلى مستخدمين جدد مهتمين بالخدمات الطبية.</p>
+                </div>
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 hover:border-salamtak-sky/50 transition">
+                    <div class="w-10 h-10 rounded-xl bg-salamtak-soft text-salamtak-blue flex items-center justify-center font-bold mb-3">2</div>
+                    <h3 class="font-bold text-salamtak-navy mb-1">تنشيط المستخدمين</h3>
+                    <p class="text-xs text-slate-500 font-inter mb-2">Activation</p>
+                    <p class="text-sm text-slate-600">تشجيعهم على التسجيل واستكشاف التطبيق بسهولة.</p>
+                </div>
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 hover:border-salamtak-sky/50 transition">
+                    <div class="w-10 h-10 rounded-xl bg-salamtak-soft text-salamtak-blue flex items-center justify-center font-bold mb-3">3</div>
+                    <h3 class="font-bold text-salamtak-navy mb-1">تحقيق الحجوزات</h3>
+                    <p class="text-xs text-slate-500 font-inter mb-2">Conversion</p>
+                    <p class="text-sm text-slate-600">تحويل المستخدمين إلى عملاء بحجوزات فعلية مؤكدة.</p>
+                </div>
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 hover:border-salamtak-sky/50 transition">
+                    <div class="w-10 h-10 rounded-xl bg-salamtak-soft text-salamtak-blue flex items-center justify-center font-bold mb-3">4</div>
+                    <h3 class="font-bold text-salamtak-navy mb-1">الاحتفاظ بالعملاء</h3>
+                    <p class="text-xs text-slate-500 font-inter mb-2">Retention</p>
+                    <p class="text-sm text-slate-600">تشجيعهم على العودة واستخدام الخدمات مرة أخرى.</p>
+                </div>
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 hover:border-salamtak-teal/50 transition sm:col-span-2 lg:col-span-1">
+                    <div class="w-10 h-10 rounded-xl bg-teal-50 text-salamtak-teal flex items-center justify-center font-bold mb-3">5</div>
+                    <h3 class="font-bold text-salamtak-navy mb-1">التوسع</h3>
+                    <p class="text-xs text-slate-500 font-inter mb-2">Growth</p>
+                    <p class="text-sm text-slate-600">زيادة الاستثمار في الخدمات والحملات الأكثر ربحية.</p>
+                </div>
+            </div>
+
+            <!-- 8 Q1 Objectives -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/70">
+                <h3 class="text-lg font-extrabold text-salamtak-navy mb-5 flex items-center gap-2">
+                    <i class="fa-solid fa-list-check text-salamtak-blue"></i>
+                    <span>أهداف الربع الأول (Q1 2027)</span>
+                </h3>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+                    <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-50">
+                        <i class="fa-solid fa-circle-check text-salamtak-teal mt-1"></i>
+                        <span>زيادة الوعي بعلامة سلامتك التجارية.</span>
+                    </div>
+                    <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-50">
+                        <i class="fa-solid fa-circle-check text-salamtak-teal mt-1"></i>
+                        <span>زيادة عدد تحميلات التطبيق.</span>
+                    </div>
+                    <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-50">
+                        <i class="fa-solid fa-circle-check text-salamtak-teal mt-1"></i>
+                        <span>زيادة عدد الحسابات المسجلة.</span>
+                    </div>
+                    <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-50">
+                        <i class="fa-solid fa-circle-check text-salamtak-teal mt-1"></i>
+                        <span>تحويل المستخدمين إلى حجوزات فعلية.</span>
+                    </div>
+                    <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-50">
+                        <i class="fa-solid fa-circle-check text-salamtak-teal mt-1"></i>
+                        <span>الترويج لجميع الخدمات المتاحة.</span>
+                    </div>
+                    <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-50">
+                        <i class="fa-solid fa-circle-check text-salamtak-teal mt-1"></i>
+                        <span>تحسين تجربة المستخدم داخل التطبيق.</span>
+                    </div>
+                    <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-50">
+                        <i class="fa-solid fa-circle-check text-salamtak-teal mt-1"></i>
+                        <span>زيادة معدل عودة العملاء وتكرار الحجز.</span>
+                    </div>
+                    <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-50">
+                        <i class="fa-solid fa-circle-check text-salamtak-teal mt-1"></i>
+                        <span>الوصول إلى تكلفة اكتساب مناسبة للتوسع.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Digital Presence Audit -->
+        <section id="audit" class="scroll-mt-24">
+            <div class="mb-10">
+                <span class="inline-block text-xs font-extrabold text-salamtak-blue bg-salamtak-soft px-3 py-1 rounded-full mb-2">ثانياً</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-salamtak-navy">مراجعة الوضع الحالي (Digital Presence Audit)</h2>
+                <p class="text-sm text-slate-600 mt-2">تحسين تجربة المستخدم وصفحات المتاجر قبل ضخ الميزانية الإعلانية لضمان عدم خسارة الزيارات الجديدة.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Google Play -->
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-green-50 text-green-600 flex items-center justify-center text-2xl">
+                                <i class="fa-brands fa-google-play"></i>
+                            </div>
+                            <span class="text-xs font-bold bg-slate-100 text-slate-700 px-3 py-1 rounded-full">1K+ Downloads</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-salamtak-navy mb-3">متجر Google Play</h3>
+                        <ul class="space-y-2.5 text-sm text-slate-600 mb-6">
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-triangle-exclamation text-amber-500 mt-1 text-xs"></i><span>صور التطبيق قديمة (تظهر تقويم نوفمبر 2023) وتحتاج إعادة تصميم.</span></li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-triangle-exclamation text-amber-500 mt-1 text-xs"></i><span>الوصف الحالي عام ولا يوضح جميع الخدمات والمميزات.</span></li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-circle-info text-salamtak-sky mt-1 text-xs"></i><span>التطويرات الأخيرة (مثل الدفع الإلكتروني وLive Queue) غير مستغلة تسويقياً.</span></li>
+                        </ul>
+                    </div>
+                    <a href="https://play.google.com/store/apps/details?id=com.korashiGroup.salamtakPatient" target="_blank" rel="noopener noreferrer" 
+                       class="inline-flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-salamtak-light text-salamtak-blue font-bold text-sm hover:bg-salamtak-blue hover:text-white transition">
+                        <span>عرض التطبيق على Google Play</span>
+                        <i class="fa-solid fa-external-link text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- App Store -->
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-800 flex items-center justify-center text-2xl">
+                                <i class="fa-brands fa-app-store-ios"></i>
+                            </div>
+                            <span class="text-xs font-bold bg-amber-50 text-amber-700 px-3 py-1 rounded-full">★ 3.7 (6 تقييمات)</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-salamtak-navy mb-3">متجر App Store</h3>
+                        <ul class="space-y-2.5 text-sm text-slate-600 mb-6">
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-triangle-exclamation text-amber-500 mt-1 text-xs"></i><span>ملاحظة سابقة (مارس 2024) تشير لصعوبة التسجيل وعدم الاستجابة.</span></li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-salamtak-teal mt-1 text-xs"></i><span>التوصية: اختبار فعلي لرحلة التسجيل وإنشاء الحساب من البداية للنهاية.</span></li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-circle-info text-salamtak-sky mt-1 text-xs"></i><span>توحيد الصور والرسائل التسويقية بين Google Play وApp Store.</span></li>
+                        </ul>
+                    </div>
+                    <a href="https://apps.apple.com/eg/app/salamtak-%D8%B3%D9%84%D8%A7%D9%85%D8%AA%D9%83/id6445848575" target="_blank" rel="noopener noreferrer" 
+                       class="inline-flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-salamtak-light text-salamtak-blue font-bold text-sm hover:bg-salamtak-blue hover:text-white transition">
+                        <span>عرض التطبيق على App Store</span>
+                        <i class="fa-solid fa-external-link text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Website & Social -->
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80 flex flex-col justify-between md:col-span-2 lg:col-span-1">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-salamtak-soft text-salamtak-blue flex items-center justify-center text-2xl">
+                                <i class="fa-solid fa-globe"></i>
+                            </div>
+                            <span class="text-xs font-bold bg-salamtak-soft text-salamtak-blue px-3 py-1 rounded-full">الخط الساخن: 17143</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-salamtak-navy mb-3">الموقع الإلكتروني والسوشيال</h3>
+                        <ul class="space-y-2.5 text-sm text-slate-600 mb-6">
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-circle-info text-salamtak-sky mt-1 text-xs"></i><span>توضيح الفرق بين خدمات الحجز المباشر وخدمات دليل سلامتك فقط.</span></li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-circle-info text-salamtak-sky mt-1 text-xs"></i><span>توحيد الرسالة التسويقية وإنشاء Landing Pages مخصصة للخدمات.</span></li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-magnifying-glass text-salamtak-blue mt-1 text-xs"></i><span>استكمال مراجعة محتوى Facebook وInstagram وتحليل الإعلانات السابقة.</span></li>
+                        </ul>
+                    </div>
+                    <a href="https://www.salamtakgroup.com/en/home" target="_blank" rel="noopener noreferrer" 
+                       class="inline-flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-salamtak-light text-salamtak-blue font-bold text-sm hover:bg-salamtak-blue hover:text-white transition">
+                        <span>زيارة موقع سلامتك الرسمي</span>
+                        <i class="fa-solid fa-external-link text-xs"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Market & Services Strategy -->
+        <section id="services" class="scroll-mt-24 space-y-12">
+            <!-- Market Stats Banner -->
+            <div class="bg-salamtak-navy rounded-3xl p-6 sm:p-10 text-white shadow-xl">
+                <div class="grid lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-5 space-y-3">
+                        <span class="text-xs font-bold text-salamtak-sky uppercase tracking-wider">ثالثاً: حجم الفرصة في السوق المصري</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold">تركيز المرحلة الأولى على القاهرة الكبرى</h2>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            القاهرة، الجيزة، والقليوبية لاختبار الطلب وتكلفة الاكتساب والقدرة الاستيعابية، وتأجيل الإسكندرية لمرحلة التوسع اللاحقة.
+                        </p>
+                    </div>
+                    <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+                        <div class="bg-white/10 rounded-2xl p-4">
+                            <div class="text-2xl font-black text-salamtak-sky">119M</div>
+                            <div class="text-xs text-slate-200 mt-1">عدد السكان</div>
+                        </div>
+                        <div class="bg-white/10 rounded-2xl p-4">
+                            <div class="text-2xl font-black text-salamtak-teal">98.2M</div>
+                            <div class="text-xs text-slate-200 mt-1">مستخدمو الإنترنت</div>
+                        </div>
+                        <div class="bg-white/10 rounded-2xl p-4">
+                            <div class="text-2xl font-black text-white">51.6M</div>
+                            <div class="text-xs text-slate-200 mt-1">Facebook</div>
+                        </div>
+                        <div class="bg-white/10 rounded-2xl p-4">
+                            <div class="text-2xl font-black text-salamtak-sky">48.8M</div>
+                            <div class="text-xs text-slate-200 mt-1">TikTok (+18)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6 Core Services -->
+            <div>
+                <div class="mb-8">
+                    <span class="inline-block text-xs font-extrabold text-salamtak-blue bg-salamtak-soft px-3 py-1 rounded-full mb-2">رابعاً</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-salamtak-navy">استراتيجية تسويق خدمات سلامتك</h2>
+                </div>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Clinic Booking -->
+                    <div class="bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-md transition group">
+                        <div class="h-44 overflow-hidden bg-slate-100">
+                            <img src="https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=80" 
+                                 alt="حجز العيادات والأطباء" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                 onerror="this.src='https://placehold.co/800x450/F0F7FC/0066B2?text=Clinic+Booking'">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-bold text-lg text-salamtak-navy mb-2">حجز العيادات والأطباء</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">أهم مصدر لاكتساب العملاء في المرحلة الأولى عبر فيديوهات شرح الحجز وحملات البحث في Google.</p>
+                        </div>
+                    </div>
+                    <!-- Home Visits -->
+                    <div class="bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-md transition group">
+                        <div class="h-44 overflow-hidden bg-slate-100">
+                            <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=800&q=80" 
+                                 alt="الزيارات المنزلية" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                 onerror="this.src='https://placehold.co/800x450/F0F7FC/0066B2?text=Home+Visits'">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-bold text-lg text-salamtak-navy mb-2">الزيارات المنزلية</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">حملات موجهة للمناطق المغطاة تبرز سهولة الوصول إلى الطبيب داخل المنزل بخطوات واضحة.</p>
+                        </div>
+                    </div>
+                    <!-- Online Consultations -->
+                    <div class="bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-md transition group">
+                        <div class="h-44 overflow-hidden bg-slate-100">
+                            <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80" 
+                                 alt="الاستشارات الهاتفية والفيديو" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                 onerror="this.src='https://placehold.co/800x450/F0F7FC/0066B2?text=Online+Consultation'">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-bold text-lg text-salamtak-navy mb-2">الاستشارات الهاتفية والفيديو</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">توضيح الفرق بين المكالمة الهاتفية والفيديو ومواعيد التوافر لزيادة استخدام الاستشارات عن بُعد.</p>
+                        </div>
+                    </div>
+                    <!-- Polyclinics -->
+                    <div class="bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-md transition group">
+                        <div class="h-44 overflow-hidden bg-slate-100">
+                            <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=80" 
+                                 alt="العيادات متعددة التخصصات" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                 onerror="this.src='https://placehold.co/800x450/F0F7FC/0066B2?text=Polyclinics'">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-bold text-lg text-salamtak-navy mb-2">العيادات متعددة التخصصات</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">محتوى تعريفي بالعيادات والتخصصات المتاحة والأطباء وطريقة الحجز المباشر.</p>
+                        </div>
+                    </div>
+                    <!-- Salamtak Guide -->
+                    <div class="bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-md transition group">
+                        <div class="h-44 overflow-hidden bg-slate-100">
+                            <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=800&q=80" 
+                                 alt="دليل سلامتك للمعامل والأشعة والصيدليات" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                 onerror="this.src='https://placehold.co/800x450/F0F7FC/0066B2?text=Salamtak+Guide'">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-bold text-lg text-salamtak-navy mb-2">دليل سلامتك (معامل وأشعة وصيدليات)</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">توضيح طبيعة كل خدمة داخل الدليل (معلومات أم حجز مباشر) دون تقديم وعود بوظائف غير متاحة.</p>
+                        </div>
+                    </div>
+                    <!-- Live Queue -->
+                    <div class="bg-salamtak-navy rounded-2xl overflow-hidden text-white shadow-md group">
+                        <div class="h-44 overflow-hidden bg-salamtak-dark relative">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" 
+                                 alt="ميزة متابعة الدور لحظياً" 
+                                 class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition duration-500"
+                                 onerror="this.src='https://placehold.co/800x450/081F3D/00A9E0?text=Live+Queue'">
+                            <span class="absolute top-3 right-3 text-[11px] font-bold bg-salamtak-sky text-white px-2.5 py-1 rounded-full">ميزة تنافسية</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-bold text-lg mb-2">ميزة متابعة الدور (Live Queue)</h3>
+                            <p class="text-sm text-slate-200 leading-relaxed">ميزة تستحق اهتماماً خاصاً عبر فيديوهات قصيرة وتسجيل شاشة تبرز تميز سلامتك عن المنافسين.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Target Audience & Funnel -->
+        <section class="grid lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80">
+                <span class="inline-block text-xs font-extrabold text-salamtak-blue bg-salamtak-soft px-3 py-1 rounded-full mb-2">خامساً</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-salamtak-navy mb-4">الجمهور المستهدف (القاهرة الكبرى)</h2>
+                <div class="h-64 relative">
+                    <canvas id="audienceChart"></canvas>
+                </div>
+                <div class="mt-6 space-y-3 text-sm">
+                    <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50">
+                        <span class="font-bold text-salamtak-navy">الأسر والموظفون (25-44)</span>
+                        <span class="font-extrabold text-salamtak-blue">45%</span>
+                    </div>
+                    <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50">
+                        <span class="font-bold text-salamtak-navy">الأمهات (25-40)</span>
+                        <span class="font-extrabold text-salamtak-sky">25%</span>
+                    </div>
+                    <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50">
+                        <span class="font-bold text-salamtak-navy">البالغون (45-60)</span>
+                        <span class="font-extrabold text-salamtak-teal">20%</span>
+                    </div>
+                    <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50">
+                        <span class="font-bold text-salamtak-navy">عملاء مجموعة الكرشي / أخرى</span>
+                        <span class="font-extrabold text-slate-600">10%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80">
+                <span class="inline-block text-xs font-extrabold text-salamtak-blue bg-salamtak-soft px-3 py-1 rounded-full mb-2">سادساً وسابعاً</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-salamtak-navy mb-6">رحلة المستخدم وافتراضات الأداء الأولية</h2>
+                <div class="grid sm:grid-cols-2 gap-4 mb-6">
+                    <div class="p-4 rounded-2xl bg-salamtak-light border border-salamtak-soft">
+                        <div class="text-xs text-slate-500">تكلفة التحميل (Meta / TikTok)</div>
+                        <div class="text-xl font-extrabold text-salamtak-navy mt-1">18 – 25 <span class="text-xs font-normal">جنيهاً</span></div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-salamtak-light border border-salamtak-soft">
+                        <div class="text-xs text-slate-500">تكلفة التحميل (Google)</div>
+                        <div class="text-xl font-extrabold text-salamtak-navy mt-1">35 – 45 <span class="text-xs font-normal">جنيهاً</span></div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-teal-50 border border-teal-100">
+                        <div class="text-xs text-slate-600">التحويل من تحميل إلى تسجيل</div>
+                        <div class="text-xl font-extrabold text-salamtak-teal mt-1">~18%</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-teal-50 border border-teal-100">
+                        <div class="text-xs text-slate-600">التحويل من تسجيل إلى أول حجز</div>
+                        <div class="text-xl font-extrabold text-salamtak-teal mt-1">~30%</div>
+                    </div>
+                </div>
+                <!-- Steps -->
+                <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-salamtak-navy">
+                    <span class="px-3 py-1.5 rounded-lg bg-slate-100">1. مشاهدة الإعلان</span>
+                    <i class="fa-solid fa-chevron-left text-slate-400"></i>
+                    <span class="px-3 py-1.5 rounded-lg bg-slate-100">2. الاهتمام</span>
+                    <i class="fa-solid fa-chevron-left text-slate-400"></i>
+                    <span class="px-3 py-1.5 rounded-lg bg-salamtak-soft text-salamtak-blue">3. التحميل</span>
+                    <i class="fa-solid fa-chevron-left text-slate-400"></i>
+                    <span class="px-3 py-1.5 rounded-lg bg-salamtak-soft text-salamtak-blue">4. التسجيل</span>
+                    <i class="fa-solid fa-chevron-left text-slate-400"></i>
+                    <span class="px-3 py-1.5 rounded-lg bg-salamtak-blue text-white">5. بدء الحجز</span>
+                    <i class="fa-solid fa-chevron-left text-slate-400"></i>
+                    <span class="px-3 py-1.5 rounded-lg bg-salamtak-teal text-white">6. تأكيد الحجز</span>
+                    <i class="fa-solid fa-chevron-left text-slate-400"></i>
+                    <span class="px-3 py-1.5 rounded-lg bg-salamtak-navy text-white">7. العودة وتكرار الحجز</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Interactive Budget Scenarios -->
+        <section id="budget" class="scroll-mt-24">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+                <div>
+                    <span class="inline-block text-xs font-extrabold text-salamtak-blue bg-salamtak-soft px-3 py-1 rounded-full mb-2">ثامناً وتاسعاً</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-salamtak-navy">سيناريوهات الميزانية والنتائج المتوقعة</h2>
+                    <p class="text-sm text-slate-600 mt-1">اختر السيناريو لاستعراض توزيع الميزانية الربع سنوية وعدد الحجوزات التقديري.</p>
+                </div>
+                <!-- Scenario Switcher Buttons -->
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="selectScenario(0)" id="btn-s0" class="scenario-btn active px-4 py-2 rounded-xl border border-slate-200 bg-white text-sm font-bold transition">50 ألف/شهر</button>
+                    <button onclick="selectScenario(1)" id="btn-s1" class="scenario-btn px-4 py-2 rounded-xl border border-slate-200 bg-white text-sm font-bold transition">100 ألف/شهر</button>
+                    <button onclick="selectScenario(2)" id="btn-s2" class="scenario-btn px-4 py-2 rounded-xl border border-slate-200 bg-white text-sm font-bold transition">200 ألف/شهر</button>
+                    <button onclick="selectScenario(3)" id="btn-s3" class="scenario-btn px-4 py-2 rounded-xl border border-slate-200 bg-white text-sm font-bold transition">300 ألف/شهر</button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-slate-200/80 grid lg:grid-cols-12 gap-8 items-center">
+                <!-- Dynamic Stats -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <div class="text-sm text-slate-500 font-semibold" id="sc-title">السيناريو الأول (الموصى به للبداية)</div>
+                        <div class="text-3xl sm:text-4xl font-black text-salamtak-navy mt-1" id="sc-total">150,000 <span class="text-base font-bold text-slate-500">جنيه / الربع</span></div>
+                    </div>
+
+                    <div class="bg-gradient-to-l from-salamtak-light to-teal-50 rounded-2xl p-5 border border-salamtak-soft">
+                        <div class="text-xs font-bold text-salamtak-blue mb-1">إجمالي الحجوزات التقديرية</div>
+                        <div class="text-4xl font-black text-salamtak-teal" id="sc-bookings">~362 <span class="text-base font-bold text-salamtak-navy">حجز مؤكد</span></div>
+                    </div>
+
+                    <div class="space-y-2.5 text-sm" id="sc-breakdown">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Chart -->
+                <div class="lg:col-span-7">
+                    <div class="h-72 sm:h-80 relative">
+                        <canvas id="budgetChart"></canvas>
+                    </div>
+                    <p class="text-[11px] text-slate-400 text-center mt-3">
+                        * الأرقام توقعات حسابية مبنية على تكاليف حجز افتراضية: Meta Prospecting (408 ج)، Meta Retargeting (250 ج)، Google (350 ج)، TikTok (469 ج).
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Q1 2027 Roadmap -->
+        <section id="roadmap" class="scroll-mt-24">
+            <div class="mb-10">
+                <span class="inline-block text-xs font-extrabold text-salamtak-blue bg-salamtak-soft px-3 py-1 rounded-full mb-2">الثامن عشر</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-salamtak-navy">الجدول الزمني للتنفيذ (Q1 2027 Roadmap)</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white rounded-3xl p-6 border-t-4 border-salamtak-navy shadow-sm">
+                    <span class="text-xs font-bold text-slate-500">1 يناير – 14 يناير</span>
+                    <h3 class="text-lg font-extrabold text-salamtak-navy mt-1 mb-3">1. مرحلة التجهيز</h3>
+                    <ul class="text-sm text-slate-600 space-y-2">
+                        <li>• مراجعة التطبيق وتحديث صور المتاجر.</li>
+                        <li>• اختبار التسجيل والحجز.</li>
+                        <li>• تجهيز التتبع ولوحة الأداء.</li>
+                        <li>• ميزانية تجريبية (15-20 ألف ج).</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-3xl p-6 border-t-4 border-salamtak-blue shadow-sm">
+                    <span class="text-xs font-bold text-salamtak-blue">15 يناير – 7 فبراير</span>
+                    <h3 class="text-lg font-extrabold text-salamtak-navy mt-1 mb-3">2. الإطلاق والاكتساب</h3>
+                    <ul class="text-sm text-slate-600 space-y-2">
+                        <li>• إطلاق حملات Meta وGoogle Search.</li>
+                        <li>• اختبار الجمهور والمحتوى.</li>
+                        <li>• قياس تكلفة التحميل والتسجيل.</li>
+                        <li>• تحديد أفضل الخدمات أداءً.</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-3xl p-6 border-t-4 border-salamtak-sky shadow-sm">
+                    <span class="text-xs font-bold text-salamtak-sky">8 فبراير – 7 مارس (مبدئي)</span>
+                    <h3 class="text-lg font-extrabold text-salamtak-navy mt-1 mb-3">3. حملات رمضان</h3>
+                    <ul class="text-sm text-slate-600 space-y-2">
+                        <li>• تطوير محتوى يناسب الشهر الكريم.</li>
+                        <li>• التركيز على سهولة الوصول للخدمات.</li>
+                        <li>• مراجعة تكاليف الإعلانات وكفاءة الميزانية.</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-3xl p-6 border-t-4 border-salamtak-teal shadow-sm">
+                    <span class="text-xs font-bold text-salamtak-teal">8 مارس – 31 مارس</span>
+                    <h3 class="text-lg font-extrabold text-salamtak-navy mt-1 mb-3">4. ما بعد العيد والتوسع</h3>
+                    <ul class="text-sm text-slate-600 space-y-2">
+                        <li>• زيادة الإنفاق على الحملات الناجحة.</li>
+                        <li>• التوسع في الخدمات الأفضل أداءً.</li>
+                        <li>• قياس معدل تكرار الحجز.</li>
+                        <li>• إعداد تصور الربع الثاني.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Creative, Tracking & Pre-launch Info -->
+        <section id="checklist" class="scroll-mt-24 grid lg:grid-cols-2 gap-8">
+            <!-- Creative & Privacy -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 space-y-6">
+                <div>
+                    <span class="inline-block text-xs font-extrabold text-salamtak-blue bg-salamtak-soft px-3 py-1 rounded-full mb-2">عاشراً والثاني عشر</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-salamtak-navy">المحتوى والتتبع وخصوصية البيانات</h2>
+                </div>
+                <div class="grid grid-cols-3 gap-3 text-center">
+                    <div class="p-3 rounded-2xl bg-slate-50">
+                        <div class="text-xl font-black text-salamtak-blue">4-6</div>
+                        <div class="text-xs text-slate-600">أفكار إعلانية جديدة شهرياً</div>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-slate-50">
+                        <div class="text-xl font-black text-salamtak-navy">8-10</div>
+                        <div class="text-xs text-slate-600">فيديوهات TikTok شهرياً</div>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-slate-50">
+                        <div class="text-xl font-black text-salamtak-teal">8-10</div>
+                        <div class="text-xs text-slate-600">تصميمات ثابتة شهرياً</div>
+                    </div>
+                </div>
+                <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200/60 text-sm text-amber-900">
+                    <div class="font-bold mb-1 flex items-center gap-2">
+                        <i class="fa-solid fa-shield-halved text-amber-600"></i>
+                        <span>خصوصية البيانات الطبية</span>
+                    </div>
+                    <p class="text-xs leading-relaxed">
+                        يجب عدم مشاركة بيانات المرضى أو الحالات الصحية أو تفاصيل الحجوزات المرتبطة بأفراد مع منصات الإعلان، والاعتماد على تقارير مجمعة وأدوات تحليل آمنة مثل Firebase وGA4.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Final Recommendation & Required Info -->
+    <!-- Footer matching Salamtak dark indigo footer style -->
+    <footer class="bg-salamtak-navy text-white mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid md:grid-cols-12 gap-8 items-start pb-8 border-b border-white/10">
+                <div class="md:col-span-5 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-11 h-9" viewBox="0 0 64 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="22" cy="22" r="14" stroke="#FFFFFF" stroke-width="3.5"/>
+                            <circle cx="22" cy="22" r="8" stroke="#17C3B2" stroke-width="3.5"/>
+                            <circle cx="22" cy="22" r="3" fill="#FFFFFF"/>
+                            <path d="M36 22H58L52 16" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <div class="flex flex-col leading-none">
+                            <span class="font-extrabold text-xl text-white">سلامتك</span>
+                            <span class="font-inter text-xs font-semibold text-salamtak-sky tracking-widest uppercase">Salamtak</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-300 leading-relaxed max-w-sm">
+                        الخطة الاستراتيجية والتسويقية والإعلانية لتطبيق سلامتك – مجموعة الكرشي للربع الأول من عام 2027 (الإصدار 3.0).
+                    </p>
+                </div>
+                <div class="md:col-span-4 space-y-2.5 text-sm">
+                    <h4 class="font-bold text-salamtak-sky mb-3">أقسام التقرير</h4>
+                    <div class="flex flex-col gap-2 text-slate-300">
+                        <a href="#summary" class="hover:text-white transition">الملخص التنفيذي</a>
+                        <a href="#audit" class="hover:text-white transition">المراجعة الرقمية</a>
+                        <a href="#services" class="hover:text-white transition">استراتيجية الخدمات</a>
+                        <a href="#budget" class="hover:text-white transition">سيناريوهات الميزانية</a>
+                    </div>
+                </div>
+                <div class="md:col-span-3 space-y-3 text-sm">
+                    <h4 class="font-bold text-salamtak-sky mb-3">إعداد الخطة</h4>
+                    <p class="text-slate-300">Ahmed Hussein</p>
+                    <p class="text-xs text-slate-400">Digital Marketing | Paid Advertising Management | Performance Analysis</p>
+                    <a href="https://www.ahmedhusseinmb.com/" target="_blank" rel="noopener noreferrer" 
+                       class="inline-flex items-center gap-2 bg-salamtak-sky hover:bg-salamtak-teal text-salamtak-dark font-bold text-xs px-4 py-2 rounded-lg transition mt-2">
+                        <span>زيارة الصفحة الشخصية</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+                <span>  Salamtak App | Korashi Group   — Q1 2027</span>
+                <span>Prepared by <a href="https://www.ahmedhusseinmb.com/" target="_blank" rel="noopener noreferrer" class="text-salamtak-sky hover:text-white font-bold transition">Ahmed Hussein</a></span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Charts & Scenario Switcher Script -->
+    <script>
+        // Scenario Data from the Plan
+        const scenarios = [
+            {
+                title: 'السيناريو الأول: 50,000 جنيه شهرياً (الموصى به للبداية)',
+                total: '150,000',
+                bookings: '~362',
+                labels: ['Meta Prospecting', 'Meta Retargeting', 'Google Search', 'احتياطي'],
+                values: [81000, 15000, 36000, 18000],
+                colors: ['#24236E', '#17C3B2', '#00A8B5', '#CBD5E1'],
+                breakdown: [
+                    { name: 'Meta (جمهور جديد)', budget: '81,000 ج', bookings: '199 حجز' },
+                    { name: 'Meta (إعادة استهداف)', budget: '15,000 ج', bookings: '60 حجز' },
+                    { name: 'Google Search', budget: '36,000 ج', bookings: '103 حجز' },
+                    { name: 'احتياطي اختبارات', budget: '18,000 ج', bookings: '—' }
+                ]
+            },
+            {
+                title: 'السيناريو الثاني: 100,000 جنيه شهرياً',
+                total: '300,000',
+                bookings: '~802',
+                labels: ['Meta Prospecting', 'Meta Retargeting', 'Google Search', 'TikTok'],
+                values: [165000, 30000, 75000, 30000],
+                colors: ['#24236E', '#17C3B2', '#00A8B5', '#161445'],
+                breakdown: [
+                    { name: 'Meta (جمهور جديد)', budget: '165,000 ج', bookings: '404 حجز' },
+                    { name: 'Meta (إعادة استهداف)', budget: '30,000 ج', bookings: '120 حجز' },
+                    { name: 'Google Search', budget: '75,000 ج', bookings: '214 حجز' },
+                    { name: 'TikTok Ads', budget: '30,000 ج', bookings: '64 حجز' }
+                ]
+            },
+            {
+                title: 'السيناريو الثالث: 200,000 جنيه شهرياً',
+                total: '600,000',
+                bookings: '~1,493',
+                labels: ['Meta Prospecting', 'Meta Retargeting', 'Google Search', 'TikTok'],
+                values: [229500, 40500, 90000, 240000],
+                colors: ['#24236E', '#17C3B2', '#00A8B5', '#161445'],
+                breakdown: [
+                    { name: 'Meta (جمهور جديد)', budget: '229,500 ج', bookings: '—' },
+                    { name: 'Meta (إعادة استهداف)', budget: '40,500 ج', bookings: '—' },
+                    { name: 'Google Search', budget: '90,000 ج', bookings: '—' },
+                    { name: 'TikTok Ads', budget: '240,000 ج', bookings: '—' }
+                ]
+            },
+            {
+                title: 'السيناريو الرابع: 300,000 جنيه شهرياً',
+                total: '900,000',
+                bookings: '~2,311',
+                labels: ['Meta Prospecting', 'Meta Retargeting', 'Google Search', 'TikTok'],
+                values: [382500, 67500, 198000, 252000],
+                colors: ['#24236E', '#17C3B2', '#00A8B5', '#161445'],
+                breakdown: [
+                    { name: 'Meta (جمهور جديد)', budget: '382,500 ج', bookings: '—' },
+                    { name: 'Meta (إعادة استهداف)', budget: '67,500 ج', bookings: '—' },
+                    { name: 'Google Search', budget: '198,000 ج', bookings: '—' },
+                    { name: 'TikTok Ads', budget: '252,000 ج', bookings: '—' }
+                ]
+            }
+        ];
+
+        let budgetChartInstance = null;
+
+        function renderBreakdown(items) {
+            const container = document.getElementById('sc-breakdown');
+            container.innerHTML = items.map(item => `
+                <div class="flex items-center justify-between py-2 border-b border-slate-100 last:border-0">
+                    <span class="font-semibold text-slate-700">${item.name}</span>
+                    <div class="flex items-center gap-3">
+                        <span class="font-bold text-salamtak-navy">${item.budget}</span>
+                        <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-teal-50 text-salamtak-teal">${item.bookings}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function selectScenario(index) {
+            const sc = scenarios[index];
+            document.getElementById('sc-title').textContent = sc.title;
+            document.getElementById('sc-total').innerHTML = `${sc.total} <span class="text-base font-bold text-slate-500">جنيه / الربع</span>`;
+            document.getElementById('sc-bookings').innerHTML = `${sc.bookings} <span class="text-base font-bold text-salamtak-navy">حجز مؤكد</span>`;
+            renderBreakdown(sc.breakdown);
+
+            // Update active button state
+            document.querySelectorAll('.scenario-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', i === index);
+            });
+
+            // Update Chart
+            if (budgetChartInstance) {
+                budgetChartInstance.data.labels = sc.labels;
+                budgetChartInstance.data.datasets[0].data = sc.values;
+                budgetChartInstance.data.datasets[0].backgroundColor = sc.colors;
+                budgetChartInstance.update();
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            // Initialize Audience Doughnut Chart
+            const audCtx = document.getElementById('audienceChart').getContext('2d');
+            new Chart(audCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['الأسر والموظفون (25-44)', 'الأمهات (25-40)', 'البالغون (45-60)', 'أخرى / عملاء المجموعة'],
+                    datasets: [{
+                        data: [45, 25, 20, 10],
+                        backgroundColor: ['#24236E', '#17C3B2', '#00A8B5', '#CBD5E1'],
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    cutout: '65%'
+                }
+            });
+
+            // Initialize Budget Bar Chart
+            const budCtx = document.getElementById('budgetChart').getContext('2d');
+            budgetChartInstance = new Chart(budCtx, {
+                type: 'bar',
+                data: {
+                    labels: scenarios[0].labels,
+                    datasets: [{
+                        label: 'الميزانية الربع سنوية (جنيه)',
+                        data: scenarios[0].values,
+                        backgroundColor: scenarios[0].colors,
+                        borderRadius: 10,
+                        maxBarThickness: 60
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: '#F1F5F9' }
+                        },
+                        x: {
+                            grid: { display: false }
+                        }
+                    }
+                }
+            });
+
+            renderBreakdown(scenarios[0].breakdown);
+        });
+    </script>
+</body>
+</html>
