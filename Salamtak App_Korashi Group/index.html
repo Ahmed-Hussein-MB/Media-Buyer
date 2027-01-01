@@ -16,7 +16,7 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <script>
-        tailwind.config = {
+        if (window.tailwind) tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
@@ -56,7 +56,6 @@
             background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(12px);
         }
-        /* Custom scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
         }
@@ -73,6 +72,232 @@
             border-color: #24236E;
             box-shadow: 0 10px 15px -3px rgba(36, 35, 110, 0.25);
         }
+        .plan-cat-btn.active {
+            background-color: #24236E;
+            color: white;
+            border-color: #24236E;
+        }
+
+        /* Complete plan */
+        .full-plan, .full-plan__chapter, #full-plan-index { scroll-margin-top: 6.5rem; }
+        .full-plan { color: #26344a; line-height: 1.85; }
+        .full-plan__intro {
+            padding: clamp(1.2rem, 4vw, 2.5rem);
+            border-radius: 1.4rem;
+            color: white;
+            background: linear-gradient(125deg, #161445, #24236e 70%, #1e2e68);
+        }
+        .full-plan h2 { margin: 0 0 .6rem; font-size: clamp(1.8rem, 5vw, 2.7rem); font-weight: 900; }
+        .full-plan__intro p, .full-plan__credit p { margin: .2rem 0; text-align: start; overflow-wrap: anywhere; }
+        .full-plan__intro p { text-align: right; }
+        .full-plan__intro a { color: #6de6d7; }
+        .full-plan__intro a, .full-plan__credit a { font-weight: 700; text-decoration: underline; }
+        .full-plan__index, .full-plan__chapter, .full-plan__credit {
+            margin-block-start: 1.25rem;
+            padding: clamp(1rem, 3vw, 2rem);
+            border: 1px solid #dce0ef;
+            border-radius: 1.2rem;
+        }
+        .full-plan__index { background: #f4f5fa; }
+        .full-plan__index h3 { margin: 0 0 .75rem; font-size: 1.3rem; font-weight: 800; color: #24236e; }
+        .full-plan__index ul {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+            gap: .5rem .75rem;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        .full-plan__index a {
+            display: flex;
+            align-items: center;
+            min-height: 2.75rem;
+            padding: .4rem .7rem;
+            border-radius: .55rem;
+            background: white;
+            color: #24236e;
+            text-decoration: none;
+            font-weight: 650;
+        }
+        .full-plan__index a:hover { background: #e4f6f4; text-decoration: underline; }
+        .full-plan a:focus-visible, .full-plan-link:focus-visible { outline: 2px solid #00a8b5; outline-offset: 3px; }
+        .full-plan__chapter { background: white; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+        .full-plan__chapter:target { border-color: #00a8b5; box-shadow: 0 0 0 3px rgba(23, 195, 178, 0.2); }
+        .full-plan__chapter summary {
+            list-style: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+        .full-plan__chapter summary::-webkit-details-marker { display: none; }
+        .full-plan__chapter h3 {
+            margin: 0;
+            padding-inline-start: .7rem;
+            border-inline-start: 4px solid #17c3b2;
+            font-size: clamp(1.15rem, 2.8vw, 1.55rem);
+            font-weight: 850;
+            color: #24236e;
+        }
+        .full-plan__chapter[open] summary {
+            padding-bottom: 0.9rem;
+            margin-bottom: 0.9rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .full-plan__chapter .acc-icon {
+            transition: transform 0.25s ease;
+            color: #17c3b2;
+            flex-shrink: 0;
+        }
+        .full-plan__chapter[open] .acc-icon {
+            transform: rotate(180deg);
+        }
+        .full-plan__chapter.is-read {
+            border-color: #17c3b2;
+            background: linear-gradient(180deg, #f4fcfa 0%, #ffffff 60px);
+        }
+        .full-plan__chapter.is-read h3 {
+            color: #007f8a;
+        }
+        .plan-read-body p {
+            max-inline-size: 78ch;
+            margin: .55rem 0;
+            padding: .25rem .65rem;
+            border-inline-start: 2px solid transparent;
+            border-radius: .35rem;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+            overflow-wrap: anywhere;
+        }
+        .plan-read-body p:hover {
+            background-color: #f4f5fa;
+            border-inline-start-color: #17c3b2;
+        }
+        .full-plan__chapter h4 {
+            margin: 1.35rem 0 .6rem;
+            padding: .45rem .85rem;
+            background: #f4f5fa;
+            border-radius: .65rem;
+            color: #24236E;
+            font-size: 1.02rem;
+            font-weight: 800;
+            display: inline-block;
+        }
+        .plan-font-lg .plan-read-body p { font-size: 1.1rem; line-height: 2; }
+        .plan-font-sm .plan-read-body p { font-size: 0.9rem; line-height: 1.75; }
+        .full-plan__credit { background: #f4f5fa; }
+        .full-plan__credit a { color: #24236e; }
+        .full-plan-link {
+            display: inline-flex;
+            align-items: center;
+            gap: .4rem;
+            padding: .75rem 1rem;
+            border-radius: .75rem;
+            background: #17c3b2;
+            color: #161445;
+            font-weight: 800;
+            text-decoration: none;
+        }
+        .full-plan-link:hover { background: #6de6d7; }
+
+        /* Interactive Chapter Cards Grid & Reader Modal */
+        .plan-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 18.5rem), 1fr));
+            gap: 1rem;
+            margin-top: 1.25rem;
+        }
+        .plan-card {
+            background: #ffffff;
+            border: 1px solid #dce0ef;
+            border-radius: 1.15rem;
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 0.9rem;
+            cursor: pointer;
+            text-align: right;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .plan-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            inset-inline-start: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #24236E, #17C3B2);
+            opacity: 0.85;
+        }
+        .plan-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 28px -8px rgba(36, 35, 110, 0.16);
+            border-color: #17C3B2;
+        }
+        .plan-card.is-read {
+            border-color: #17C3B2;
+            background: linear-gradient(180deg, #f3fbfa 0%, #ffffff 70%);
+        }
+        .plan-card.is-read::before {
+            background: #17C3B2;
+        }
+        .plan-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: rgba(22, 20, 69, 0.65);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .plan-modal-backdrop.is-open {
+            display: flex;
+        }
+        .plan-modal {
+            background: #ffffff;
+            width: 100%;
+            max-width: 56rem;
+            max-height: 90vh;
+            border-radius: 1.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            animation: modalPop 0.22s ease-out;
+        }
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.96) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .plan-modal-body {
+            overflow-y: auto;
+            padding: clamp(1.1rem, 3vw, 2rem);
+            flex: 1;
+        }
+        .plan-modal-body .plan-read-body p {
+            max-inline-size: 74ch;
+        }
+        .plan-modal-body h4 {
+            margin: 1.35rem 0 .6rem;
+            padding: .45rem .85rem;
+            background: #f4f5fa;
+            border-radius: .65rem;
+            color: #24236E;
+            font-size: 1.02rem;
+            font-weight: 800;
+            display: inline-block;
+        }
+        @media print {
+            .full-plan, .full-plan__chapter { scroll-margin-top: 0; }
+            .full-plan__chapter h3, .full-plan__chapter h4 { break-after: avoid; }
+            .full-plan__intro { color: #161445; background: white; }
+            .full-plan__intro a { color: #24236e; }
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-salamtak-sky selection:text-white">
@@ -88,7 +313,6 @@
                              alt="Salamtak Logo" 
                              class="h-8 md:h-9 w-auto object-contain"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <!-- Inline SVG Fallback Logo matching Salamtak exact identity from screenshots -->
                         <div class="hidden items-center gap-2.5 px-1">
                             <svg class="w-10 h-9" viewBox="0 0 64 44" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <circle cx="22" cy="22" r="14" stroke="#24236E" stroke-width="3.5"/>
@@ -116,6 +340,7 @@
                     <a href="#budget" class="px-3 py-2 rounded-lg hover:bg-salamtak-light hover:text-salamtak-blue transition">الميزانية والسيناريوهات</a>
                     <a href="#roadmap" class="px-3 py-2 rounded-lg hover:bg-salamtak-light hover:text-salamtak-blue transition">الجدول الزمني</a>
                     <a href="#checklist" class="px-3 py-2 rounded-lg hover:bg-salamtak-light hover:text-salamtak-blue transition">المتطلبات</a>
+                    <a href="#full-plan" class="whitespace-nowrap px-3 py-2 rounded-lg bg-salamtak-light text-salamtak-navy hover:bg-salamtak-soft transition">الخطة الكاملة</a>
                 </nav>
 
                 <!-- Author CTA -->
@@ -133,7 +358,6 @@
 
     <!-- Hero Section -->
     <section id="top" class="relative pt-28 pb-20 md:pt-36 md:pb-28 gradient-hero text-white overflow-hidden">
-        <!-- Decorative Elements -->
         <div class="absolute inset-0 opacity-10 pointer-events-none">
             <svg class="absolute -top-24 -left-24 w-96 h-96 text-white" fill="currentColor" viewBox="0 0 200 200">
                 <path d="M80 20H120V80H180V120H120V180H80V120H20V80H80V20Z"/>
@@ -155,7 +379,7 @@
 
                     <h1 class="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-black leading-tight">
                         الخطة الاستراتيجية والتسويقية والإعلانية
-                        <span class="block text-salamtak-sky mt-2">  Salamtak App | Korashi Group  </span>
+                        <span class="block text-salamtak-sky mt-2">Salamtak App | Korashi Group</span>
                     </h1>
 
                     <p class="text-base sm:text-lg text-slate-100/90 max-w-2xl leading-relaxed">
@@ -163,6 +387,7 @@
                     </p>
 
                     <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#full-plan" class="full-plan-link">اقرأ الخطة الكاملة</a>
                         <a href="#budget" class="inline-flex items-center gap-2 bg-white text-salamtak-navy hover:bg-salamtak-light font-bold px-6 py-3.5 rounded-xl shadow-lg transition">
                             <span>استعراض سيناريوهات الميزانية</span>
                         </a>
@@ -200,8 +425,10 @@
                                 </div>
                             </div>
                             <div class="pt-3 border-t border-white/15 flex items-center justify-between text-xs text-slate-200">
-                        <span>إعداد: أحمد حسين</span>
-                        <span class="font-inter">Paid Ads &amp; Performance</span>
+                                <span>إعداد: أحمد حسين</span>
+                                <span class="font-inter">Paid Ads &amp; Performance</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -307,7 +534,6 @@
             </div>
 
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Google Play -->
                 <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-4">
@@ -330,7 +556,6 @@
                     </a>
                 </div>
 
-                <!-- App Store -->
                 <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-4">
@@ -353,7 +578,6 @@
                     </a>
                 </div>
 
-                <!-- Website & Social -->
                 <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80 flex flex-col justify-between md:col-span-2 lg:col-span-1">
                     <div>
                         <div class="flex items-center justify-between mb-4">
@@ -380,7 +604,6 @@
 
         <!-- 3. Market & Services Strategy -->
         <section id="services" class="scroll-mt-24 space-y-12">
-            <!-- Market Stats Banner -->
             <div class="bg-salamtak-navy rounded-3xl p-6 sm:p-10 text-white shadow-xl">
                 <div class="grid lg:grid-cols-12 gap-8 items-center">
                     <div class="lg:col-span-5 space-y-3">
@@ -411,14 +634,12 @@
                 </div>
             </div>
 
-            <!-- 6 Core Services -->
             <div>
                 <div class="mb-8">
                     <span class="inline-block text-xs font-extrabold text-salamtak-blue bg-salamtak-soft px-3 py-1 rounded-full mb-2">رابعاً</span>
                     <h2 class="text-2xl sm:text-3xl font-extrabold text-salamtak-navy">استراتيجية تسويق خدمات سلامتك</h2>
                 </div>
                 <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <!-- Clinic Booking -->
                     <div class="bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-md transition group">
                         <div class="h-44 overflow-hidden bg-slate-100">
                             <img src="https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=80" 
@@ -431,7 +652,6 @@
                             <p class="text-sm text-slate-600 leading-relaxed">أهم مصدر لاكتساب العملاء في المرحلة الأولى عبر فيديوهات شرح الحجز وحملات البحث في Google.</p>
                         </div>
                     </div>
-                    <!-- Home Visits -->
                     <div class="bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-md transition group">
                         <div class="h-44 overflow-hidden bg-slate-100">
                             <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=800&q=80" 
@@ -444,7 +664,6 @@
                             <p class="text-sm text-slate-600 leading-relaxed">حملات موجهة للمناطق المغطاة تبرز سهولة الوصول إلى الطبيب داخل المنزل بخطوات واضحة.</p>
                         </div>
                     </div>
-                    <!-- Online Consultations -->
                     <div class="bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-md transition group">
                         <div class="h-44 overflow-hidden bg-slate-100">
                             <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80" 
@@ -457,7 +676,6 @@
                             <p class="text-sm text-slate-600 leading-relaxed">توضيح الفرق بين المكالمة الهاتفية والفيديو ومواعيد التوافر لزيادة استخدام الاستشارات عن بُعد.</p>
                         </div>
                     </div>
-                    <!-- Polyclinics -->
                     <div class="bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-md transition group">
                         <div class="h-44 overflow-hidden bg-slate-100">
                             <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=80" 
@@ -470,7 +688,6 @@
                             <p class="text-sm text-slate-600 leading-relaxed">محتوى تعريفي بالعيادات والتخصصات المتاحة والأطباء وطريقة الحجز المباشر.</p>
                         </div>
                     </div>
-                    <!-- Salamtak Guide -->
                     <div class="bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-md transition group">
                         <div class="h-44 overflow-hidden bg-slate-100">
                             <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=800&q=80" 
@@ -483,7 +700,6 @@
                             <p class="text-sm text-slate-600 leading-relaxed">توضيح طبيعة كل خدمة داخل الدليل (معلومات أم حجز مباشر) دون تقديم وعود بوظائف غير متاحة.</p>
                         </div>
                     </div>
-                    <!-- Live Queue -->
                     <div class="bg-salamtak-navy rounded-2xl overflow-hidden text-white shadow-md group">
                         <div class="h-44 overflow-hidden bg-salamtak-dark relative">
                             <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" 
@@ -550,7 +766,6 @@
                         <div class="text-xl font-extrabold text-salamtak-teal mt-1">~30%</div>
                     </div>
                 </div>
-                <!-- Steps -->
                 <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-salamtak-navy">
                     <span class="px-3 py-1.5 rounded-lg bg-slate-100">1. مشاهدة الإعلان</span>
                     <i class="fa-solid fa-chevron-left text-slate-400"></i>
@@ -577,17 +792,15 @@
                     <h2 class="text-2xl sm:text-3xl font-extrabold text-salamtak-navy">سيناريوهات الميزانية والنتائج المتوقعة</h2>
                     <p class="text-sm text-slate-600 mt-1">اختر السيناريو لاستعراض توزيع الميزانية الربع سنوية وعدد الحجوزات التقديري.</p>
                 </div>
-                <!-- Scenario Switcher Buttons -->
                 <div class="flex flex-wrap gap-2">
-                    <button onclick="selectScenario(0)" id="btn-s0" class="scenario-btn active px-4 py-2 rounded-xl border border-slate-200 bg-white text-sm font-bold transition">50 ألف/شهر</button>
-                    <button onclick="selectScenario(1)" id="btn-s1" class="scenario-btn px-4 py-2 rounded-xl border border-slate-200 bg-white text-sm font-bold transition">100 ألف/شهر</button>
-                    <button onclick="selectScenario(2)" id="btn-s2" class="scenario-btn px-4 py-2 rounded-xl border border-slate-200 bg-white text-sm font-bold transition">200 ألف/شهر</button>
-                    <button onclick="selectScenario(3)" id="btn-s3" class="scenario-btn px-4 py-2 rounded-xl border border-slate-200 bg-white text-sm font-bold transition">300 ألف/شهر</button>
+                    <button type="button" onclick="selectScenario(0)" id="btn-s0" class="scenario-btn active px-4 py-2 rounded-xl border border-slate-200 bg-white text-sm font-bold transition">50 ألف/شهر</button>
+                    <button type="button" onclick="selectScenario(1)" id="btn-s1" class="scenario-btn px-4 py-2 rounded-xl border border-slate-200 bg-white text-sm font-bold transition">100 ألف/شهر</button>
+                    <button type="button" onclick="selectScenario(2)" id="btn-s2" class="scenario-btn px-4 py-2 rounded-xl border border-slate-200 bg-white text-sm font-bold transition">200 ألف/شهر</button>
+                    <button type="button" onclick="selectScenario(3)" id="btn-s3" class="scenario-btn px-4 py-2 rounded-xl border border-slate-200 bg-white text-sm font-bold transition">300 ألف/شهر</button>
                 </div>
             </div>
 
             <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-slate-200/80 grid lg:grid-cols-12 gap-8 items-center">
-                <!-- Dynamic Stats -->
                 <div class="lg:col-span-5 space-y-6">
                     <div>
                         <div class="text-sm text-slate-500 font-semibold" id="sc-title">السيناريو الأول (الموصى به للبداية)</div>
@@ -599,18 +812,15 @@
                         <div class="text-4xl font-black text-salamtak-teal" id="sc-bookings">~362 <span class="text-base font-bold text-salamtak-navy">حجز مؤكد</span></div>
                     </div>
 
-                    <div class="space-y-2.5 text-sm" id="sc-breakdown">
-                        <!-- Populated by JS -->
-                    </div>
+                    <div class="space-y-2.5 text-sm" id="sc-breakdown"></div>
                 </div>
 
-                <!-- Chart -->
                 <div class="lg:col-span-7">
                     <div class="h-72 sm:h-80 relative">
                         <canvas id="budgetChart"></canvas>
                     </div>
                     <p class="text-[11px] text-slate-400 text-center mt-3">
-                        * الأرقام توقعات حسابية مبنية على تكاليف حجز افتراضية: Meta Prospecting (408 ج)، Meta Retargeting (250 ج)، Google (350 ج)، TikTok (469 ج).
+                        الأرقام توقعات حسابية مبنية على تكاليف حجز افتراضية: Meta Prospecting (408 ج)، Meta Retargeting (250 ج)، Google (350 ج)، TikTok (469 ج).
                     </p>
                 </div>
             </div>
@@ -668,7 +878,6 @@
 
         <!-- 7. Creative, Tracking & Pre-launch Info -->
         <section id="checklist" class="scroll-mt-24 grid lg:grid-cols-2 gap-8">
-            <!-- Creative & Privacy -->
             <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 space-y-6">
                 <div>
                     <span class="inline-block text-xs font-extrabold text-salamtak-blue bg-salamtak-soft px-3 py-1 rounded-full mb-2">عاشراً والثاني عشر</span>
@@ -699,7 +908,1066 @@
                 </div>
             </div>
 
-            <!-- Final Recommendation & Required Info -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 space-y-6">
+                <div>
+                    <span class="inline-block text-xs font-extrabold text-salamtak-blue bg-salamtak-soft px-3 py-1 rounded-full mb-2">الحادي عشر والثالث عشر</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-salamtak-navy">تحسين المتاجر (ASO) والاختبارات المستمرة</h2>
+                </div>
+                <div class="space-y-3 text-sm text-slate-600">
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                        <h3 class="font-bold text-salamtak-navy mb-2">أولويات ASO في Google Play &amp; App Store</h3>
+                        <ul class="space-y-1.5 text-xs">
+                            <li>• تحديث صور التطبيق وإبراز ميزة Live Queue وجميع الخدمات المتاحة.</li>
+                            <li>• كتابة وصف واضح ومقنع وإضافة كلمات بحث مناسبة.</li>
+                            <li>• متابعة التقييمات والمراجعات وتحسين معدل تحويل زيارات المتجر إلى تحميلات.</li>
+                        </ul>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                        <h3 class="font-bold text-salamtak-navy mb-2">الاختبارات المقترحة (Testing &amp; Optimization)</h3>
+                        <ul class="space-y-1.5 text-xs">
+                            <li>• اختبار المحتوى (شرح التطبيق vs المشكلة والحل vs المميزات).</li>
+                            <li>• اختبار الجمهور والرسائل الإعلانية وصفحة المتجر ورحلة الحجز وإعادة الاستهداف.</li>
+                            <li>• اتخاذ القرار بناءً على حجم البيانات، عدد الحجوزات، تكلفة الحجز، وجودة العملاء.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Full Retention, Korashi Base, Reporting & Operational Readiness -->
+        <section class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80 space-y-3">
+                <span class="inline-block text-xs font-extrabold text-salamtak-blue bg-salamtak-soft px-3 py-1 rounded-full">الرابع عشر</span>
+                <h3 class="text-lg font-extrabold text-salamtak-navy">إعادة الاستهداف والاحتفاظ</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">تشجيع العملاء على العودة عبر شرح الخدمات الأخرى، التذكير بالمميزات، طلب التقييم بعد الخدمة، وبرامج الإحالة والولاء.</p>
+                <div class="pt-2 border-t border-slate-100 text-xs font-bold text-salamtak-teal">
+                    المراقبة: العائدون خلال 30 / 60 / 90 يومًا
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80 space-y-3">
+                <span class="inline-block text-xs font-extrabold text-salamtak-blue bg-salamtak-soft px-3 py-1 rounded-full">الخامس عشر</span>
+                <h3 class="text-lg font-extrabold text-salamtak-navy">قاعدة عملاء مجموعة الكرشي</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">نمو بتكلفة أقل عبر QR Code داخل العيادات، الموقع، رسائل SMS وWhatsApp بموافقة العملاء، وفريق خدمة العملاء.</p>
+                <div class="pt-2 border-t border-slate-100 text-xs font-bold text-salamtak-navy">
+                    قياس مستقل عن الحملات المدفوعة
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80 space-y-3">
+                <span class="inline-block text-xs font-extrabold text-salamtak-blue bg-salamtak-soft px-3 py-1 rounded-full">السادس عشر</span>
+                <h3 class="text-lg font-extrabold text-salamtak-navy">متابعة الأداء والتقارير</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">تقرير أسبوعي (الإنفاق، التحميلات، التسجيلات، الحجوزات، التكلفة) وتقرير شهري للإدارة، تمهيدًا لبناء Performance Dashboard.</p>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80 space-y-3">
+                <span class="inline-block text-xs font-extrabold text-salamtak-blue bg-salamtak-soft px-3 py-1 rounded-full">السابع عشر</span>
+                <h3 class="text-lg font-extrabold text-salamtak-navy">الجاهزية التشغيلية</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">مراجعة توافر الخدمات، التغطية الجغرافية، تحديث المواعيد، جاهزية خدمة العملاء، وضوح الدفع والإلغاء، والقدرة الاستيعابية للأطباء.</p>
+            </div>
+        </section>
+
+        <!-- 9. Risk Management -->
+        <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80">
+            <div class="mb-6">
+                <span class="inline-block text-xs font-extrabold text-salamtak-blue bg-salamtak-soft px-3 py-1 rounded-full mb-2">التاسع عشر</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-salamtak-navy">المخاطر المحتملة وطريقة التعامل معها (Risk Management)</h2>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
+                <div class="p-4 rounded-2xl bg-slate-50"><strong>ضعف التحويل بالمتجر:</strong> تحديث الصور والوصف وتحسين صفحة التطبيق.</div>
+                <div class="p-4 rounded-2xl bg-slate-50"><strong>صعوبة التسجيل/الحجز:</strong> مراجعة تجربة المستخدم واختبار الخطوات.</div>
+                <div class="p-4 rounded-2xl bg-slate-50"><strong>ارتفاع تكلفة الإعلانات:</strong> مراجعة الجمهور والمحتوى وتوزيع الميزانية.</div>
+                <div class="p-4 rounded-2xl bg-slate-50"><strong>عدم توافر خدمات:</strong> إيقاف الترويج بالمناطق غير المغطاة حتى تصبح جاهزة.</div>
+                <div class="p-4 rounded-2xl bg-slate-50"><strong>ضعف تكرار الاستخدام:</strong> تطوير وسائل الاحتفاظ وتجربة العملاء.</div>
+                <div class="p-4 rounded-2xl bg-slate-50"><strong>مخاطر الخصوصية:</strong> مراجعة البيانات قبل أي مشاركة مع منصات الإعلان.</div>
+            </div>
+        </section>
+
+        <!-- 10. All 27 Required Questions Before Final Execution -->
+        <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 space-y-6">
+            <div>
+                <span class="inline-block text-xs font-extrabold text-salamtak-blue bg-salamtak-soft px-3 py-1 rounded-full mb-2">العشرون</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-salamtak-navy">المعلومات المطلوبة من الشركة قبل التنفيذ النهائي (27 سؤالًا)</h2>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 text-xs text-slate-600">
+                <div class="p-4 rounded-2xl bg-slate-50 space-y-2">
+                    <h3 class="font-bold text-salamtak-navy text-sm mb-2">معلومات التطبيق والخدمات</h3>
+                    <p>1. ما الخدمات المتاحة بالكامل حاليًا؟</p>
+                    <p>2. ما الخدمات التي ما زالت تحت التطوير؟</p>
+                    <p>3. هل يمكن حجز المعامل والأشعة والصيدليات مباشرة؟</p>
+                    <p>4. ما المناطق التي تغطيها الزيارات المنزلية؟</p>
+                    <p>5. ما مواعيد الاستشارات أونلاين؟</p>
+                    <p>6. هل جميع التخصصات متاحة للحجز؟</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 space-y-2">
+                    <h3 class="font-bold text-salamtak-navy text-sm mb-2">المعلومات التجارية</h3>
+                    <p>7. ما العمولة التي تحصل عليها الشركة من كل خدمة؟</p>
+                    <p>8. هل العمولة مبلغ ثابت أم نسبة؟</p>
+                    <p>9. من يتحمل العمولة؟</p>
+                    <p>10. ما متوسط قيمة الحجز؟</p>
+                    <p>11. ما الخدمة الأعلى تحقيقًا للإيرادات؟</p>
+                    <p>12. هل توجد عروض أو باقات حالية؟</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 space-y-2">
+                    <h3 class="font-bold text-salamtak-navy text-sm mb-2">بيانات العملاء والحجوزات</h3>
+                    <p>13. كم عدد الحجوزات خلال آخر ثلاثة أشهر؟</p>
+                    <p>14. ما نسبة الحجوزات التي يتم إلغاؤها؟</p>
+                    <p>15. ما نسبة العملاء الذين يكررون الحجز؟</p>
+                    <p>16. ما حجم قاعدة العملاء الحالية للمجموعة؟</p>
+                    <p>17. ما وسائل التواصل المتاحة بموافقات مناسبة؟</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 space-y-2">
+                    <h3 class="font-bold text-salamtak-navy text-sm mb-2">المعلومات التقنية</h3>
+                    <p>18. هل توجد أدوات تحليل وتتبّع مثبتة داخل التطبيق؟</p>
+                    <p>19. هل يمكن قياس الحجز المؤكد؟</p>
+                    <p>20. هل تتم عملية الحجز داخل التطبيق أم الموقع؟</p>
+                    <p>21. هل توجد إمكانية لربط بيانات الحملات بنتائج الحجوزات؟</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 space-y-2 md:col-span-2">
+                    <h3 class="font-bold text-salamtak-navy text-sm mb-2">المعلومات التسويقية والتشغيلية</h3>
+                    <div class="grid sm:grid-cols-2 gap-2">
+                        <p>22. ما الميزانية الإعلانية المعتمدة؟</p>
+                        <p>23. هل الحسابات الإعلانية جاهزة؟</p>
+                        <p>24. هل توجد موافقات لاستخدام محتوى الأطباء والعملاء؟</p>
+                        <p>25. كيف تعمل خدمة العملاء؟</p>
+                        <p>26. هل الدفع والإلغاء والاسترداد جاهزون؟</p>
+                        <p>27. هل تستطيع الشركة استقبال زيادة كبيرة في الحجوزات؟</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 11. Final Recommendation -->
+        <section class="bg-salamtak-navy rounded-3xl p-6 sm:p-10 text-white shadow-xl space-y-6">
+            <div>
+                <span class="text-xs font-bold text-salamtak-sky uppercase tracking-wider">الحادي والعشرون: التوصية النهائية</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold mt-2">أولويات العمل خلال أول 90 يومًا</h2>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
+                <div class="bg-white/10 rounded-xl p-3.5">1. معالجة ملاحظات التطبيق والموقع والمتاجر.</div>
+                <div class="bg-white/10 rounded-xl p-3.5">2. توحيد الرسالة التسويقية للعلامة.</div>
+                <div class="bg-white/10 rounded-xl p-3.5">3. إطلاق حملات الاكتساب بالقاهرة الكبرى.</div>
+                <div class="bg-white/10 rounded-xl p-3.5">4. قياس التحميلات والتسجيلات والحجوزات.</div>
+                <div class="bg-white/10 rounded-xl p-3.5">5. اختبار الخدمات والمحتوى الإعلاني.</div>
+                <div class="bg-white/10 rounded-xl p-3.5">6. تحديد تكلفة اكتساب العميل لكل خدمة.</div>
+                <div class="bg-white/10 rounded-xl p-3.5">7. تحسين تجربة المستخدم وتكرار الحجوزات.</div>
+                <div class="bg-white/10 rounded-xl p-3.5">8. التوسع التدريجي وفق النتائج الفعلية.</div>
+            </div>
+            <div class="pt-4 border-t border-white/15 text-base font-bold text-salamtak-sky">
+                الخلاصة: نجاح سلامتك لا يُقاس بعدد الأشخاص الذين حمّلوا التطبيق فقط، بل بعدد العملاء الذين استخدموه بالفعل، وأتموا حجوزاتهم، وعادوا لاستخدامه مرة أخرى.
+            </div>
+        </section>
+
+        <!-- Full Interactive 21-Chapter Plan (100% Complete, No Abbreviation) -->
+        <section id="full-plan" class="full-plan" aria-labelledby="full-plan-title">
+            <div class="full-plan__intro">
+                <h2 id="full-plan-title">الخطة الكاملة</h2>
+                <p dir="ltr">Strategic, Marketing &amp; Advertising Plan</p>
+                <p dir="ltr">Salamtak App | Korashi Group</p>
+                <p dir="ltr">Planning Period: Q1 2027 | January 1 – March 31, 2027</p>
+                <p dir="ltr">Prepared by: <a href="https://www.ahmedhusseinmb.com/" target="_blank" rel="noopener noreferrer">Ahmed Hussein</a></p>
+                <p dir="ltr">Specialization: Digital Marketing, Paid Advertising Management &amp; Performance Analysis</p>
+                <p dir="ltr">Plan Version: 3.0</p>
+            </div>
+
+            <!-- Interactive Search, Category Filter & Expand/Collapse Controls -->
+            <div class="mt-5 bg-salamtak-light rounded-2xl p-4 sm:p-5 border border-salamtak-soft space-y-4">
+                <!-- Reading Progress Bar -->
+                <div class="bg-white rounded-xl p-3.5 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-lg bg-salamtak-navy text-salamtak-sky flex items-center justify-center font-bold text-sm">
+                            <i class="fa-solid fa-book-open-reader"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs font-extrabold text-salamtak-navy">تقدم قراءة الخطة</div>
+                            <div class="text-[11px] text-slate-500">أتممت قراءة <span id="read-count" class="font-bold text-salamtak-teal">0</span> من 21 فصلًا</div>
+                        </div>
+                    </div>
+                    <div class="flex-1 max-w-md w-full">
+                        <div class="h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div id="read-progress-bar" class="h-full bg-gradient-to-l from-salamtak-sky to-salamtak-navy transition-all duration-500" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="setPlanFont('sm')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-salamtak-navy text-xs font-bold transition" title="تصغير الخط">A-</button>
+                        <button type="button" onclick="setPlanFont('md')" class="px-2.5 py-1.5 rounded-lg bg-salamtak-navy text-white text-xs font-bold transition" title="الخط العادي">A</button>
+                        <button type="button" onclick="setPlanFont('lg')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-salamtak-navy text-xs font-bold transition" title="تكبير الخط">A+</button>
+                    </div>
+                </div>
+
+                <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+                    <div class="relative flex-1">
+                        <i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                        <input id="plan-search" type="search" oninput="filterPlanChapters()" placeholder="ابحث داخل الخطة الكاملة (مثال: Live Queue، ميزانية، Google، رمضان، 27 سؤالًا)..." 
+                               class="w-full bg-white border border-slate-200 rounded-xl pr-10 pl-4 py-2.5 text-sm text-salamtak-navy placeholder:text-slate-400 focus:outline-none focus:border-salamtak-sky focus:ring-2 focus:ring-salamtak-sky/20 transition">
+                    </div>
+                    <div class="flex items-center gap-2 justify-between sm:justify-end">
+                        <div class="text-xs font-bold text-salamtak-navy bg-white px-3.5 py-2.5 rounded-xl border border-slate-200 whitespace-nowrap">
+                            المعروض: <span id="plan-count" class="text-salamtak-teal">21</span> / 21 فصل
+                        </div>
+                        <button type="button" onclick="openModalById('plan-1')" class="px-3.5 py-2.5 rounded-xl bg-salamtak-navy hover:bg-salamtak-blue text-white text-xs font-bold whitespace-nowrap transition inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-play text-[10px] text-salamtak-sky"></i>
+                            <span>ابدأ القراءة</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-2" id="plan-filters">
+                    <button type="button" onclick="setPlanCategory('all', this)" class="plan-cat-btn active px-3.5 py-1.5 rounded-full text-xs font-bold border border-salamtak-navy bg-salamtak-navy text-white transition">الكل (21)</button>
+                    <button type="button" onclick="setPlanCategory('strategy', this)" class="plan-cat-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-salamtak-sky transition">الملخص والمراجعة (1–2)</button>
+                    <button type="button" onclick="setPlanCategory('market', this)" class="plan-cat-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-salamtak-sky transition">السوق والخدمات والجمهور (3–5)</button>
+                    <button type="button" onclick="setPlanCategory('ads', this)" class="plan-cat-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-salamtak-sky transition">المؤشرات والإعلانات والميزانية (6–9)</button>
+                    <button type="button" onclick="setPlanCategory('creative', this)" class="plan-cat-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-salamtak-sky transition">المحتوى وASO والتتبع (10–13)</button>
+                    <button type="button" onclick="setPlanCategory('execution', this)" class="plan-cat-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-salamtak-sky transition">الاحتفاظ والمخاطر والتنفيذ (14–21)</button>
+                </div>
+            </div>
+
+            <nav class="full-plan__index" aria-labelledby="full-plan-index">
+                <h3 id="full-plan-index">فهرس الخطة (اضغط للانتقال والفتح)</h3>
+                <ul>
+                    <li><a href="#plan-1" onclick="openChapter('plan-1')">أولًا: الملخص التنفيذي</a></li>
+                    <li><a href="#plan-2" onclick="openChapter('plan-2')">ثانيًا: مراجعة الوضع الحالي للتطبيق والموقع</a></li>
+                    <li><a href="#plan-3" onclick="openChapter('plan-3')">ثالثًا: دراسة السوق والمنافسين</a></li>
+                    <li><a href="#plan-4" onclick="openChapter('plan-4')">رابعًا: استراتيجية تسويق خدمات سلامتك</a></li>
+                    <li><a href="#plan-5" onclick="openChapter('plan-5')">خامسًا: الجمهور المستهدف</a></li>
+                    <li><a href="#plan-6" onclick="openChapter('plan-6')">سادسًا: رحلة المستخدم من الإعلان إلى الحجز</a></li>
+                    <li><a href="#plan-7" onclick="openChapter('plan-7')">سابعًا: مؤشرات قياس الأداء</a></li>
+                    <li><a href="#plan-8" onclick="openChapter('plan-8')">ثامنًا: استراتيجية الإعلانات وتوزيع الميزانية</a></li>
+                    <li><a href="#plan-9" onclick="openChapter('plan-9')">تاسعًا: سيناريوهات الميزانية والنتائج المتوقعة</a></li>
+                    <li><a href="#plan-10" onclick="openChapter('plan-10')">عاشرًا: الاستراتيجية الإبداعية والمحتوى</a></li>
+                    <li><a href="#plan-11" onclick="openChapter('plan-11')">الحادي عشر: تحسين ظهور التطبيق في المتاجر</a></li>
+                    <li><a href="#plan-12" onclick="openChapter('plan-12')">الثاني عشر: التتبع وقياس النتائج</a></li>
+                    <li><a href="#plan-13" onclick="openChapter('plan-13')">الثالث عشر: الاختبارات والتحسين المستمر</a></li>
+                    <li><a href="#plan-14" onclick="openChapter('plan-14')">الرابع عشر: إعادة الاستهداف والاحتفاظ بالعملاء</a></li>
+                    <li><a href="#plan-15" onclick="openChapter('plan-15')">الخامس عشر: استغلال قاعدة عملاء مجموعة الكرشي</a></li>
+                    <li><a href="#plan-16" onclick="openChapter('plan-16')">السادس عشر: متابعة الأداء والتقارير</a></li>
+                    <li><a href="#plan-17" onclick="openChapter('plan-17')">السابع عشر: الجاهزية التشغيلية قبل التوسع</a></li>
+                    <li><a href="#plan-18" onclick="openChapter('plan-18')">الثامن عشر: الجدول الزمني للتنفيذ</a></li>
+                    <li><a href="#plan-19" onclick="openChapter('plan-19')">التاسع عشر: المخاطر المحتملة وطريقة التعامل معها</a></li>
+                    <li><a href="#plan-20" onclick="openChapter('plan-20')">العشرون: المعلومات المطلوبة من الشركة قبل التنفيذ النهائي</a></li>
+                    <li><a href="#plan-21" onclick="openChapter('plan-21')">الحادي والعشرون: التوصية النهائية</a></li>
+                </ul>
+            <div id="plan-cards-grid" class="plan-cards-grid" aria-label="كروت فصول الخطة الكاملة"></div>
+
+            <div id="full-plan-list" class="hidden" aria-hidden="true">
+                <details id="plan-1" data-category="strategy" class="full-plan__chapter plan-acc" open>
+                    <summary><h3 id="plan-1-title">أولًا: الملخص التنفيذي (Executive Summary)</h3><i class="fa-solid fa-chevron-down acc-icon"></i></summary>
+                    <h4>1. مقدمة عن المشروع</h4>
+                    <p>يأتي تطبيق «سلامتك» كأحد المشروعات الرقمية التابعة لمجموعة الكرشي، ويستهدف تسهيل وصول العملاء إلى الخدمات الصحية من خلال منصة رقمية واحدة.</p>
+                    <p><strong>ومن خلال مراجعة الموقع الإلكتروني والتطبيق، يتضح أن سلامتك لا يقتصر على حجز مواعيد الأطباء داخل العيادات، بل يقدم مجموعة متنوعة من الخدمات، منها:</strong></p>
+                    <p>حجز الكشف داخل العيادات (In-Clinic Booking).</p>
+                    <p>الزيارات المنزلية (Home Visits).</p>
+                    <p>الاستشارات الطبية من خلال المكالمات الهاتفية (Phone Consultation).</p>
+                    <p>الاستشارات الطبية من خلال مكالمات الفيديو (Video Consultation).</p>
+                    <p>العيادات متعددة التخصصات (Polyclinics).</p>
+                    <p>دليل للمستشفيات والصيدليات والمعامل ومراكز الأشعة (Salamtak Guide).</p>
+                    <p>خدمات ومميزات إضافية داخل التطبيق، مثل متابعة الدور لحظيًا (Live Queue).</p>
+                    <p>وهذا التنوع يمنح التطبيق فرصة تسويقية أكبر من مجرد المنافسة في مجال حجز الأطباء؛ إذ يمكن تقديمه للجمهور باعتباره منصة تساعده على الوصول إلى مجموعة متنوعة من الخدمات الصحية.</p>
+                    <h4>2. الهدف الرئيسي من الخطة</h4>
+                    <p>الهدف ليس زيادة عدد تحميلات التطبيق فقط، وإنما تحويل هذه التحميلات إلى مستخدمين حقيقيين، ثم إلى عملاء يقومون بحجوزات فعلية ومؤكدة.</p>
+                    <p><strong>بمعنى أبسط:</strong></p>
+                    <p>نريد أن يعرف العميل سلامتك، ويحمّل التطبيق، ويسجل حسابًا، ويستخدم إحدى الخدمات، ثم يعود لاستخدام التطبيق مرة أخرى.</p>
+                    <p><strong>وسيكون أهم مؤشر لقياس نجاح الحملة هو:</strong></p>
+                    <p>تكلفة الحصول على أول حجز مؤكد (Cost Per First Confirmed Booking).</p>
+                    <p><strong>وتشمل أهداف الربع الأول:</strong></p>
+                    <p>زيادة الوعي بعلامة سلامتك التجارية.</p>
+                    <p>زيادة عدد تحميلات التطبيق.</p>
+                    <p>زيادة عدد الحسابات المسجلة.</p>
+                    <p>تحويل المستخدمين إلى عملاء لديهم حجوزات فعلية.</p>
+                    <p>الترويج لجميع الخدمات المتاحة، وليس حجز العيادات فقط.</p>
+                    <p>تحسين تجربة المستخدم داخل التطبيق.</p>
+                    <p>زيادة معدل عودة العملاء واستخدامهم للتطبيق.</p>
+                    <p>الوصول إلى تكلفة اكتساب مناسبة تسمح بالتوسع مستقبلًا.</p>
+                    <h4>3. الفكرة الأساسية للاستراتيجية</h4>
+                    <p><strong>ستعتمد الخطة على خمس مراحل مترابطة:</strong></p>
+                    <p>جذب العملاء (Acquisition): الوصول إلى مستخدمين جدد.</p>
+                    <p>تنشيط المستخدمين (Activation): تشجيعهم على التسجيل واستخدام التطبيق.</p>
+                    <p>تحقيق الحجوزات (Conversion): تحويل المستخدمين إلى عملاء فعليين.</p>
+                    <p>الاحتفاظ بالعملاء (Retention): تشجيعهم على العودة واستخدام الخدمات مرة أخرى.</p>
+                    <p>التوسع (Growth): زيادة الاستثمار في الخدمات والحملات التي تحقق أفضل النتائج.</p>
+                    <p>والفكرة الأساسية هنا أن كل جنيه يتم إنفاقه على الإعلانات يجب أن يكون له هدف واضح ونتيجة يمكن قياسها.</p>
+                </details>
+
+                <details id="plan-2" data-category="strategy" class="full-plan__chapter plan-acc">
+                    <summary><h3 id="plan-2-title">ثانيًا: مراجعة الوضع الحالي للتطبيق والموقع (Digital Presence Audit)</h3><i class="fa-solid fa-chevron-down acc-icon"></i></summary>
+                    <p>قبل البدء في ضخ ميزانية إعلانية كبيرة، من المهم مراجعة الوضع الحالي للتطبيق والموقع وصفحات التواصل الاجتماعي؛ لأن الإعلان الجيد وحده لا يكفي إذا كانت تجربة المستخدم أو طريقة عرض الخدمة لا تساعده على اتخاذ قرار التحميل والحجز.</p>
+                    <p>وبعد مراجعة الروابط المتاحة، تم رصد عدد من النقاط التي تحتاج إلى اهتمام.</p>
+                    <h4>1. مراجعة تطبيق Google Play</h4>
+                    <p>الصفحة: Salamtak App – Google Play</p>
+                    <p>الملاحظة الأولى: صور التطبيق تحتاج إلى تحديث</p>
+                    <p>من أبرز الملاحظات أن الصور المنشورة حاليًا على صفحة التطبيق تتضمن واجهات قديمة، ومن بينها شاشة حجز يظهر بها تقويم يحمل تاريخ نوفمبر 2023.</p>
+                    <p>وهذا قد يعطي المستخدم انطباعًا بأن التطبيق لم يحصل على تحديثات بصرية كافية، حتى لو كانت هناك تحسينات فعلية تمت داخل التطبيق.</p>
+                    <p><strong>التوصية:</strong></p>
+                    <p><strong>إعادة تصميم جميع صور التطبيق داخل Google Play، بحيث تعرض:</strong></p>
+                    <p>أحدث شكل للواجهة الرئيسية.</p>
+                    <p>طريقة البحث عن الأطباء.</p>
+                    <p>خطوات الحجز.</p>
+                    <p>الزيارات المنزلية.</p>
+                    <p>الاستشارات الهاتفية والفيديو.</p>
+                    <p>ميزة متابعة الدور (Live Queue).</p>
+                    <p>الخدمات الطبية الإضافية.</p>
+                    <p>ويجب أن تكون الصور حديثة وواضحة، وأن تشرح للمستخدم فائدة كل ميزة بدلًا من مجرد عرض لقطة شاشة.</p>
+                    <p>الملاحظة الثانية: وصف التطبيق لا يوضح جميع المميزات</p>
+                    <p>الوصف الحالي في Google Play يقدم تعريفًا عامًا بالتطبيق، لكنه لا يشرح بصورة كافية الخدمات المختلفة التي يمكن للمستخدم الاستفادة منها.</p>
+                    <p><strong>المستخدم الذي يدخل صفحة التطبيق يحتاج إلى إجابات واضحة:</strong></p>
+                    <p>ماذا يقدم لي التطبيق؟</p>
+                    <p>ما الخدمات التي يمكنني الحصول عليها؟</p>
+                    <p>كيف أستفيد منه؟</p>
+                    <p>ما الذي يميزه عن التطبيقات الأخرى؟</p>
+                    <p><strong>التوصية:</strong></p>
+                    <p>إعادة كتابة وصف التطبيق بالكامل، مع تقسيمه إلى خدمات واضحة، وشرح طريقة الاستفادة من كل خدمة، وإضافة كلمات بحث مناسبة تساعد على ظهور التطبيق في نتائج البحث.</p>
+                    <p>الملاحظة الثالثة: عدد التحميلات</p>
+                    <p>تعرض صفحة Google Play حاليًا رقم 1K+ Downloads.</p>
+                    <p>وهذا هو الرقم الظاهر على المتجر وقت المراجعة، وليس بالضرورة إجمالي عدد مرات التثبيت الفعلي داخل أنظمة الشركة.</p>
+                    <p><strong>التوصية:</strong></p>
+                    <p>العمل على زيادة عدد التحميلات، لكن مع الاهتمام بمعدل التسجيل والحجز؛ لأن زيادة التحميلات دون استخدام فعلي لا تحقق الهدف التجاري المطلوب.</p>
+                    <p>الملاحظة الرابعة: التطويرات الأخيرة غير مستغلة تسويقيًا بالشكل الكافي</p>
+                    <p><strong>توضح معلومات التحديثات على المتجر وجود تطويرات تمت على التطبيق، ومنها:</strong></p>
+                    <p>تحسين الدفع الإلكتروني.</p>
+                    <p>تحديث شاشة الترحيب والاختيار بين المريض والطبيب.</p>
+                    <p>تحسينات في تجربة الاستخدام.</p>
+                    <p>إصلاحات تقنية.</p>
+                    <p>تحسين ملفات الأطباء.</p>
+                    <p>إضافة ميزة متابعة الدور لحظيًا وفق تحديثات سابقة.</p>
+                    <p>وهذه نقاط يمكن تحويلها إلى محتوى إعلاني يوضح للجمهور أن التطبيق يتم تطويره وتحسينه باستمرار.</p>
+                    <p><strong>التوصية:</strong></p>
+                    <p>عدم الاكتفاء بذكر أن التطبيق تم تحديثه، بل تحويل كل ميزة جديدة إلى فيديو أو تصميم يوضح فائدتها للمستخدم.</p>
+                    <h4>2. مراجعة تطبيق App Store</h4>
+                    <p>الصفحة: Salamtak App – Apple App Store</p>
+                    <p>الملاحظة الأولى: التقييم الحالي</p>
+                    <p>يعرض المتجر تقييمًا قدره 3.7 من 5، بناءً على 6 تقييمات.</p>
+                    <p>العدد محدود، لذلك لا يمكن اعتباره حكمًا نهائيًا على تجربة جميع المستخدمين، لكنه مؤشر يستحق المتابعة.</p>
+                    <p>الملاحظة الثانية: ملاحظة متعلقة بالتسجيل</p>
+                    <p>توجد مراجعة منشورة بتاريخ 2 مارس 2024 تشير إلى صعوبة التسجيل وعدم استجابة التطبيق.</p>
+                    <p>لا يمكن الجزم بأن المشكلة ما زالت موجودة حاليًا، لكنها ملاحظة مهمة يجب عدم تجاهلها.</p>
+                    <p><strong>التوصية:</strong></p>
+                    <p><strong>إجراء اختبار فعلي لتجربة التسجيل من البداية إلى النهاية، ومراجعة:</strong></p>
+                    <p>سهولة إنشاء الحساب.</p>
+                    <p>سرعة استجابة التطبيق.</p>
+                    <p>خطوات إدخال البيانات.</p>
+                    <p>وصول أكواد التحقق إن وجدت.</p>
+                    <p>وضوح رسائل الخطأ.</p>
+                    <p>سهولة الانتقال من التسجيل إلى الحجز.</p>
+                    <p>كما يجب مراجعة تقييمات العملاء بشكل دوري، والتعامل مع الشكاوى بصورة احترافية.</p>
+                    <p>الملاحظة الثالثة: فرصة تحسين عرض التطبيق</p>
+                    <p>يجب توحيد الصور والرسائل التسويقية المستخدمة في Google Play وApp Store، بحيث يحصل المستخدم على نفس الانطباع عن التطبيق والخدمات والمميزات في كلا المتجرين.</p>
+                    <h4>3. مراجعة الموقع الإلكتروني</h4>
+                    <p>الموقع: Salamtak Official Website</p>
+                    <p><strong>الموقع يعرض مجموعة من الخدمات التي تمثل فرصة تسويقية مهمة، منها:</strong></p>
+                    <p>الحجز داخل العيادات.</p>
+                    <p>الزيارات المنزلية.</p>
+                    <p>الاستشارات الهاتفية.</p>
+                    <p>الاستشارات بالفيديو.</p>
+                    <p>العيادات متعددة التخصصات.</p>
+                    <p>دليل المستشفيات والصيدليات والمعامل ومراكز الأشعة.</p>
+                    <p>خدمات الدعم والتواصل عبر الرقم 17143.</p>
+                    <p>الملاحظة الأولى: توضيح الفرق بين الخدمات</p>
+                    <p>يجب توضيح الفرق بين الخدمة التي يمكن حجزها مباشرة والخدمة التي تظهر داخل دليل سلامتك فقط.</p>
+                    <p>فمثلًا، ظهور المعامل أو الصيدليات داخل الدليل لا يعني بالضرورة أن العميل يستطيع إتمام طلب أو حجز مباشر من خلال التطبيق.</p>
+                    <p><strong>التوصية:</strong></p>
+                    <p>توضيح طريقة استخدام كل خدمة، وإضافة زر واضح لاتخاذ الإجراء المناسب، سواء كان حجزًا أو طلبًا أو تواصلًا أو استعراضًا للمعلومات.</p>
+                    <p>الملاحظة الثانية: توحيد الرسائل التسويقية</p>
+                    <p>يجب أن تكون الرسالة الرئيسية للموقع والتطبيق والإعلانات متوافقة.</p>
+                    <p>بدلًا من تقديم التطبيق في بعض المواضع باعتباره تطبيقًا لحجز الأطباء فقط، وفي مواضع أخرى باعتباره منصة متعددة الخدمات، نحتاج إلى رسالة موحدة توضح الصورة الكاملة لسلامتك.</p>
+                    <p>الملاحظة الثالثة: الاستفادة من الموقع في الحملات الإعلانية</p>
+                    <p>يجب مراجعة صفحات الخدمات والتأكد من أنها تساعد المستخدم على اتخاذ قرار واضح.</p>
+                    <p>كما يُفضل إنشاء صفحات مخصصة (Landing Pages) للخدمات الرئيسية، بحيث يصل المستخدم من الإعلان إلى الصفحة المرتبطة بنفس الخدمة التي شاهد إعلانها.</p>
+                    <h4>4. مراجعة صفحات التواصل الاجتماعي</h4>
+                    <p>تم توفير روابط Facebook وInstagram، لكن لم أتمكن من الوصول إلى محتوى المنشورات والإعلانات وبيانات التفاعل بصورة تسمح بإصدار تقييم دقيق.</p>
+                    <p>لذلك، لا يصح اعتبار أي حكم على جودة المحتوى الحالي أو انتظام النشر نتيجة مؤكدة قبل مراجعة الحسابات مباشرة.</p>
+                    <p><strong>التوصية عند استكمال المراجعة:</strong></p>
+                    <p>تقييم شكل الهوية البصرية.</p>
+                    <p>مراجعة جودة التصميمات والفيديوهات.</p>
+                    <p>تحليل آخر المنشورات.</p>
+                    <p>مراجعة انتظام النشر.</p>
+                    <p>تقييم طريقة شرح الخدمات.</p>
+                    <p>مراجعة التعليقات والرسائل المتكررة.</p>
+                    <p>تحليل الإعلانات النشطة والسابقة.</p>
+                    <p>تحديد أنواع المحتوى التي تحقق أفضل تفاعل.</p>
+                    <h4>5. أهم التوصيات الناتجة عن المراجعة</h4>
+                    <p><strong>قبل زيادة الإنفاق الإعلاني، أوصي بتنفيذ مجموعة من التحسينات:</strong></p>
+                    <p>تحديث صور التطبيق في المتاجر بالكامل.</p>
+                    <p>إعادة كتابة وصف التطبيق بطريقة تسويقية واضحة.</p>
+                    <p>إبراز ميزة Live Queue في الصور والفيديوهات.</p>
+                    <p>اختبار عملية التسجيل والحجز من منظور المستخدم.</p>
+                    <p>مراجعة تقييمات العملاء وملاحظاتهم.</p>
+                    <p>توحيد الرسالة التسويقية بين الموقع والتطبيق والسوشيال ميديا.</p>
+                    <p>توضيح الخدمات المتاحة للحجز المباشر والخدمات التي تظهر كدليل فقط.</p>
+                    <p>تحسين صفحات الخدمات داخل الموقع.</p>
+                    <p>مراجعة جودة المحتوى والإعلانات على منصات التواصل.</p>
+                    <p>التأكد من أن تجربة المستخدم قادرة على استيعاب الزيارات الجديدة القادمة من الحملات.</p>
+                    <p>الهدف من هذه المرحلة: ألا ننفق ميزانية كبيرة لجذب مستخدمين جدد، ثم نخسر جزءًا منهم بسبب صور قديمة أو معلومات غير واضحة أو صعوبة في التسجيل والحجز.</p>
+                </details>
+
+                <details id="plan-3" data-category="market" class="full-plan__chapter plan-acc">
+                    <summary><h3 id="plan-3-title">ثالثًا: دراسة السوق والمنافسين (Market &amp; Competitor Analysis)</h3><i class="fa-solid fa-chevron-down acc-icon"></i></summary>
+                    <h4>1. حجم الفرصة في السوق المصري</h4>
+                    <p>يمثل السوق المصري فرصة جيدة لنمو الخدمات الصحية الرقمية، خاصة مع الانتشار الواسع للإنترنت والهواتف المحمولة ومنصات التواصل الاجتماعي.</p>
+                    <p><strong>وتتضمن بيانات البحث الأولية المستخدمة في الخطة المؤشرات التالية:</strong></p>
+                    <p>عدد السكان: نحو 119 مليون نسمة.</p>
+                    <p>مستخدمو الإنترنت: نحو 98.2 مليون.</p>
+                    <p>اتصالات الهاتف المحمول: نحو 121 مليون.</p>
+                    <p>هويات مستخدمي منصات التواصل: نحو 51.6 مليون.</p>
+                    <p><strong>ومن حيث المنصات، تتضمن التقديرات المستخدمة في البحث:</strong></p>
+                    <p>Facebook: نحو 51.6 مليون.</p>
+                    <p>TikTok (+18): نحو 48.8 مليون.</p>
+                    <p>YouTube: نحو 49.3 مليون.</p>
+                    <p>Instagram: نحو 21.7 مليون.</p>
+                    <p>Snapchat: نحو 20.6 مليون.</p>
+                    <p>هذه أرقام تخطيطية مأخوذة من البحث السوقي الأولي، ويجب تحديثها والتحقق من تاريخها ومصادرها قبل استخدامها كإحصاءات نهائية في العرض الرسمي.</p>
+                    <h4>2. المناطق المستهدفة</h4>
+                    <p><strong>سيكون التركيز في المرحلة الأولى على القاهرة الكبرى:</strong></p>
+                    <p>القاهرة.</p>
+                    <p>الجيزة.</p>
+                    <p>القليوبية.</p>
+                    <p>وذلك لاختبار حجم الطلب، ومعرفة تكلفة اكتساب العملاء، وقياس قدرة الشركة على تنفيذ الحجوزات في المناطق المستهدفة.</p>
+                    <p>أما الإسكندرية، فيُفضل أن تكون مرحلة توسع لاحقة بعد استقرار الأداء وتأكيد توافر الخدمات بها.</p>
+                    <h4>3. المنافسون</h4>
+                    <p><strong>من أبرز التطبيقات والمنصات التي يجب متابعتها:</strong></p>
+                    <p>Vezeeta.</p>
+                    <p>CliniDo.</p>
+                    <p>Dacktra.</p>
+                    <p>Ekshef.</p>
+                    <p>Tebora.</p>
+                    <p>Tbibi.</p>
+                    <p>Doctorom.</p>
+                    <p>ويجب عدم الاكتفاء بمقارنة أعداد التحميلات؛ لأن حجم المنافسة يتحدد أيضًا بطريقة عرض الخدمات وتجربة المستخدم والثقة والقدرة على تحويل الزيارات إلى حجوزات.</p>
+                    <h4>4. ماذا ندرس لدى المنافسين؟</h4>
+                    <p><strong>سيتم تحليل المنافسين من خلال خمسة محاور:</strong></p>
+                    <h4>أولًا: الإعلانات</h4>
+                    <p>ما الخدمات التي يركزون عليها؟</p>
+                    <p>ما الرسائل المستخدمة؟</p>
+                    <p>ما أنواع الفيديوهات والتصميمات؟</p>
+                    <p>هل يعتمدون على العروض أم شرح المميزات؟</p>
+                    <p>ما الدعوات التي يستخدمونها لاتخاذ إجراء؟</p>
+                    <h4>ثانيًا: المحتوى</h4>
+                    <p>طبيعة المنشورات.</p>
+                    <p>جودة الفيديوهات.</p>
+                    <p>طريقة تقديم الأطباء والخدمات.</p>
+                    <p>أسلوب بناء الثقة.</p>
+                    <p>الموضوعات الأكثر تفاعلًا.</p>
+                    <h4>ثالثًا: التطبيقات</h4>
+                    <p>سهولة التسجيل.</p>
+                    <p>سهولة البحث.</p>
+                    <p>خطوات الحجز.</p>
+                    <p>وضوح الأسعار والمواعيد.</p>
+                    <p>التقييمات والمراجعات.</p>
+                    <h4>رابعًا: العروض والخدمات</h4>
+                    <p>الخدمات الأكثر ظهورًا.</p>
+                    <p>العروض المتاحة.</p>
+                    <p>طرق تشجيع العميل على الحجز.</p>
+                    <p>الخدمات التي تميز كل منافس.</p>
+                    <h4>خامسًا: تجربة العميل</h4>
+                    <p>سهولة الوصول إلى الخدمة.</p>
+                    <p>سرعة إتمام الحجز.</p>
+                    <p>وضوح المعلومات.</p>
+                    <p>التعامل مع الشكاوى.</p>
+                    <p>تجربة ما بعد الحجز.</p>
+                    <p>والهدف من التحليل هو تحديد نقاط التميز التي يمكن أن يستفيد منها سلامتك، وليس تقليد الحملات الإعلانية للمنافسين.</p>
+                </details>
+
+                <details id="plan-4" data-category="market" class="full-plan__chapter plan-acc">
+                    <summary><h3 id="plan-4-title">رابعًا: استراتيجية تسويق خدمات سلامتك (Service Marketing Strategy)</h3><i class="fa-solid fa-chevron-down acc-icon"></i></summary>
+                    <p>أحد أهم أهداف الخطة هو عدم حصر الحملات في حجز العيادات فقط.</p>
+                    <p>فالتطبيق لديه مجموعة متنوعة من الخدمات، ويجب أن يحصل كل منها على الرسالة التسويقية المناسبة.</p>
+                    <h4>1. حجز العيادات والأطباء (Clinic Booking)</h4>
+                    <p>هذه الخدمة ستكون من أهم مصادر اكتساب العملاء في المرحلة الأولى.</p>
+                    <p><strong>طريقة التسويق:</strong></p>
+                    <p>فيديوهات توضح سهولة البحث عن الطبيب.</p>
+                    <p>محتوى يشرح خطوات الحجز.</p>
+                    <p>تصميمات للتخصصات الطبية المتاحة.</p>
+                    <p>إبراز تفاصيل الطبيب والمواعيد.</p>
+                    <p>حملات بحث تستهدف الأشخاص الذين يبحثون عن حجز طبي.</p>
+                    <p>الهدف: زيادة عدد الحجوزات المؤكدة داخل العيادات.</p>
+                    <h4>2. الزيارات المنزلية (Home Visits)</h4>
+                    <p>يتم تقديم الخدمة باعتبارها وسيلة للوصول إلى الرعاية الطبية داخل المنزل، وفق التخصصات والمناطق المتاحة.</p>
+                    <p><strong>طريقة التسويق:</strong></p>
+                    <p>فيديو يوضح خطوات طلب الزيارة.</p>
+                    <p>تصميم يشرح الخدمة.</p>
+                    <p>محتوى يبرز سهولة الوصول إلى الطبيب.</p>
+                    <p>حملات موجهة للمناطق التي تغطيها الخدمة.</p>
+                    <p>الهدف: زيادة طلبات الزيارات المنزلية المكتملة.</p>
+                    <h4>3. الاستشارات الهاتفية والفيديو (Online Consultations)</h4>
+                    <p>يتم توضيح إمكانية التواصل مع الأطباء من خلال المكالمات الهاتفية أو مكالمات الفيديو، وفق طبيعة الخدمة والحالات التي تسمح بها.</p>
+                    <p><strong>طريقة التسويق:</strong></p>
+                    <p>فيديو يشرح طريقة بدء الاستشارة.</p>
+                    <p>توضيح الفرق بين المكالمة الهاتفية والفيديو.</p>
+                    <p>عرض خطوات الحجز والتواصل.</p>
+                    <p>توضيح مواعيد التوافر.</p>
+                    <p>الهدف: زيادة استخدام الاستشارات عن بُعد.</p>
+                    <h4>4. العيادات متعددة التخصصات (Polyclinics)</h4>
+                    <p>يتم التركيز على سهولة الوصول إلى التخصصات والخدمات المتاحة داخل العيادات متعددة التخصصات.</p>
+                    <p><strong>طريقة التسويق:</strong></p>
+                    <p>محتوى تعريفي بالعيادات.</p>
+                    <p>عرض التخصصات المتاحة.</p>
+                    <p>التعريف بالأطباء.</p>
+                    <p>توضيح طريقة الحجز.</p>
+                    <p>الهدف: زيادة الوعي بالعيادات وزيادة الحجوزات.</p>
+                    <h4>5. المعامل والأشعة والصيدليات والمستشفيات</h4>
+                    <p>تظهر هذه الخدمات ضمن دليل سلامتك (Salamtak Guide).</p>
+                    <p>ويجب تحديد طبيعة كل خدمة قبل الإعلان عنها، وهل هي دليل للمعلومات فقط أم تتيح طلبًا أو حجزًا مباشرًا.</p>
+                    <p><strong>طريقة التسويق:</strong></p>
+                    <p>تصميمات تعريفية بالخدمة.</p>
+                    <p>محتوى يشرح كيفية الوصول إلى مقدم الخدمة.</p>
+                    <p>توضيح آلية التواصل أو الحجز إن كانت متاحة.</p>
+                    <p>حملات مخصصة للخدمات التي يمكن إتمامها مباشرة.</p>
+                    <p>الهدف: زيادة استخدام الدليل والخدمات المتاحة داخله، دون تقديم وعود بوظائف غير موجودة.</p>
+                    <h4>6. متابعة الدور (Live Queue)</h4>
+                    <p>هذه من المميزات التي تستحق اهتمامًا تسويقيًا خاصًا.</p>
+                    <p>فبدلًا من الاكتفاء بالإعلان عن وجود التطبيق، يمكن شرح ميزة عملية تساعد المستخدم على متابعة دوره بعد حجز موعد بالعيادة، وفق الوظائف المتاحة.</p>
+                    <p><strong>طريقة التسويق:</strong></p>
+                    <p>فيديو قصير يوضح طريقة عمل الميزة.</p>
+                    <p>تسجيل شاشة من التطبيق.</p>
+                    <p>تصميم يشرح خطوات الاستخدام.</p>
+                    <p>إدخال الميزة ضمن إعلانات حجز العيادات.</p>
+                    <p>الهدف: إبراز ميزة عملية تساعد على تمييز سلامتك عن التطبيقات التي تركز فقط على عملية الحجز.</p>
+                </details>
+
+                <details id="plan-5" data-category="market" class="full-plan__chapter plan-acc">
+                    <summary><h3 id="plan-5-title">خامسًا: الجمهور المستهدف (Target Audience)</h3><i class="fa-solid fa-chevron-down acc-icon"></i></summary>
+                    <p>سيبدأ الاستهداف من القاهرة الكبرى، مع تقسيم الجمهور إلى شرائح تساعدنا على تقديم الرسالة المناسبة لكل مجموعة.</p>
+                    <h4>الشريحة الأولى: الأسر والموظفون</h4>
+                    <p>تمثل هذه الشريحة أكبر حصة مبدئية من الجمهور المستهدف، وتضم الفئة العمرية من 25 إلى 44 عامًا.</p>
+                    <p>المنصات: Facebook وInstagram وGoogle.</p>
+                    <p>الرسالة: سهولة الوصول إلى الخدمات الطبية وتنظيم حجوزات الأسرة.</p>
+                    <p>التوزيع التخطيطي المقترح: 45%.</p>
+                    <h4>الشريحة الثانية: الأمهات والمسؤولون عن تنظيم احتياجات الأسرة</h4>
+                    <p>الفئة العمرية الأساسية من 25 إلى 40 عامًا.</p>
+                    <p>المنصات: Facebook وInstagram وTikTok.</p>
+                    <p>الرسالة: تسهيل تنظيم احتياجات الأسرة والوصول إلى الخدمات المتاحة.</p>
+                    <p>التوزيع التخطيطي المقترح: 25%.</p>
+                    <h4>الشريحة الثالثة: البالغون الباحثون عن سهولة الوصول إلى الخدمات</h4>
+                    <p>الفئة العمرية الأساسية من 45 إلى 60 عامًا.</p>
+                    <p>المنصات: Facebook وGoogle.</p>
+                    <p>الرسالة: سهولة البحث عن الخدمة ومعرفة تفاصيل المواعيد والحجز.</p>
+                    <p>التوزيع التخطيطي المقترح: 20%.</p>
+                    <p>ويكون الاستهداف وفق الخصائص العامة والسياق الجغرافي والديموغرافي، دون استنتاج حالات صحية شخصية أو استهداف الأشخاص بناءً على بيانات طبية حساسة.</p>
+                    <h4>الشريحة الرابعة: الإسكندرية</h4>
+                    <p>يتم تأجيل استهداف الإسكندرية على نطاق واسع لحين استقرار النتائج في القاهرة الكبرى والتأكد من توافر الخدمات.</p>
+                    <p>فرصة إضافية: عملاء مجموعة الكرشي الحاليون</p>
+                    <p>هذه الشريحة تستحق اهتمامًا خاصًا؛ لأن الوصول إلى شخص لديه تعامل سابق مع المجموعة قد يكون أقل تكلفة من اكتساب عميل جديد بالكامل.</p>
+                    <p><strong>يمكن تعريف العملاء بالتطبيق من خلال:</strong></p>
+                    <p>الموقع الإلكتروني.</p>
+                    <p>العيادات ونقاط التواصل.</p>
+                    <p>الرسائل النصية.</p>
+                    <p>WhatsApp عند وجود الموافقات اللازمة.</p>
+                    <p>أكواد QR.</p>
+                    <p>خدمة العملاء.</p>
+                    <p>ويجب قياس نتائج هذا المسار بصورة منفصلة عن الحملات المدفوعة.</p>
+                </details>
+
+                <details id="plan-6" data-category="ads" class="full-plan__chapter plan-acc">
+                    <summary><h3 id="plan-6-title">سادسًا: رحلة المستخدم من الإعلان إلى الحجز (Customer Journey)</h3><i class="fa-solid fa-chevron-down acc-icon"></i></summary>
+                    <p>لكي نفهم أين تنجح الحملات وأين نفقد العملاء، يجب متابعة رحلة المستخدم خطوة بخطوة.</p>
+                    <h4>المرحلة الأولى: مشاهدة الإعلان</h4>
+                    <p>يشاهد العميل إعلانًا يعرّفه بتطبيق سلامتك أو إحدى خدماته.</p>
+                    <p>نقيس هنا الوصول ومشاهدات الفيديو والتفاعل وتكلفة الوصول.</p>
+                    <h4>المرحلة الثانية: الاهتمام بالتطبيق</h4>
+                    <p>يضغط العميل على الإعلان أو يدخل إلى صفحة التطبيق لمعرفة المزيد.</p>
+                    <p>نقيس معدل النقر وزيارات الموقع والمتجر.</p>
+                    <h4>المرحلة الثالثة: تحميل التطبيق</h4>
+                    <p>يقوم المستخدم بتحميل التطبيق.</p>
+                    <p>نقيس عدد التحميلات وتكلفة التحميل.</p>
+                    <h4>المرحلة الرابعة: التسجيل</h4>
+                    <p>يفتح المستخدم التطبيق وينشئ حسابًا.</p>
+                    <p>نقيس عدد التسجيلات وتكلفة التسجيل ونسبة من أكملوا التسجيل.</p>
+                    <h4>المرحلة الخامسة: بدء الحجز</h4>
+                    <p>يبحث المستخدم عن الخدمة أو الطبيب ويبدأ عملية الحجز.</p>
+                    <p>نقيس عدد مرات بدء الحجز ونسبة إتمامه.</p>
+                    <h4>المرحلة السادسة: تأكيد الحجز</h4>
+                    <p>يتم تأكيد الحجز فعليًا داخل النظام.</p>
+                    <p>وهنا نصل إلى أهم نتيجة نريدها من الإعلانات.</p>
+                    <h4>المرحلة السابعة: العودة مرة أخرى</h4>
+                    <p>يستخدم العميل التطبيق مجددًا عند الحاجة إلى خدمة أخرى.</p>
+                    <p>نقيس عدد العملاء العائدين ومعدل تكرار الحجز.</p>
+                </details>
+
+                <details id="plan-7" data-category="ads" class="full-plan__chapter plan-acc">
+                    <summary><h3 id="plan-7-title">سابعًا: مؤشرات قياس الأداء (KPIs)</h3><i class="fa-solid fa-chevron-down acc-icon"></i></summary>
+                    <p>سنستخدم مجموعة من المؤشرات لفهم أداء الحملات، لكن الأهم هو معرفة معنى كل مؤشر وعلاقته بهدفنا.</p>
+                    <p>CPI – Cost Per Install: تكلفة تحميل التطبيق.</p>
+                    <p>CPR – Cost Per Registration: تكلفة تسجيل مستخدم جديد.</p>
+                    <p>CPA – Cost Per Acquisition: تكلفة اكتساب العميل أو الإجراء المطلوب.</p>
+                    <p>CPFBC – Cost Per First Booking Confirmed: تكلفة الحصول على أول حجز مؤكد.</p>
+                    <p>CTR – Click Through Rate: نسبة الأشخاص الذين ضغطوا على الإعلان بعد مشاهدته.</p>
+                    <p>CPM – Cost Per Thousand Impressions: تكلفة ألف ظهور.</p>
+                    <p>CPC – Cost Per Click: تكلفة النقرة.</p>
+                    <p>ROAS – Return on Ad Spend: العائد على الإنفاق الإعلاني.</p>
+                    <p>LTV – Lifetime Value: القيمة التي يحققها العميل خلال فترة تعامله مع التطبيق.</p>
+                    <p>Retention Rate: نسبة العملاء الذين يعودون لاستخدام التطبيق مرة أخرى.</p>
+                    <p>افتراضات الأداء الأولية</p>
+                    <p><strong>لأغراض التخطيط، سنستخدم افتراضات مبدئية تحتاج إلى اختبار فعلي:</strong></p>
+                    <p>تكلفة تحميل من Meta وTikTok: من 18 إلى 25 جنيهًا.</p>
+                    <p>تكلفة تحميل من Google: من 35 إلى 45 جنيهًا.</p>
+                    <p>التحويل من التحميل إلى التسجيل: نحو 18%.</p>
+                    <p>التحويل من التسجيل إلى أول حجز: نحو 30%.</p>
+                    <p>التحويل من التحميل إلى أول حجز عبر Meta: نحو 5.4%.</p>
+                    <p>التحويل من التحميل إلى أول حجز عبر Google: نحو 10%.</p>
+                    <p>التحويل من التحميل إلى أول حجز عبر TikTok: نحو 3.2%.</p>
+                    <p>معدل تكرار الحجز خلال 90 يومًا: من 25% إلى 35%.</p>
+                    <p>هذه ليست نتائج حالية للتطبيق، وإنما أرقام تخطيطية لبناء السيناريوهات، ويتم تعديلها بعد ظهور البيانات الفعلية.</p>
+                    <p>كيف نعرف أن العميل مربح؟</p>
+                    <p>هنا نحتاج إلى معرفة العمولة التي تحصل عليها الشركة من كل خدمة.</p>
+                    <p>فمثلًا، لا يمكن الحكم على تكلفة حجز قدرها 400 جنيه دون معرفة قيمة الإيراد الذي تحققه الشركة من هذا الحجز، وهل العميل سيكرر الاستخدام أم لا.</p>
+                    <p>لذلك يجب حساب ربحية كل خدمة بصورة مستقلة.</p>
+                </details>
+
+                <details id="plan-8" data-category="ads" class="full-plan__chapter plan-acc">
+                    <summary><h3 id="plan-8-title">ثامنًا: استراتيجية الإعلانات وتوزيع الميزانية (Media Buying Strategy)</h3><i class="fa-solid fa-chevron-down acc-icon"></i></summary>
+                    <h4>1. Meta Ads – Facebook &amp; Instagram</h4>
+                    <p>ستكون Meta القناة الأساسية لاكتساب المستخدمين في المرحلة الأولى.</p>
+                    <p><strong>وسيتم استخدامها من أجل:</strong></p>
+                    <p>الوصول إلى جمهور جديد.</p>
+                    <p>زيادة تحميلات التطبيق.</p>
+                    <p>زيادة التسجيلات.</p>
+                    <p>الترويج للخدمات المختلفة.</p>
+                    <p>إعادة استهداف الجمهور المؤهل.</p>
+                    <p>اختبار الأفكار الإعلانية.</p>
+                    <p>سيكون التركيز على الفيديوهات القصيرة وReels والتصميمات الثابتة.</p>
+                    <h4>2. Google Ads</h4>
+                    <p>سيتم استخدام Google للوصول إلى الأشخاص الذين يبحثون بالفعل عن الخدمات الطبية.</p>
+                    <p><strong>أمثلة على عمليات البحث:</strong></p>
+                    <p>حجز دكتور.</p>
+                    <p>حجز عيادة.</p>
+                    <p>دكتور بالقرب مني.</p>
+                    <p>استشارة طبيب أونلاين.</p>
+                    <p>زيارة طبيب منزلية.</p>
+                    <p>حجز موعد طبي.</p>
+                    <p><strong>وسيتم تقسيم الحملات إلى:</strong></p>
+                    <p>حملات بحث عن الخدمات.</p>
+                    <p>حملات بحث عن اسم سلامتك.</p>
+                    <p>حملات خاصة بالخدمات التي يظهر عليها طلب مناسب.</p>
+                    <h4>3. TikTok</h4>
+                    <p>سيتم التركيز في البداية على المحتوى العضوي من خلال نشر 8–10 فيديوهات شهريًا.</p>
+                    <p>والهدف هو اختبار الأفكار التي تحقق مشاهدة وتفاعلًا جيدًا، ثم دراسة تحويل أفضلها إلى إعلانات مدفوعة عند توافر الميزانية المناسبة.</p>
+                    <h4>4. Snapchat</h4>
+                    <p>لن يكون ضمن القنوات الأساسية في المرحلة الأولى، ويمكن اختباره مستقبلًا إذا أثبتت بيانات الجمهور وجود فرصة حقيقية.</p>
+                    <h4>5. توزيع الميزانية الشهرية</h4>
+                    <p>الميزانية الأساسية المقترحة هي 50,000 جنيه شهريًا.</p>
+                    <p><strong>يتم توزيعها كالتالي:</strong></p>
+                    <p>Meta Ads: 33,000 جنيه.</p>
+                    <p>Google Search: 12,000 جنيه.</p>
+                    <p>احتياطي للاختبارات والتوسع: 5,000 جنيه.</p>
+                    <p>أي أن الجزء الأكبر من الميزانية سيذهب إلى Meta، مع تخصيص ميزانية مناسبة لالتقاط الطلب المباشر من خلال Google، والاحتفاظ بجزء لاختبار فرص جديدة.</p>
+                    <p>توزيع ميزانية Meta</p>
+                    <p><strong>من إجمالي 33,000 جنيه شهريًا:</strong></p>
+                    <p>27,000 جنيه لحملات الوصول إلى جمهور جديد (Prospecting).</p>
+                    <p>6,000 جنيه لإعادة استهداف الجمهور المؤهل (Retargeting).</p>
+                    <p>ويتم تشغيل إعادة الاستهداف عندما يتوافر حجم جمهور كافٍ، حتى لا نقسم الميزانية على مجموعات صغيرة لا تحقق نتائج مناسبة.</p>
+                    <p>توزيع ميزانية Google</p>
+                    <p>9,000 جنيه لحملات البحث عن الخدمات.</p>
+                    <p>3,000 جنيه لحملات البحث عن اسم سلامتك.</p>
+                    <p>الاحتياطي</p>
+                    <p>يُستخدم عند ظهور فرصة تستحق زيادة الإنفاق، أو لاختبار محتوى أو خدمة أو قناة جديدة.</p>
+                    <p>ولا يشترط إنفاق هذا المبلغ بالكامل إذا لم توجد فرصة واضحة.</p>
+                </details>
+
+                <details id="plan-9" data-category="ads" class="full-plan__chapter plan-acc">
+                    <summary><h3 id="plan-9-title">تاسعًا: سيناريوهات الميزانية والنتائج المتوقعة (Budget Scenarios)</h3><i class="fa-solid fa-chevron-down acc-icon"></i></summary>
+                    <p>تم إعداد أربعة سيناريوهات لتوضيح الفرق بين الاستثمار المحدود والاستثمار المتوسط والتوسع الأكبر.</p>
+                    <p>الأرقام التالية توقعات حسابية مبنية على تكاليف اكتساب افتراضية، وليست ضمانًا لعدد الحجوزات.</p>
+                    <h4>السيناريو الأول: 50,000 جنيه شهريًا</h4>
+                    <p>إجمالي الاستثمار خلال الربع: 150,000 جنيه.</p>
+                    <p><strong>سيتم توزيع الميزانية خلال الربع كالتالي:</strong></p>
+                    <p>81,000 جنيه Meta لاستهداف جمهور جديد.</p>
+                    <p>15,000 جنيه Meta لإعادة الاستهداف.</p>
+                    <p>36,000 جنيه Google Search.</p>
+                    <p>18,000 جنيه احتياطي.</p>
+                    <p><strong>وفق افتراضات تكلفة الحجز، يمكن أن تحقق القنوات الموزع عليها الإنفاق نحو:</strong></p>
+                    <p>199 حجزًا من Meta Prospecting.</p>
+                    <p>60 حجزًا من Meta Retargeting.</p>
+                    <p>103 حجوزات من Google.</p>
+                    <p>الإجمالي التقديري: 362 حجزًا.</p>
+                    <p>وهذا التقدير لا يشمل حجوزات إضافية من الاحتياطي، لأن استخدامه لم يتم تحديده بعد.</p>
+                    <h4>السيناريو الثاني: 100,000 جنيه شهريًا</h4>
+                    <p>إجمالي الاستثمار خلال الربع: 300,000 جنيه.</p>
+                    <p><strong>يتم توزيع الميزانية على:</strong></p>
+                    <p>165,000 جنيه Meta لاستهداف جمهور جديد.</p>
+                    <p>30,000 جنيه Meta لإعادة الاستهداف.</p>
+                    <p>75,000 جنيه Google.</p>
+                    <p>30,000 جنيه TikTok.</p>
+                    <p><strong>النتيجة التقديرية:</strong></p>
+                    <p>404 حجوزات من Meta Prospecting.</p>
+                    <p>120 حجزًا من Meta Retargeting.</p>
+                    <p>214 حجزًا من Google.</p>
+                    <p>64 حجزًا من TikTok.</p>
+                    <p>الإجمالي التقديري: 802 حجز.</p>
+                    <h4>السيناريو الثالث: 200,000 جنيه شهريًا</h4>
+                    <p>إجمالي الاستثمار خلال الربع: 600,000 جنيه.</p>
+                    <p><strong>يتم توزيع الميزانية على:</strong></p>
+                    <p>229,500 جنيه Meta Prospecting.</p>
+                    <p>40,500 جنيه Meta Retargeting.</p>
+                    <p>90,000 جنيه Google.</p>
+                    <p>240,000 جنيه TikTok.</p>
+                    <p>الإجمالي التقديري: نحو 1,493 حجزًا.</p>
+                    <h4>السيناريو الرابع: 300,000 جنيه شهريًا</h4>
+                    <p>إجمالي الاستثمار خلال الربع: 900,000 جنيه.</p>
+                    <p><strong>يتم توزيع الميزانية على:</strong></p>
+                    <p>382,500 جنيه Meta Prospecting.</p>
+                    <p>67,500 جنيه Meta Retargeting.</p>
+                    <p>198,000 جنيه Google.</p>
+                    <p>252,000 جنيه TikTok.</p>
+                    <p>الإجمالي التقديري: نحو 2,311 حجزًا.</p>
+                    <p>كيف يتم حساب هذه التوقعات؟</p>
+                    <p><strong>تم استخدام متوسطات تكلفة حجز افتراضية:</strong></p>
+                    <p>Meta Prospecting: 408 جنيهات.</p>
+                    <p>Meta Retargeting: 250 جنيهًا.</p>
+                    <p>Google: 350 جنيهًا.</p>
+                    <p>TikTok: 469 جنيهًا.</p>
+                    <p>على سبيل المثال، إذا أنفقنا 81,000 جنيه على Meta Prospecting، وكان متوسط تكلفة الحجز 408 جنيهات، فإن التوقع يكون حوالي 199 حجزًا.</p>
+                    <p>لكن هذه التكاليف قد ترتفع أو تنخفض حسب المنافسة وجودة المحتوى وحجم الجمهور وتجربة التطبيق.</p>
+                    <p>التوصية: البدء بالسيناريو الأول، ثم زيادة الميزانية بناءً على الحجوزات الفعلية وربحية الخدمات، وليس لمجرد زيادة عدد التحميلات.</p>
+                </details>
+
+                <details id="plan-10" data-category="creative" class="full-plan__chapter plan-acc">
+                    <summary><h3 id="plan-10-title">عاشرًا: الاستراتيجية الإبداعية والمحتوى (Creative Strategy)</h3><i class="fa-solid fa-chevron-down acc-icon"></i></summary>
+                    <p>المحتوى هو الوسيلة التي سنشرح بها قيمة التطبيق للجمهور، ولذلك يجب أن يكون متنوعًا وواضحًا ومبنيًا على مميزات حقيقية.</p>
+                    <h4>1. المحاور الرئيسية للمحتوى</h4>
+                    <p>المحور الأول: شرح التطبيق</p>
+                    <p>فيديوهات توضح طريقة استخدام التطبيق من البداية إلى إتمام الحجز.</p>
+                    <p>المحور الثاني: شرح الخدمات</p>
+                    <p>تقديم كل خدمة بشكل مستقل، مع توضيح طريقة الاستفادة منها.</p>
+                    <p>المحور الثالث: إبراز المميزات</p>
+                    <p>التركيز على مميزات مثل Live Queue وسهولة الحجز والاستشارات عن بُعد.</p>
+                    <p>المحور الرابع: بناء الثقة</p>
+                    <p>التعريف بالأطباء والخدمات، ونشر تجارب العملاء الحقيقية بعد الحصول على الموافقات.</p>
+                    <p>المحور الخامس: المشكلة والحل</p>
+                    <p>عرض موقف شائع يواجه المستخدم، ثم شرح كيف يمكن للتطبيق تسهيل الوصول إلى الخدمة.</p>
+                    <p>المحور السادس: المحتوى التوعوي</p>
+                    <p>تقديم معلومات صحية عامة وموثوقة، مع تجنب تقديم تشخيصات أو ادعاءات طبية غير مثبتة.</p>
+                    <h4>2. أفكار الفيديوهات الإعلانية</h4>
+                    <p>فيديو تعريفي بالتطبيق مدته 15 ثانية.</p>
+                    <p>فيديو يشرح طريقة الحجز.</p>
+                    <p>فيديو خاص بميزة Live Queue.</p>
+                    <p>فيديو للزيارات المنزلية.</p>
+                    <p>فيديو للاستشارات أونلاين.</p>
+                    <p>فيديو للتعريف بالأطباء والتخصصات.</p>
+                    <p>فيديو تجربة عميل حقيقية بموافقة مكتوبة.</p>
+                    <p>فيديو يوضح المشكلة والحل.</p>
+                    <p>فيديو يستعرض الخدمات المختلفة داخل التطبيق.</p>
+                    <h4>3. حجم المحتوى الشهري</h4>
+                    <p>4–6 أفكار إعلانية جديدة أو نسخ إبداعية للحملات المدفوعة.</p>
+                    <p>8–10 فيديوهات قصيرة لـTikTok.</p>
+                    <p>8–10 تصميمات ثابتة.</p>
+                    <p>محتوى دوري للقصص والمنشورات.</p>
+                    <h4>4. مواصفات المحتوى</h4>
+                    <p>استخدام اللهجة المصرية.</p>
+                    <p>إضافة ترجمة واضحة للفيديوهات.</p>
+                    <p>مقاس 9:16 للفيديوهات الرأسية.</p>
+                    <p>تجهيز مقاسات 4:5 و1:1 عند الحاجة.</p>
+                    <p>بداية قوية تجذب الانتباه خلال أول ثانيتين.</p>
+                    <p>فكرة واحدة واضحة في كل إعلان.</p>
+                    <p>دعوة مباشرة لاتخاذ إجراء (CTA).</p>
+                    <p>استخدام واجهة التطبيق الحقيقية.</p>
+                    <p>ويجب تجنب الإيحاء بأن الإعلان يعرف الحالة الصحية الشخصية للمشاهد، أو تقديم وعود بنتائج علاجية مضمونة.</p>
+                </details>
+
+                <details id="plan-11" data-category="creative" class="full-plan__chapter plan-acc">
+                    <summary><h3 id="plan-11-title">الحادي عشر: تحسين ظهور التطبيق في المتاجر (ASO)</h3><i class="fa-solid fa-chevron-down acc-icon"></i></summary>
+                    <p>تحسين صفحة التطبيق في Google Play وApp Store مهم جدًا؛ لأن المستخدم الذي يصل إلى صفحة التطبيق يجب أن يجد معلومات وصورًا تشجعه على التحميل.</p>
+                    <p><strong>وسيتم العمل على:</strong></p>
+                    <p>تحديث صور التطبيق.</p>
+                    <p>كتابة وصف واضح ومقنع.</p>
+                    <p>توضيح جميع الخدمات المتاحة.</p>
+                    <p>إبراز ميزة Live Queue.</p>
+                    <p>تحسين ترتيب الصور داخل المتجر.</p>
+                    <p>إضافة كلمات بحث مناسبة.</p>
+                    <p>متابعة التقييمات والمراجعات.</p>
+                    <p>تحسين معدل تحويل زيارات المتجر إلى تحميلات.</p>
+                    <p>ويجب أن تكون صفحة التطبيق متوافقة مع الإعلانات؛ فإذا شاهد المستخدم إعلانًا عن الزيارات المنزلية مثلًا، فمن الأفضل أن يجد هذه الخدمة واضحة عند دخوله إلى صفحة التطبيق.</p>
+                </details>
+
+                <details id="plan-12" data-category="creative" class="full-plan__chapter plan-acc">
+                    <summary><h3 id="plan-12-title">الثاني عشر: التتبع وقياس النتائج (Tracking &amp; Attribution)</h3><i class="fa-solid fa-chevron-down acc-icon"></i></summary>
+                    <p>لكي نعرف أي إعلان يحقق حجوزات فعلية، يجب تجهيز نظام تتبع مناسب.</p>
+                    <p><strong>الأدوات المقترحة:</strong></p>
+                    <p>Firebase Analytics.</p>
+                    <p>Google Analytics 4.</p>
+                    <p>AppsFlyer أو Adjust عند الحاجة.</p>
+                    <p>أدوات قياس التحويلات المناسبة للمنصات الإعلانية.</p>
+                    <p>ما الذي نحتاج إلى قياسه؟</p>
+                    <p><strong>نحتاج إلى معرفة عدد المستخدمين الذين:</strong></p>
+                    <p>حمّلوا التطبيق.</p>
+                    <p>سجلوا حسابًا.</p>
+                    <p>بحثوا عن طبيب.</p>
+                    <p>شاهدوا ملف طبيب.</p>
+                    <p>بدأوا عملية الحجز.</p>
+                    <p>أكملوا الحجز.</p>
+                    <p>قاموا بأول حجز.</p>
+                    <p>عادوا لإجراء حجز جديد.</p>
+                    <p>بهذه الطريقة نستطيع معرفة المرحلة التي يفقد فيها التطبيق المستخدمين.</p>
+                    <p>نقطة مهمة جدًا: خصوصية البيانات</p>
+                    <p>لأن التطبيق يعمل في المجال الطبي، يجب مراجعة جميع أدوات التتبع قبل إرسال أي بيانات إلى منصات الإعلان.</p>
+                    <p>ويجب عدم مشاركة بيانات المرضى أو الحالات الصحية أو تفاصيل الحجوزات الطبية المرتبطة بأفراد.</p>
+                    <p>كما يجب مراجعة أسماء الأحداث والبيانات المصاحبة لها، والحصول على الموافقات القانونية والفنية المناسبة.</p>
+                    <p>ويمكن الاحتفاظ بتفاصيل التحليل داخل أنظمة الشركة بصورة آمنة، واستخدام تقارير مجمعة لقياس أداء الحملات.</p>
+                </details>
+
+                <details id="plan-13" data-category="creative" class="full-plan__chapter plan-acc">
+                    <summary><h3 id="plan-13-title">الثالث عشر: الاختبارات والتحسين المستمر (Testing &amp; Optimization)</h3><i class="fa-solid fa-chevron-down acc-icon"></i></summary>
+                    <p>لن نعتمد على إطلاق حملة واحدة وتركها تعمل طوال الشهر؛ بل سيتم اختبار أكثر من فكرة ومراجعة النتائج باستمرار.</p>
+                    <p>الاختبارات المقترحة</p>
+                    <p>1. اختبار المحتوى: مقارنة فيديو شرح التطبيق بفيديو المشكلة والحل وفيديو المميزات.</p>
+                    <p>2. اختبار الجمهور: مقارنة الجمهور الواسع بشرائح مختلفة مناسبة.</p>
+                    <p>3. اختبار الرسائل: مقارنة الإعلان العام عن سلامتك بإعلانات مخصصة لكل خدمة.</p>
+                    <p>4. اختبار صفحة المتجر: معرفة تأثير الصور والوصف الجديد على التحميلات.</p>
+                    <p>5. اختبار رحلة الحجز: تحديد المرحلة التي يتوقف عندها المستخدم.</p>
+                    <p>6. اختبار إعادة الاستهداف: قياس إمكانية تحويل الجمهور المؤهل إلى مستخدمين يكملون الحجز.</p>
+                    <p>طريقة اتخاذ القرار</p>
+                    <p>لن يتم إيقاف أو زيادة ميزانية أي حملة بناءً على يوم واحد أو عدد قليل من النتائج.</p>
+                    <p><strong>سيتم النظر إلى:</strong></p>
+                    <p>حجم البيانات.</p>
+                    <p>عدد الحجوزات.</p>
+                    <p>تكلفة الحجز.</p>
+                    <p>جودة العملاء.</p>
+                    <p>مدة التحويل.</p>
+                    <p>قدرة الخدمة على استقبال الطلبات.</p>
+                    <p>والهدف هو أن تكون كل تجربة إعلانية سببًا في تحسين التجربة التالية.</p>
+                </details>
+
+                <details id="plan-14" data-category="execution" class="full-plan__chapter plan-acc">
+                    <summary><h3 id="plan-14-title">الرابع عشر: إعادة الاستهداف والاحتفاظ بالعملاء (Retargeting &amp; Retention)</h3><i class="fa-solid fa-chevron-down acc-icon"></i></summary>
+                    <p>بعد اكتساب العميل، يجب العمل على تشجيعه على العودة إلى التطبيق.</p>
+                    <p><strong>يمكن تنفيذ ذلك من خلال:</strong></p>
+                    <p>محتوى يشرح الخدمات الأخرى.</p>
+                    <p>التذكير بالمميزات المتاحة.</p>
+                    <p>رسائل تعريفية مناسبة.</p>
+                    <p>تحسين تجربة المستخدم.</p>
+                    <p>طلب التقييم بعد إتمام الخدمة.</p>
+                    <p>برامج إحالة أو ولاء عند ثبوت جدواها.</p>
+                    <p>كما يمكن إعادة استهداف الجمهور المؤهل الذي تفاعل مع المحتوى أو لم يكمل التسجيل أو الحجز، وفق سياسات الخصوصية وموافقات المستخدمين.</p>
+                    <p><strong>المؤشرات التي سنراقبها:</strong></p>
+                    <p>نسبة العملاء العائدين خلال 30 يومًا.</p>
+                    <p>نسبة العملاء العائدين خلال 60 يومًا.</p>
+                    <p>نسبة العملاء العائدين خلال 90 يومًا.</p>
+                    <p>عدد الحجوزات المتكررة.</p>
+                    <p>الإيرادات الناتجة عن العملاء العائدين.</p>
+                </details>
+
+                <details id="plan-15" data-category="execution" class="full-plan__chapter plan-acc">
+                    <summary><h3 id="plan-15-title">الخامس عشر: استغلال قاعدة عملاء مجموعة الكرشي</h3><i class="fa-solid fa-chevron-down acc-icon"></i></summary>
+                    <p>هذه من أهم الفرص التي يمكن أن تساعد سلامتك على النمو بتكلفة أقل.</p>
+                    <p>فبدلًا من إنفاق كامل الميزانية للوصول إلى أشخاص لا يعرفون العلامة التجارية، يمكن تعريف العملاء الحاليين للمجموعة بالتطبيق.</p>
+                    <p><strong>ومن أمثلة ذلك:</strong></p>
+                    <p>وضع QR Code داخل العيادات.</p>
+                    <p>تعريف العملاء بالتطبيق أثناء التواصل معهم.</p>
+                    <p>إضافة رابط التطبيق إلى الموقع.</p>
+                    <p>استخدام رسائل SMS وWhatsApp بموافقة العملاء.</p>
+                    <p>توضيح خطوات استخدام التطبيق من خلال خدمة العملاء.</p>
+                    <p>إضافة معلومات التطبيق إلى المواد التعريفية المناسبة.</p>
+                    <p>ويجب قياس عدد التحميلات والحجوزات الناتجة عن هذا المسار بصورة مستقلة، لمعرفة حجم مساهمته في النمو.</p>
+                </details>
+
+                <details id="plan-16" data-category="execution" class="full-plan__chapter plan-acc">
+                    <summary><h3 id="plan-16-title">السادس عشر: متابعة الأداء والتقارير (Performance Reporting)</h3><i class="fa-solid fa-chevron-down acc-icon"></i></summary>
+                    <p>سيتم الاعتماد على تقارير أسبوعية وشهرية تساعد على معرفة ما يحدث داخل الحملات واتخاذ القرارات المناسبة.</p>
+                    <p>التقرير الأسبوعي</p>
+                    <p><strong>سيعرض بصورة مبسطة:</strong></p>
+                    <p>إجمالي الإنفاق الإعلاني.</p>
+                    <p>عدد تحميلات التطبيق.</p>
+                    <p>تكلفة التحميل.</p>
+                    <p>عدد التسجيلات.</p>
+                    <p>تكلفة التسجيل.</p>
+                    <p>عدد الحجوزات المؤكدة.</p>
+                    <p>تكلفة الحجز.</p>
+                    <p>أفضل الإعلانات أداءً.</p>
+                    <p>الحملات التي تحتاج إلى تحسين.</p>
+                    <p>التوصيات الخاصة بالأسبوع التالي.</p>
+                    <p>التقرير الشهري للإدارة</p>
+                    <p><strong>سيجيب عن الأسئلة الأساسية:</strong></p>
+                    <p>كم أنفقنا؟</p>
+                    <p>كم مستخدمًا جديدًا وصل إلى التطبيق؟</p>
+                    <p>كم مستخدمًا سجل حسابًا؟</p>
+                    <p>كم حجزًا مؤكدًا تحقق؟</p>
+                    <p>ما تكلفة الحصول على الحجز؟</p>
+                    <p>ما الخدمات الأفضل أداءً؟</p>
+                    <p>ما الذي يجب تطويره في الشهر التالي؟</p>
+                    <p>وسيتم لاحقًا تجهيز لوحة متابعة أداء (Performance Dashboard) تعرض النتائج بصورة سهلة وواضحة بدلًا من الاعتماد على تقارير طويلة ومعقدة.</p>
+                </details>
+
+                <details id="plan-17" data-category="execution" class="full-plan__chapter plan-acc">
+                    <summary><h3 id="plan-17-title">السابع عشر: الجاهزية التشغيلية قبل التوسع (Operational Readiness)</h3><i class="fa-solid fa-chevron-down acc-icon"></i></summary>
+                    <p>من المهم التأكد من قدرة الشركة على استقبال الطلبات وتنفيذ الخدمات قبل زيادة الميزانية الإعلانية.</p>
+                    <p><strong>يجب مراجعة النقاط التالية:</strong></p>
+                    <p>توافر الخدمات: ما الخدمات المتاحة بالفعل؟ وما الخدمات التي ما زالت تحت التطوير؟</p>
+                    <p>التغطية الجغرافية: ما المناطق التي يمكن تقديم الخدمات بها؟ وهل الزيارات المنزلية متاحة في جميع المناطق المستهدفة؟</p>
+                    <p>الحجوزات: هل المواعيد محدثة؟ وهل يتم تأكيد الحجز بصورة صحيحة؟</p>
+                    <p>خدمة العملاء: هل يوجد فريق قادر على التعامل مع الاستفسارات والشكاوى؟</p>
+                    <p>الدفع والإلغاء: هل خطوات الدفع واضحة؟ وما سياسة الإلغاء والاسترداد؟</p>
+                    <p>القدرة الاستيعابية: هل يوجد عدد كافٍ من الأطباء ومقدمي الخدمات لاستقبال زيادة الطلب؟</p>
+                    <p>والهدف هو ألا نحقق نتائج إعلانية جيدة على الورق، بينما يواجه العملاء صعوبة في الحصول على الخدمة.</p>
+                </details>
+
+                <details id="plan-18" data-category="execution" class="full-plan__chapter plan-acc">
+                    <summary><h3 id="plan-18-title">الثامن عشر: الجدول الزمني للتنفيذ (Q1 2027 Roadmap)</h3><i class="fa-solid fa-chevron-down acc-icon"></i></summary>
+                    <h4>المرحلة الأولى: التجهيز</h4>
+                    <p>1 يناير – 14 يناير</p>
+                    <p><strong>سيتم خلالها:</strong></p>
+                    <p>مراجعة التطبيق والموقع.</p>
+                    <p>تحديث صور وصفحات المتاجر.</p>
+                    <p>اختبار التسجيل والحجز.</p>
+                    <p>تحديد الخدمات المتاحة.</p>
+                    <p>تجهيز أدوات القياس والتتبع.</p>
+                    <p>تجهيز الحسابات الإعلانية.</p>
+                    <p>إنتاج المحتوى الأول.</p>
+                    <p>إعداد لوحة متابعة الأداء.</p>
+                    <p>يمكن استخدام ميزانية تجريبية من 15,000 إلى 20,000 جنيه خلال فترة التجهيز، على أن تكون جزءًا من ميزانية يناير وليست مبلغًا إضافيًا عليها.</p>
+                    <h4>المرحلة الثانية: الإطلاق واكتساب العملاء</h4>
+                    <p>15 يناير – 7 فبراير</p>
+                    <p><strong>سيتم خلالها:</strong></p>
+                    <p>إطلاق حملات Meta.</p>
+                    <p>تشغيل Google Search.</p>
+                    <p>اختبار الجمهور والمحتوى.</p>
+                    <p>قياس تكلفة التحميل والتسجيل.</p>
+                    <p>متابعة الحجوزات المؤكدة.</p>
+                    <p>تحديد أفضل الخدمات أداءً.</p>
+                    <h4>المرحلة الثالثة: حملات رمضان</h4>
+                    <p>8 فبراير – 7 مارس – مواعيد مبدئية</p>
+                    <p><strong>سيتم خلالها:</strong></p>
+                    <p>تطوير المحتوى بما يناسب الشهر.</p>
+                    <p>التركيز على سهولة الوصول للخدمات.</p>
+                    <p>مراجعة تكاليف الإعلانات.</p>
+                    <p>متابعة أداء الحملات.</p>
+                    <p>الحفاظ على كفاءة الميزانية.</p>
+                    <p>التأكد من جاهزية الخدمات لاستقبال الطلبات.</p>
+                    <p>ويتم تأكيد التواريخ وفق التقويم الرسمي ورؤية الهلال.</p>
+                    <h4>المرحلة الرابعة: ما بعد العيد والتوسع</h4>
+                    <p>8 مارس – 31 مارس</p>
+                    <p><strong>سيتم خلالها:</strong></p>
+                    <p>مراجعة نتائج الحملات السابقة.</p>
+                    <p>زيادة الإنفاق على الحملات الناجحة.</p>
+                    <p>تحسين الحملات ذات التكلفة المرتفعة.</p>
+                    <p>التوسع في الخدمات الأفضل أداءً.</p>
+                    <p>تطوير محتوى إعلاني جديد.</p>
+                    <p>قياس معدل تكرار الحجز.</p>
+                    <p>إعداد تصور الربع الثاني.</p>
+                </details>
+
+                <details id="plan-19" data-category="execution" class="full-plan__chapter plan-acc">
+                    <summary><h3 id="plan-19-title">التاسع عشر: المخاطر المحتملة وطريقة التعامل معها (Risk Management)</h3><i class="fa-solid fa-chevron-down acc-icon"></i></summary>
+                    <p><strong>هناك مجموعة من التحديات التي يجب وضعها في الاعتبار:</strong></p>
+                    <p>ضعف التحويل داخل المتجر: تتم معالجته من خلال تحديث الصور والوصف وتحسين صفحة التطبيق.</p>
+                    <p>صعوبة التسجيل أو الحجز: تتم مراجعة تجربة المستخدم واختبار خطوات التسجيل والحجز.</p>
+                    <p>ارتفاع تكلفة الإعلانات: تتم مراجعة الجمهور والمحتوى والقنوات وتوزيع الميزانية.</p>
+                    <p>عدم توافر بعض الخدمات: يتم إيقاف الترويج للخدمة في المناطق غير المغطاة حتى تصبح جاهزة.</p>
+                    <p>ضعف تكرار الاستخدام: تتم مراجعة تجربة العملاء وتطوير وسائل الاحتفاظ بهم.</p>
+                    <p>ضعف التتبع: تتم مراجعة نظام القياس قبل زيادة الإنفاق.</p>
+                    <p>المنافسة القوية: تتم معالجة ذلك من خلال إبراز مميزات سلامتك وتطوير طريقة تقديم الخدمات.</p>
+                    <p>مخاطر الخصوصية: تتم مراجعة البيانات والأدوات المستخدمة قبل تفعيل أي مشاركة مع منصات الإعلان.</p>
+                    <p>ارتفاع الإلغاءات وعدم الحضور: تتم متابعة الحجوزات المكتملة وليس الحجوزات التي تم إنشاؤها فقط.</p>
+                </details>
+
+                <details id="plan-20" data-category="execution" class="full-plan__chapter plan-acc">
+                    <summary><h3 id="plan-20-title">العشرون: المعلومات المطلوبة من الشركة قبل التنفيذ النهائي</h3><i class="fa-solid fa-chevron-down acc-icon"></i></summary>
+                    <p><strong>حتى تتحول الخطة من تصور استراتيجي إلى خطة تنفيذية دقيقة، نحتاج إلى تأكيد مجموعة من المعلومات:</strong></p>
+                    <p>معلومات التطبيق والخدمات</p>
+                    <p>ما الخدمات المتاحة بالكامل حاليًا؟</p>
+                    <p>ما الخدمات التي ما زالت تحت التطوير؟</p>
+                    <p>هل يمكن حجز المعامل والأشعة والصيدليات مباشرة؟</p>
+                    <p>ما المناطق التي تغطيها الزيارات المنزلية؟</p>
+                    <p>ما مواعيد الاستشارات أونلاين؟</p>
+                    <p>هل جميع التخصصات متاحة للحجز؟</p>
+                    <h4>المعلومات التجارية</h4>
+                    <p>ما العمولة التي تحصل عليها الشركة من كل خدمة؟</p>
+                    <p>هل العمولة مبلغ ثابت أم نسبة؟</p>
+                    <p>من يتحمل العمولة؟</p>
+                    <p>ما متوسط قيمة الحجز؟</p>
+                    <p>ما الخدمة الأعلى تحقيقًا للإيرادات؟</p>
+                    <p>هل توجد عروض أو باقات حالية؟</p>
+                    <p>بيانات العملاء والحجوزات</p>
+                    <p>كم عدد الحجوزات خلال آخر ثلاثة أشهر؟</p>
+                    <p>ما نسبة الحجوزات التي يتم إلغاؤها؟</p>
+                    <p>ما نسبة العملاء الذين يكررون الحجز؟</p>
+                    <p>ما حجم قاعدة العملاء الحالية للمجموعة؟</p>
+                    <p>ما وسائل التواصل المتاحة للعملاء بموافقات مناسبة؟</p>
+                    <h4>المعلومات التقنية</h4>
+                    <p>هل توجد أدوات تحليل وتتبّع مثبتة داخل التطبيق؟</p>
+                    <p>هل يمكن قياس الحجز المؤكد؟</p>
+                    <p>هل تتم عملية الحجز داخل التطبيق أم الموقع؟</p>
+                    <p>هل توجد إمكانية لربط بيانات الحملات بنتائج الحجوزات؟</p>
+                    <h4>المعلومات التسويقية والتشغيلية</h4>
+                    <p>ما الميزانية الإعلانية المعتمدة؟</p>
+                    <p>هل الحسابات الإعلانية جاهزة؟</p>
+                    <p>هل توجد موافقات لاستخدام محتوى الأطباء والعملاء؟</p>
+                    <p>كيف تعمل خدمة العملاء؟</p>
+                    <p>هل الدفع والإلغاء والاسترداد جاهزون؟</p>
+                    <p>هل تستطيع الشركة استقبال زيادة كبيرة في عدد الحجوزات؟</p>
+                    <p>هذه المعلومات ستساعد على تحويل التوقعات إلى أهداف واقعية، وتحديد الخدمات التي تستحق أكبر استثمار إعلاني.</p>
+                </details>
+
+                <details id="plan-21" data-category="execution" class="full-plan__chapter plan-acc">
+                    <summary><h3 id="plan-21-title">الحادي والعشرون: التوصية النهائية (Final Recommendation)</h3><i class="fa-solid fa-chevron-down acc-icon"></i></summary>
+                    <p>من خلال دراسة المشروع ومراجعة الخدمات والموقع والتطبيق، فإن الفرصة الأساسية أمام سلامتك هي بناء علامة تجارية واضحة في مجال الوصول إلى الخدمات الصحية الرقمية، مع الاستفادة من تنوع الخدمات والبنية الحالية لمجموعة الكرشي.</p>
+                    <p>لكن البداية الصحيحة لا تكون بزيادة الإنفاق الإعلاني مباشرة.</p>
+                    <p>الأفضل هو البدء بتحسين تجربة التطبيق وصفحات المتاجر، والتأكد من سهولة التسجيل والحجز، ثم إطلاق حملات تجريبية تقيس أداء كل خدمة على حدة.</p>
+                    <p>بعد ذلك يتم توجيه الميزانية إلى الخدمات التي تحقق أفضل نتائج من حيث عدد الحجوزات وتكلفة اكتساب العميل والربحية.</p>
+                    <h4>أولويات العمل خلال أول 90 يومًا</h4>
+                    <p>معالجة الملاحظات الموجودة في التطبيق والموقع وصفحات المتاجر.</p>
+                    <p>توحيد الرسالة التسويقية للعلامة التجارية.</p>
+                    <p>إطلاق حملات اكتساب العملاء في القاهرة الكبرى.</p>
+                    <p>قياس التحميلات والتسجيلات والحجوزات.</p>
+                    <p>اختبار الخدمات والمحتوى الإعلاني.</p>
+                    <p>تحديد تكلفة اكتساب العميل لكل خدمة.</p>
+                    <p>تحسين تجربة المستخدم وزيادة الحجوزات المتكررة.</p>
+                    <p>التوسع التدريجي وفق النتائج الفعلية.</p>
+                    <h4>الخلاصة</h4>
+                    <p>نجاح سلامتك لا يُقاس بعدد الأشخاص الذين حمّلوا التطبيق فقط، بل بعدد العملاء الذين استخدموه بالفعل، وأتموا حجوزاتهم، وعادوا لاستخدامه مرة أخرى.</p>
+                    <p>والهدف من هذه الخطة هو بناء منظومة تسويق ونمو تساعد التطبيق على تحقيق نتائج قابلة للقياس، وتسمح لمجموعة الكرشي باتخاذ قرارات توسع مبنية على بيانات فعلية، وليس مجرد أرقام تفاعل أو تحميلات.</p>
+                </details>
+            </div>
+
+            <div id="plan-empty" class="hidden mt-4 text-center py-10 bg-white rounded-2xl border border-dashed border-slate-300 text-slate-500 text-sm">
+                لا توجد فصول مطابقة لكلمة البحث الحالية. جرب كلمة أخرى مثل: <strong>Meta</strong> أو <strong>Live Queue</strong> أو <strong>الميزانية</strong>.
+            </div>
+
+            <!-- Interactive Chapter Reader Modal -->
+            <div id="plan-modal-backdrop" class="plan-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-chapter-title" onclick="handleModalBackdropClick(event)">
+                <div class="plan-modal">
+                    <div class="bg-salamtak-navy text-white px-5 sm:px-6 py-4 flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2 text-[11px] text-salamtak-sky font-bold mb-0.5">
+                                <span id="modal-chapter-num">فصل 1 من 21</span>
+                                <span class="opacity-40">•</span>
+                                <span id="modal-chapter-cat">الملخص والمراجعة</span>
+                            </div>
+                            <h3 id="modal-chapter-title" class="text-base sm:text-lg font-extrabold truncate"></h3>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button type="button" onclick="setPlanFont('sm')" class="hidden sm:inline-flex px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold transition" title="تصغير الخط">A-</button>
+                            <button type="button" onclick="setPlanFont('md')" class="hidden sm:inline-flex px-2 py-1 rounded-lg bg-white/20 text-xs font-bold transition" title="الخط العادي">A</button>
+                            <button type="button" onclick="setPlanFont('lg')" class="hidden sm:inline-flex px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold transition" title="تكبير الخط">A+</button>
+                            <button type="button" onclick="closePlanModal()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition" aria-label="إغلاق">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="plan-modal-body" class="plan-modal-body"></div>
+                    <div class="px-5 sm:px-6 py-3.5 bg-salamtak-light border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                        <button type="button" id="modal-mark-read-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:border-salamtak-sky text-slate-700 text-xs font-bold transition">
+                            <i class="fa-regular fa-circle-check"></i>
+                            <span>تحديد كمقروء</span>
+                        </button>
+                        <div class="flex items-center gap-2">
+                            <button type="button" id="modal-prev-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:bg-salamtak-soft text-salamtak-navy text-xs font-bold transition">
+                                <i class="fa-solid fa-arrow-right"></i>
+                                <span>السابق</span>
+                            </button>
+                            <button type="button" id="modal-next-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-salamtak-navy hover:bg-salamtak-blue text-white text-xs font-bold transition">
+                                <span>الفصل التالي</span>
+                                <i class="fa-solid fa-arrow-left"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="full-plan__credit" dir="ltr">
+                <p>Prepared by: <a href="https://www.ahmedhusseinmb.com/" target="_blank" rel="noopener noreferrer">Ahmed Hussein</a></p>
+                <p>Digital Marketing | Paid Advertising Management | Performance Analysis</p>
+                <p>Salamtak App – Korashi Group | Q1 2027</p>
+            </div>
+        </section>
+    </main>
+
     <!-- Footer matching Salamtak dark indigo footer style -->
     <footer class="bg-salamtak-navy text-white mt-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -742,15 +2010,14 @@
                 </div>
             </div>
             <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
-                <span>  Salamtak App | Korashi Group   — Q1 2027</span>
+                <span>Salamtak App | Korashi Group — Q1 2027</span>
                 <span>Prepared by <a href="https://www.ahmedhusseinmb.com/" target="_blank" rel="noopener noreferrer" class="text-salamtak-sky hover:text-white font-bold transition">Ahmed Hussein</a></span>
             </div>
         </div>
     </footer>
 
-    <!-- Interactive Charts & Scenario Switcher Script -->
+    <!-- Interactive Charts, Scenario Switcher & Full Plan Search/Filter Script -->
     <script>
-        // Scenario Data from the Plan
         const scenarios = [
             {
                 title: 'السيناريو الأول: 50,000 جنيه شهرياً (الموصى به للبداية)',
@@ -814,6 +2081,7 @@
 
         function renderBreakdown(items) {
             const container = document.getElementById('sc-breakdown');
+            if (!container) return;
             container.innerHTML = items.map(item => `
                 <div class="flex items-center justify-between py-2 border-b border-slate-100 last:border-0">
                     <span class="font-semibold text-slate-700">${item.name}</span>
@@ -825,84 +2093,304 @@
             `).join('');
         }
 
-        function selectScenario(index) {
+        window.selectScenario = function(index) {
             const sc = scenarios[index];
-            document.getElementById('sc-title').textContent = sc.title;
-            document.getElementById('sc-total').innerHTML = `${sc.total} <span class="text-base font-bold text-slate-500">جنيه / الربع</span>`;
-            document.getElementById('sc-bookings').innerHTML = `${sc.bookings} <span class="text-base font-bold text-salamtak-navy">حجز مؤكد</span>`;
+            if (!sc) return;
+            const titleEl = document.getElementById('sc-title');
+            const totalEl = document.getElementById('sc-total');
+            const bookingsEl = document.getElementById('sc-bookings');
+            if (titleEl) titleEl.textContent = sc.title;
+            if (totalEl) totalEl.innerHTML = `${sc.total} <span class="text-base font-bold text-slate-500">جنيه / الربع</span>`;
+            if (bookingsEl) bookingsEl.innerHTML = `${sc.bookings} <span class="text-base font-bold text-salamtak-navy">حجز مؤكد</span>`;
             renderBreakdown(sc.breakdown);
 
-            // Update active button state
             document.querySelectorAll('.scenario-btn').forEach((btn, i) => {
                 btn.classList.toggle('active', i === index);
             });
 
-            // Update Chart
             if (budgetChartInstance) {
                 budgetChartInstance.data.labels = sc.labels;
                 budgetChartInstance.data.datasets[0].data = sc.values;
                 budgetChartInstance.data.datasets[0].backgroundColor = sc.colors;
                 budgetChartInstance.update();
             }
+        };
+
+        // Full Plan Interactive Controls (Cards Grid + Reader Modal)
+        let currentPlanCategory = 'all';
+        let currentModalId = null;
+        const readChapters = new Set();
+        const categoryLabels = {
+            strategy: 'الملخص والمراجعة',
+            market: 'السوق والخدمات والجمهور',
+            ads: 'المؤشرات والإعلانات والميزانية',
+            creative: 'المحتوى وASO والتتبع',
+            execution: 'الاحتفاظ والمخاطر والتنفيذ'
+        };
+
+        window.setPlanFont = function(size) {
+            const modalBody = document.getElementById('plan-modal-body');
+            if (!modalBody) return;
+            modalBody.classList.remove('plan-font-sm', 'plan-font-lg');
+            if (size === 'sm') modalBody.classList.add('plan-font-sm');
+            if (size === 'lg') modalBody.classList.add('plan-font-lg');
+        };
+
+        window.updateReadProgress = function() {
+            const countEl = document.getElementById('read-count');
+            const barEl = document.getElementById('read-progress-bar');
+            const count = readChapters.size;
+            if (countEl) countEl.textContent = count;
+            if (barEl) barEl.style.width = `${Math.round((count / 21) * 100)}%`;
+        };
+
+        function syncCardReadState(id) {
+            const card = document.querySelector(`.plan-card[data-chapter-id="${id}"]`);
+            if (!card) return;
+            const isRead = readChapters.has(id);
+            card.classList.toggle('is-read', isRead);
+            const badge = card.querySelector('.plan-card-status');
+            if (badge) {
+                badge.innerHTML = isRead
+                    ? '<i class="fa-solid fa-circle-check text-salamtak-teal"></i> <span>مقروء</span>'
+                    : '<i class="fa-regular fa-circle text-slate-300"></i> <span>غير مقروء</span>';
+            }
         }
 
-        window.addEventListener('DOMContentLoaded', () => {
-            // Initialize Audience Doughnut Chart
-            const audCtx = document.getElementById('audienceChart').getContext('2d');
-            new Chart(audCtx, {
-                type: 'doughnut',
-                data: {
-                    labels: ['الأسر والموظفون (25-44)', 'الأمهات (25-40)', 'البالغون (45-60)', 'أخرى / عملاء المجموعة'],
-                    datasets: [{
-                        data: [45, 25, 20, 10],
-                        backgroundColor: ['#24236E', '#17C3B2', '#00A8B5', '#CBD5E1'],
-                        borderWidth: 2,
-                        borderColor: '#ffffff'
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: { display: false }
-                    },
-                    cutout: '65%'
+        function syncModalReadButton(id) {
+            const btn = document.getElementById('modal-mark-read-btn');
+            if (!btn) return;
+            const isRead = readChapters.has(id);
+            if (isRead) {
+                btn.innerHTML = '<i class="fa-solid fa-circle-check"></i><span>تمت القراءة</span>';
+                btn.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-salamtak-sky text-salamtak-dark text-xs font-bold transition';
+            } else {
+                btn.innerHTML = '<i class="fa-regular fa-circle-check"></i><span>تحديد كمقروء</span>';
+                btn.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:border-salamtak-sky text-slate-700 text-xs font-bold transition';
+            }
+        }
+
+        window.openModalById = function(id) {
+            const chapters = Array.from(document.querySelectorAll('#full-plan-list details.plan-acc'));
+            const idx = chapters.findIndex(c => c.id === id);
+            if (idx === -1) return;
+            const chapter = chapters[idx];
+            currentModalId = id;
+
+            const titleText = chapter.querySelector('summary h3')?.textContent?.trim() || '';
+            const cat = chapter.getAttribute('data-category') || 'strategy';
+            const bodySource = chapter.querySelector('.plan-read-body');
+
+            const numEl = document.getElementById('modal-chapter-num');
+            const catEl = document.getElementById('modal-chapter-cat');
+            const titleEl = document.getElementById('modal-chapter-title');
+            const modalBody = document.getElementById('plan-modal-body');
+
+            if (numEl) numEl.textContent = `فصل ${idx + 1} من ${chapters.length}`;
+            if (catEl) catEl.textContent = categoryLabels[cat] || '';
+            if (titleEl) titleEl.textContent = titleText;
+            if (modalBody && bodySource) {
+                modalBody.innerHTML = bodySource.outerHTML;
+                modalBody.scrollTop = 0;
+            }
+
+            syncModalReadButton(id);
+
+            const prevBtn = document.getElementById('modal-prev-btn');
+            const nextBtn = document.getElementById('modal-next-btn');
+            if (prevBtn) {
+                prevBtn.disabled = idx === 0;
+                prevBtn.classList.toggle('opacity-40', idx === 0);
+                prevBtn.classList.toggle('pointer-events-none', idx === 0);
+                prevBtn.onclick = () => idx > 0 && window.openModalById(chapters[idx - 1].id);
+            }
+            if (nextBtn) {
+                nextBtn.disabled = idx === chapters.length - 1;
+                nextBtn.classList.toggle('opacity-40', idx === chapters.length - 1);
+                nextBtn.classList.toggle('pointer-events-none', idx === chapters.length - 1);
+                nextBtn.onclick = () => idx < chapters.length - 1 && window.openModalById(chapters[idx + 1].id);
+            }
+
+            const markBtn = document.getElementById('modal-mark-read-btn');
+            if (markBtn) {
+                markBtn.onclick = () => {
+                    if (readChapters.has(id)) readChapters.delete(id);
+                    else readChapters.add(id);
+                    syncModalReadButton(id);
+                    syncCardReadState(id);
+                    window.updateReadProgress();
+                };
+            }
+
+            const backdrop = document.getElementById('plan-modal-backdrop');
+            if (backdrop) backdrop.classList.add('is-open');
+            document.body.style.overflow = 'hidden';
+        };
+
+        window.closePlanModal = function() {
+            const backdrop = document.getElementById('plan-modal-backdrop');
+            if (backdrop) backdrop.classList.remove('is-open');
+            document.body.style.overflow = '';
+        };
+
+        window.handleModalBackdropClick = function(e) {
+            if (e.target && e.target.id === 'plan-modal-backdrop') {
+                window.closePlanModal();
+            }
+        };
+
+        window.openChapter = function(id) {
+            window.openModalById(id);
+        };
+
+        window.setPlanCategory = function(category, btnEl) {
+            currentPlanCategory = category;
+            document.querySelectorAll('#plan-filters .plan-cat-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-salamtak-navy', 'text-white', 'border-salamtak-navy');
+                btn.classList.add('bg-white', 'text-slate-600', 'border-slate-200');
+            });
+            if (btnEl) {
+                btnEl.classList.add('active', 'bg-salamtak-navy', 'text-white', 'border-salamtak-navy');
+                btnEl.classList.remove('bg-white', 'text-slate-600', 'border-slate-200');
+            }
+            window.filterPlanChapters();
+        };
+
+        window.filterPlanChapters = function() {
+            const searchInput = document.getElementById('plan-search');
+            const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+            const cards = document.querySelectorAll('#plan-cards-grid .plan-card');
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const cat = card.getAttribute('data-category');
+                const matchesCategory = currentPlanCategory === 'all' || cat === currentPlanCategory;
+                const searchText = card.getAttribute('data-search-text') || '';
+                const matchesQuery = !query || searchText.includes(query);
+
+                if (matchesCategory && matchesQuery) {
+                    card.style.display = '';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
                 }
             });
 
-            // Initialize Budget Bar Chart
-            const budCtx = document.getElementById('budgetChart').getContext('2d');
-            budgetChartInstance = new Chart(budCtx, {
-                type: 'bar',
-                data: {
-                    labels: scenarios[0].labels,
-                    datasets: [{
-                        label: 'الميزانية الربع سنوية (جنيه)',
-                        data: scenarios[0].values,
-                        backgroundColor: scenarios[0].colors,
-                        borderRadius: 10,
-                        maxBarThickness: 60
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: { display: false }
+            const countEl = document.getElementById('plan-count');
+            if (countEl) countEl.textContent = visibleCount;
+
+            const emptyEl = document.getElementById('plan-empty');
+            if (emptyEl) emptyEl.classList.toggle('hidden', visibleCount > 0);
+        };
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') window.closePlanModal();
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderBreakdown(scenarios[0].breakdown);
+
+            // Wrap each chapter's full text in .plan-read-body & build interactive cards grid
+            const chapters = Array.from(document.querySelectorAll('#full-plan-list details.plan-acc'));
+            const grid = document.getElementById('plan-cards-grid');
+
+            chapters.forEach((chapter, idx) => {
+                const summary = chapter.querySelector('summary');
+                if (!summary) return;
+                const body = document.createElement('div');
+                body.className = 'plan-read-body';
+                while (summary.nextSibling) {
+                    body.appendChild(summary.nextSibling);
+                }
+                chapter.appendChild(body);
+
+                if (grid) {
+                    const title = summary.querySelector('h3')?.textContent?.trim() || '';
+                    const cat = chapter.getAttribute('data-category') || 'strategy';
+                    const firstP = body.querySelector('p')?.textContent?.trim() || '';
+                    const preview = firstP.length > 95 ? firstP.slice(0, 95) + '...' : firstP;
+                    const pCount = body.querySelectorAll('p').length;
+
+                    const card = document.createElement('button');
+                    card.type = 'button';
+                    card.className = 'plan-card';
+                    card.setAttribute('data-chapter-id', chapter.id);
+                    card.setAttribute('data-category', cat);
+                    card.setAttribute('data-search-text', (title + ' ' + body.textContent).toLowerCase());
+                    card.onclick = () => window.openModalById(chapter.id);
+
+                    card.innerHTML = `
+                        <div class="space-y-2.5 w-full">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-salamtak-soft text-salamtak-navy font-extrabold text-xs">${idx + 1}</span>
+                                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">${categoryLabels[cat] || ''}</span>
+                            </div>
+                            <h3 class="text-sm sm:text-base font-extrabold text-salamtak-navy leading-snug">${title}</h3>
+                            <p class="text-xs text-slate-500 leading-relaxed">${preview}</p>
+                        </div>
+                        <div class="w-full pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-bold">
+                            <span class="plan-card-status inline-flex items-center gap-1 text-slate-500">
+                                <i class="fa-regular fa-circle text-slate-300"></i> <span>غير مقروء</span>
+                            </span>
+                            <span class="text-salamtak-navy inline-flex items-center gap-1.5">
+                                <span>عرض التفاصيل (${pCount} نقطة)</span>
+                                <i class="fa-solid fa-arrow-left text-salamtak-teal"></i>
+                            </span>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                }
+            });
+
+            if (!window.Chart) return;
+
+            const audCanvas = document.getElementById('audienceChart');
+            if (audCanvas) {
+                new Chart(audCanvas.getContext('2d'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['الأسر والموظفون (25-44)', 'الأمهات (25-40)', 'البالغون (45-60)', 'أخرى / عملاء المجموعة'],
+                        datasets: [{
+                            data: [45, 25, 20, 10],
+                            backgroundColor: ['#24236E', '#17C3B2', '#00A8B5', '#CBD5E1'],
+                            borderWidth: 2,
+                            borderColor: '#ffffff'
+                        }]
                     },
-                    scales: {
-                        y: {
-                            beginAtZero: true,
-                            grid: { color: '#F1F5F9' }
-                        },
-                        x: {
-                            grid: { display: false }
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        cutout: '65%'
+                    }
+                });
+            }
+
+            const budCanvas = document.getElementById('budgetChart');
+            if (budCanvas) {
+                budgetChartInstance = new Chart(budCanvas.getContext('2d'), {
+                    type: 'bar',
+                    data: {
+                        labels: scenarios[0].labels,
+                        datasets: [{
+                            label: 'الميزانية الربع سنوية (جنيه)',
+                            data: scenarios[0].values,
+                            backgroundColor: scenarios[0].colors,
+                            borderRadius: 10,
+                            maxBarThickness: 60
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            y: { beginAtZero: true, grid: { color: '#F1F5F9' } },
+                            x: { grid: { display: false } }
                         }
                     }
-                }
-            });
-
-            renderBreakdown(scenarios[0].breakdown);
+                });
+            }
         });
     </script>
 </body>
